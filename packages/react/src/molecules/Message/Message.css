@@ -1,0 +1,106 @@
+.cr-message {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cr-space-2);
+  color: var(--cr-color-text-default);
+  font-family: var(--cr-font-family-sans);
+  font-size: var(--cr-font-size-md);
+  line-height: 1.55;
+}
+
+.cr-message[data-from='user'] {
+  align-items: flex-end;
+}
+
+/* Your own words: pale blue, on the right, with the corner nearest the input squared off. */
+.cr-message[data-from='user'] .cr-message__content {
+  box-sizing: border-box;
+  max-width: 82%;
+  padding: 11px 17px;
+  border-radius: 22px 22px 6px;
+  background: var(--cr-picked);
+}
+
+/* A new message comes up from the composer, held by the corner it was sent from. */
+.cr-message[data-from='user']:nth-last-child(-n + 2) .cr-message__content {
+  transform-origin: 100% 100%;
+  animation: cr-message-sent calc(var(--cr-motion-duration-draw) * 0.8) var(--cr-pull) backwards;
+}
+
+.cr-message[data-from='assistant']:last-child {
+  animation: cr-message-reply calc(var(--cr-motion-duration-draw) * 0.8) var(--cr-pull) calc(var(--cr-motion-duration-fast) * 1.5) backwards;
+}
+
+@keyframes cr-message-sent {
+  from { opacity: 0; transform: translateY(56px) scale(0.86); }
+  40% { opacity: 1; }
+}
+
+@keyframes cr-message-reply {
+  from { opacity: 0; transform: translateY(16px); }
+}
+
+/* Thinking is a small pill with the live bars; the reply takes its place. */
+.cr-message__pending {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--cr-space-1);
+  height: 36px;
+  box-sizing: border-box;
+  padding: 0 var(--cr-space-4) 0 3px;
+  background: var(--cr-color-bg-subtle);
+  border-radius: var(--cr-radius-full);
+  font-size: var(--cr-font-size-sm);
+  font-weight: var(--cr-font-weight-medium);
+}
+
+.cr-message__who {
+  display: flex;
+  align-items: center;
+  gap: var(--cr-space-2);
+  font-size: var(--cr-font-size-sm);
+  font-weight: var(--cr-font-weight-semibold);
+}
+
+.cr-message__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cr-space-3);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cr-message__content > p {
+  margin: 0;
+}
+
+/* The first line of the reply is as tall as the pill it replaces, so nothing jumps. */
+.cr-message[data-from='assistant'] .cr-message__content {
+  min-height: 0;
+  transition: min-height var(--cr-trail);
+}
+
+.cr-message[data-from='assistant'][data-status='streaming'] .cr-message__content {
+  min-height: 36px;
+}
+
+/* While it writes: a blue light at the end of the last block. Plain text brings its own. */
+.cr-message[data-status='streaming'] .cr-message__content > :last-child:not(.cr-stream)::after {
+  content: '';
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  margin-inline-start: 0.35em;
+  border-radius: 50%;
+  background: var(--cr-color-accent-bg);
+}
+
+.cr-message__actions {
+  animation: cr-rise var(--cr-trail);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-inline-start: calc(-1 * var(--cr-space-2));
+  color: var(--cr-color-text-muted);
+}

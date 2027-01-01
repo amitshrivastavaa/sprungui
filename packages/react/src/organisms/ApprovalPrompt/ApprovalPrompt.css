@@ -1,0 +1,230 @@
+.cr-approval {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: start;
+  border: 0;
+  border-radius: calc(var(--cr-radius-2xl) + 4px);
+  box-shadow: 0 0 0 1px var(--cr-color-border-default), var(--cr-shadow-md);
+  font-family: var(--cr-font-family-sans);
+  font-size: var(--cr-font-size-md);
+  overflow: clip;
+}
+
+.cr-approval[data-risk='high'].cr-light {
+  --cr-light: var(--cr-color-danger-text);
+}
+
+.cr-approval:focus-visible {
+  outline: var(--cr-focus-width) solid var(--cr-color-focus);
+  outline-offset: var(--cr-focus-offset);
+}
+
+.cr-approval__head {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--cr-space-3);
+  padding: var(--cr-space-5) var(--cr-space-5) 0;
+}
+
+.cr-approval__head > .cr-mark {
+  position: absolute;
+  top: 14px;
+  left: calc(var(--cr-space-5) - 8px);
+  transition: opacity var(--cr-lead), scale var(--cr-lead);
+}
+
+/* Answered: nothing waits any more, so the light goes out and the line closes up. */
+.cr-approval[data-resolved] .cr-approval__head > .cr-mark {
+  opacity: 0;
+  scale: 0;
+}
+
+.cr-approval[data-resolved] .cr-approval__who {
+  transform: translateX(-24px);
+}
+
+.cr-approval__head > .cr-risk {
+  position: absolute;
+  top: 19px;
+  right: 20px;
+}
+
+/* A quiet line that says who asks, then what they want to run, large. */
+.cr-approval__title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: var(--cr-color-text-secondary);
+  font: inherit;
+  font-weight: var(--cr-font-weight-medium);
+  line-height: 1.45;
+}
+
+.cr-approval__who {
+  display: block;
+  padding-inline: 24px 96px;
+  transition: transform var(--cr-trail);
+}
+
+.cr-approval__title .cr-code {
+  padding: 0;
+  background: none;
+  font-size: 1em;
+}
+
+.cr-approval__title .cr-approval__who + .cr-code {
+  display: block;
+  margin-top: 14px;
+  color: var(--cr-color-text-default);
+  font-size: var(--cr-font-size-2xl);
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.cr-approval__reason {
+  margin: 0;
+  max-width: 64ch;
+  padding: var(--cr-space-3) var(--cr-space-5) 22px;
+  color: var(--cr-color-text-muted);
+  line-height: var(--cr-font-line-height-normal);
+}
+
+.cr-approval__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cr-space-2);
+  padding: 0 var(--cr-space-3) var(--cr-space-3);
+}
+
+.cr-approval__actions > .cr-button {
+  --cr-button-height: 44px;
+  border-color: transparent;
+}
+
+.cr-approval__actions > [data-variant='primary'] {
+  flex: 1 0 auto;
+}
+
+/* Hints inside buttons inherit the button colour so they stay readable on filled variants. */
+.cr-approval__actions .cr-kbd-hint {
+  color: inherit;
+}
+
+.cr-approval__outcome .cr-mark {
+  background: var(--cr-gray-0);
+  color: var(--cr-green-700);
+}
+
+.cr-approval__outcome .cr-mark[data-status='failed'] {
+  color: var(--cr-red-700);
+}
+
+.cr-approval__outcome {
+  display: flex;
+  align-items: center;
+  gap: var(--cr-space-3);
+  min-height: 44px;
+  margin: 0;
+  padding: 0 var(--cr-space-5) 14px var(--cr-space-4);
+  font-size: var(--cr-font-size-lg);
+  font-weight: var(--cr-font-weight-semibold);
+}
+
+.cr-approval__outcome:focus-visible {
+  outline: var(--cr-focus-width) solid var(--cr-color-focus);
+  outline-offset: var(--cr-focus-offset);
+}
+
+/* A request rises into place, and its parts follow. */
+.cr-approval:not([data-resolved]) {
+  animation: cr-approval-in var(--cr-trail) backwards;
+}
+
+.cr-approval:not([data-resolved]) > .cr-approval__actions > *,
+.cr-approval:not([data-resolved]) .cr-approval__who + .cr-code {
+  animation: cr-approval-part calc(var(--cr-motion-duration-draw) * 0.9) var(--cr-pull) calc(var(--cr-motion-duration-fast) * 1.2) backwards;
+}
+
+.cr-approval:not([data-resolved]) > .cr-approval__actions > :nth-child(1) { animation-delay: calc(var(--cr-motion-duration-fast) * 2); }
+.cr-approval:not([data-resolved]) > .cr-approval__actions > :nth-child(2) { animation-delay: calc(var(--cr-motion-duration-fast) * 2.6); }
+.cr-approval:not([data-resolved]) > .cr-approval__actions > :nth-child(3) { animation-delay: calc(var(--cr-motion-duration-fast) * 3.2); }
+
+.cr-approval__actions[data-leaving] {
+  position: absolute;
+  z-index: -2;
+  inset: auto 0 0;
+  pointer-events: none;
+  animation: cr-approval-gone calc(var(--cr-motion-duration-draw) * 0.7) step-end forwards;
+}
+
+@keyframes cr-approval-gone {
+  to { visibility: hidden; }
+}
+
+/* The answer opens out of the button that gave it, fills the card, and leaves its mark. */
+.cr-approval__flood {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--cr-color-button-done);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cr-approval__flood[data-tone='failed'] {
+  background: var(--cr-red-700);
+}
+
+.cr-approval[data-answered] .cr-approval__flood {
+  animation: cr-approval-flood calc(var(--cr-motion-duration-draw) * 2) linear;
+}
+
+.cr-approval[data-answered] .cr-approval__outcome {
+  animation: cr-approval-part calc(var(--cr-motion-duration-draw) * 0.9) var(--cr-pull) var(--cr-motion-duration-fast) backwards;
+}
+
+@keyframes cr-approval-in {
+  from { opacity: 0; transform: translateY(24px) scale(0.96); }
+}
+
+@keyframes cr-approval-part {
+  from { opacity: 0; transform: translateY(14px); }
+}
+
+@keyframes cr-approval-flood {
+  0% { opacity: 1; clip-path: circle(0 at var(--cr-approval-x, 25%) calc(100% - 34px)); animation-timing-function: cubic-bezier(0.4, 0, 0.1, 1); }
+  50% { opacity: 1; animation-timing-function: ease-in-out; clip-path: circle(150% at var(--cr-approval-x, 25%) calc(100% - 34px)); }
+  100% { opacity: 0; clip-path: circle(150% at var(--cr-approval-x, 25%) calc(100% - 34px)); }
+}
+
+/* In a narrow card the risk moves under the line that says who asks. */
+.cr-approval {
+  container-type: inline-size;
+}
+
+@container (max-width: 320px) {
+  .cr-approval__head {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .cr-approval__head > .cr-risk {
+    position: static;
+  }
+
+  .cr-approval__who {
+    padding-inline-end: 0;
+  }
+
+  /* No room for the keys, which are on the buttons for screen readers too. */
+  .cr-approval__actions .cr-kbd-hint {
+    display: none;
+  }
+
+  .cr-approval__actions > .cr-button {
+    flex: 1 0 auto;
+  }
+}

@@ -1,0 +1,144 @@
+/* Shared by Menu and ContextMenu. */
+.cr-menu {
+  position: relative;
+  z-index: 50;
+  box-sizing: border-box;
+  min-width: 200px;
+  max-width: 320px;
+  padding: 6px;
+  border-radius: var(--cr-radius-2xl);
+  font-family: var(--cr-font-family-sans);
+  font-size: var(--cr-font-size-md);
+  isolation: isolate;
+  animation: cr-menu-unfold var(--cr-motion-duration-draw) linear;
+}
+
+/* It unfolds from the edge that faces its button. Its shadow, cut off on the way, comes last. */
+.cr-menu[data-side='top'] {
+  animation-name: cr-menu-unfold-up;
+}
+
+.cr-menu[data-state='closed'] {
+  animation: cr-menu-out var(--cr-motion-duration-base) var(--cr-pull) forwards;
+}
+
+/* It opens out of its button, and the items follow one after another. */
+.cr-menu[data-state='open'] > :not(.cr-glide) {
+  animation: cr-menu-item var(--cr-trail) backwards;
+}
+
+.cr-menu > :nth-child(2) { animation-delay: calc(var(--cr-motion-duration-fast) * 0.2); }
+.cr-menu > :nth-child(3) { animation-delay: calc(var(--cr-motion-duration-fast) * 0.4); }
+.cr-menu > :nth-child(4) { animation-delay: calc(var(--cr-motion-duration-fast) * 0.6); }
+.cr-menu > :nth-child(5) { animation-delay: calc(var(--cr-motion-duration-fast) * 0.8); }
+.cr-menu > :nth-child(n + 6) { animation-delay: var(--cr-motion-duration-fast); }
+
+.cr-menu > .cr-glide {
+  border-radius: var(--cr-radius-lg);
+  background: var(--cr-color-bg-subtle);
+  animation: none;
+}
+
+.cr-menu > .cr-glide[data-tone='danger'] {
+  background: var(--cr-color-status-failed-bg);
+}
+
+.cr-menu[data-glide] [data-highlighted] {
+  background: none;
+}
+
+.cr-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 var(--cr-space-3);
+  border-radius: var(--cr-radius-lg);
+  transition: color var(--cr-motion-duration-base);
+  outline: none;
+  cursor: default;
+  user-select: none;
+}
+
+.cr-menu__item[data-highlighted] {
+  background: var(--cr-color-bg-subtle);
+}
+
+.cr-menu__item[data-tone='danger'] {
+  color: var(--cr-color-danger-text);
+}
+
+.cr-menu__item[data-disabled] {
+  opacity: 0.5;
+}
+
+.cr-menu__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 18px;
+  color: var(--cr-color-text-muted);
+  font-size: 16px;
+  transition: color var(--cr-motion-duration-base), scale var(--cr-lead);
+}
+
+.cr-menu__item[data-highlighted] > .cr-menu__icon {
+  color: inherit;
+  scale: 1.1;
+}
+
+.cr-menu__item[data-tone='danger'] > .cr-menu__icon { color: inherit; }
+
+.cr-menu__text {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  padding-block: var(--cr-space-2);
+}
+
+.cr-menu__description {
+  color: var(--cr-color-text-muted);
+  font-size: var(--cr-font-size-xs);
+}
+
+.cr-menu__shortcut {
+  color: var(--cr-color-text-muted);
+  font-size: var(--cr-font-size-xs);
+}
+
+.cr-menu__separator {
+  height: 1px;
+  margin: 6px var(--cr-space-3);
+  background: var(--cr-color-border-default);
+}
+
+.cr-menu__label {
+  padding: var(--cr-space-2) var(--cr-space-3) var(--cr-space-1);
+  color: var(--cr-color-text-muted);
+  font-size: var(--cr-font-size-xs);
+  font-weight: var(--cr-font-weight-semibold);
+}
+
+@keyframes cr-menu-out {
+  to { opacity: 0; transform: scale(0.96); }
+}
+
+@keyframes cr-menu-item {
+  from { opacity: 0; transform: translateY(-14px); }
+}
+
+@keyframes cr-menu-unfold {
+  from { clip-path: inset(0 45% 78% 0 round var(--cr-radius-2xl)); animation-timing-function: var(--cr-pull); }
+  72% { clip-path: inset(0 round var(--cr-radius-2xl)); }
+  to { clip-path: inset(-12px -48px -72px round 24px); }
+}
+
+@keyframes cr-menu-unfold-up {
+  from { clip-path: inset(78% 45% 0 0 round var(--cr-radius-2xl)); animation-timing-function: var(--cr-pull); }
+  72% { clip-path: inset(0 round var(--cr-radius-2xl)); }
+  to { clip-path: inset(-12px -48px -72px round 24px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-menu, .cr-menu[data-state] > * { animation: none; }
+}

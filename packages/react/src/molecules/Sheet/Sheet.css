@@ -1,0 +1,118 @@
+.cr-sheet {
+  position: fixed;
+  z-index: 41;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  border-radius: calc(var(--cr-radius-2xl) + 4px);
+  color: var(--cr-color-text-default);
+  font-family: var(--cr-font-family-sans);
+  font-size: var(--cr-font-size-md);
+}
+
+.cr-sheet:focus-visible {
+  outline: none;
+}
+
+.cr-sheet[data-side='right'],
+.cr-sheet[data-side='left'] {
+  top: var(--cr-space-3);
+  bottom: var(--cr-space-3);
+  width: min(400px, calc(100vw - 2 * var(--cr-space-3)));
+}
+
+.cr-sheet[data-side='right'] {
+  right: var(--cr-space-3);
+  animation: cr-sheet-in-right var(--cr-trail);
+}
+
+.cr-sheet[data-side='left'] {
+  left: var(--cr-space-3);
+  animation: cr-sheet-in-left var(--cr-trail);
+}
+
+.cr-sheet[data-side='bottom'] {
+  right: var(--cr-space-3);
+  bottom: var(--cr-space-3);
+  left: var(--cr-space-3);
+  max-height: 70vh;
+  animation: cr-sheet-in-bottom var(--cr-trail);
+}
+
+.cr-sheet__head {
+  touch-action: none;
+  cursor: grab;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: var(--cr-space-5) var(--cr-space-5) var(--cr-space-3);
+}
+
+/* The panel can be pulled back to its edge by the head. From the bottom, a grip says so. */
+.cr-sheet[data-pulled],
+.cr-sheet[data-pulled] * {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.cr-sheet[data-side='bottom'] .cr-sheet__head::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: calc(50% - 20px);
+  width: 40px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--cr-color-border-strong);
+  transition: scale var(--cr-lead);
+}
+
+.cr-sheet[data-pulled] .cr-sheet__head::before {
+  scale: 1.35 1;
+}
+
+.cr-sheet__title {
+  flex: 1;
+  margin: 0;
+  font-family: var(--cr-font-family-display);
+  font-size: var(--cr-font-size-2xl);
+  font-weight: var(--cr-font-weight-semibold);
+}
+
+.cr-sheet__description {
+  margin: 0;
+  padding: 0 var(--cr-space-5) var(--cr-space-3);
+  color: var(--cr-color-text-secondary);
+}
+
+.cr-sheet__body {
+  flex: 1;
+  min-height: 0;
+  padding: 0 var(--cr-space-5) var(--cr-space-5);
+  overflow-y: auto;
+}
+
+.cr-sheet__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: var(--cr-space-4) var(--cr-space-5);
+  border-top: 1px solid var(--cr-color-border-default);
+}
+
+/* It comes in from its edge and leaves the same way. */
+.cr-sheet[data-state='closed'][data-side='right'] { animation: cr-sheet-out-right var(--cr-lead) forwards; }
+.cr-sheet[data-state='closed'][data-side='left'] { animation: cr-sheet-out-left var(--cr-lead) forwards; }
+.cr-sheet[data-state='closed'][data-side='bottom'] { animation: cr-sheet-out-bottom var(--cr-lead) forwards; }
+
+@keyframes cr-sheet-in-right { from { transform: translateX(calc(100% + 24px)); } }
+@keyframes cr-sheet-out-right { to { transform: translateX(calc(100% + 24px)); } }
+@keyframes cr-sheet-in-left { from { transform: translateX(calc(-100% - 24px)); } }
+@keyframes cr-sheet-out-left { to { transform: translateX(calc(-100% - 24px)); } }
+@keyframes cr-sheet-in-bottom { from { transform: translateY(calc(100% + 24px)); } }
+@keyframes cr-sheet-out-bottom { to { transform: translateY(calc(100% + 24px)); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-sheet { animation: none !important; }
+}

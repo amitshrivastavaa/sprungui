@@ -1,0 +1,27 @@
+.cr-icon-button {
+  min-width: var(--cr-control-height-md);
+  padding: 0;
+}
+
+.cr-icon-button[data-size='sm'] {
+  min-width: var(--cr-control-height-sm);
+}
+
+.cr-icon-button__icon {
+  display: inline-flex;
+  font-size: var(--cr-font-size-lg);
+}
+
+/* An icon has no room for the disc, so a primary one is filled from the start. */
+.cr-icon-button[data-variant='primary'] {
+  padding: 0;
+  color: var(--cr-color-button-fill-fg);
+}
+
+.cr-icon-button .cr-button__fill {
+  clip-path: none;
+}
+
+.cr-icon-button .cr-button__mark {
+  display: none;
+}

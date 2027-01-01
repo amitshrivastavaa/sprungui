@@ -1,0 +1,33 @@
+.cr-stream {
+  white-space: pre-line;
+}
+
+.cr-stream__word {
+  display: inline-block;
+  animation: cr-stream-in calc(var(--cr-motion-duration-slow) * 1.6) var(--cr-pull) backwards;
+}
+
+.cr-stream__light {
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  margin-inline-start: 0.35em;
+  border-radius: 50%;
+  background: var(--cr-color-accent-bg);
+  box-shadow: 0 0 0.9em var(--cr-color-accent-bg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cr-stream__light {
+    animation: cr-stream-light 1.1s ease-in-out infinite;
+  }
+}
+
+@keyframes cr-stream-in {
+  from { opacity: 0; color: var(--cr-color-text-link); filter: blur(8px); transform: translateY(0.35em); }
+  45% { color: var(--cr-color-text-link); }
+}
+
+@keyframes cr-stream-light {
+  50% { scale: 0.55; opacity: 0.6; }
+}

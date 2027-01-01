@@ -1,0 +1,66 @@
+.cr-separator,
+.cr-separator__line {
+  --cr-line-color: var(--cr-color-border-default);
+  flex: none;
+  background: var(--cr-line-color);
+}
+
+.cr-separator[data-orientation='horizontal'] {
+  width: 100%;
+  height: 1px;
+}
+
+.cr-separator[data-orientation='vertical'] {
+  align-self: stretch;
+  width: 1px;
+}
+
+/* With words, a line on either side of them. */
+.cr-separator[data-words] {
+  display: flex;
+  align-items: center;
+  gap: var(--cr-space-3);
+  height: auto;
+  background: none;
+  color: var(--cr-color-text-muted);
+  font-family: var(--cr-font-family-sans);
+  font-size: var(--cr-font-size-sm);
+}
+
+.cr-separator[data-words][data-orientation='vertical'] {
+  flex-direction: column;
+  width: auto;
+}
+
+.cr-separator__line {
+  position: relative;
+  flex: 1;
+  height: 1px;
+}
+
+[data-orientation='vertical'] > .cr-separator__line {
+  width: 1px;
+  height: auto;
+}
+
+/* The string takes the place of the line, and swings outside it. */
+.cr-separator[data-pluck] {
+  position: relative;
+}
+
+.cr-separator[data-pluck],
+[data-pluck] > .cr-separator__line {
+  background: none;
+}
+
+.cr-separator__string {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--cr-color-border-strong);
+  stroke-linecap: round;
+  pointer-events: none;
+}

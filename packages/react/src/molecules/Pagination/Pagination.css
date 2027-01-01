@@ -1,0 +1,156 @@
+.cr-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cr-space-1);
+  color: var(--cr-color-text-default);
+  font-family: var(--cr-font-family-sans);
+}
+
+.cr-pagination[data-variant='compact'] {
+  gap: var(--cr-space-3);
+}
+
+.cr-pagination__page,
+.cr-pagination__step {
+  display: grid;
+  place-items: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--cr-radius-button);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--cr-font-size-sm);
+  font-weight: var(--cr-font-weight-medium);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  --cr-flood-color: var(--cr-color-bg-subtle);
+  transition: color var(--cr-lead);
+}
+
+@media (pointer: coarse) {
+  .cr-pagination__page,
+  .cr-pagination__step {
+    min-width: var(--cr-control-height-sm);
+    height: var(--cr-control-height-sm);
+  }
+}
+
+.cr-pagination .cr-pagination__step {
+  width: 36px;
+  padding: 0;
+  background: var(--cr-color-glass-control);
+  box-shadow: var(--cr-key);
+}
+
+.cr-pagination__page:hover:not([aria-current])::before,
+.cr-pagination__step:hover:not(:disabled)::before {
+  --cr-flood: 145%;
+}
+
+.cr-pagination__page[aria-current='page'] {
+  background: var(--cr-picked);
+  color: var(--cr-color-text-link);
+}
+
+.cr-pagination__step:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.cr-pagination__gap:focus-visible,
+.cr-pagination__page:focus-visible,
+.cr-pagination__step:focus-visible {
+  outline: var(--cr-focus-width) solid var(--cr-color-focus);
+  outline-offset: var(--cr-focus-offset);
+}
+
+.cr-pagination__gap,
+.cr-pagination__jump {
+  box-sizing: border-box;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--cr-radius-button);
+}
+
+.cr-pagination__gap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: none;
+  color: var(--cr-color-text-muted);
+  cursor: pointer;
+}
+
+.cr-pagination__gap > i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentcolor;
+  transition: translate var(--cr-lead);
+}
+
+.cr-pagination__gap:hover { color: var(--cr-color-text-default); }
+/* The dots part, and there is room for a number. */
+.cr-pagination__gap:hover > i:first-child { translate: -4px; }
+.cr-pagination__gap:hover > i:last-child { translate: 4px; }
+
+.cr-pagination__jump {
+  background: var(--cr-color-bg-surface);
+  box-shadow: inset 0 0 0 1px var(--cr-color-focus);
+  color: inherit;
+  font: inherit;
+  font-size: var(--cr-font-size-sm);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  outline: none;
+}
+
+@media (pointer: coarse) {
+  .cr-pagination__gap,
+  .cr-pagination__jump { height: var(--cr-control-height-sm); }
+  .cr-pagination__jump { font-size: 16px; }
+}
+
+.cr-pagination__summary {
+  color: var(--cr-color-text-secondary);
+  font-size: var(--cr-font-size-md);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The ink travels to the page you pick. */
+.cr-pagination {
+  position: relative;
+  isolation: isolate;
+}
+
+.cr-pagination[data-glide] .cr-pagination__page[aria-current='page'] {
+  background: none;
+  color: var(--cr-color-text-link);
+  transition: none;
+}
+
+.cr-pagination > .cr-glide {
+  border-radius: var(--cr-radius-button);
+}
+
+/* The whole row fits a phone. */
+@media (max-width: 480px) {
+  .cr-pagination:not([data-variant='compact']) {
+    flex-wrap: nowrap;
+    gap: 0;
+  }
+
+  .cr-pagination:not([data-variant='compact']) :is(.cr-pagination__page, .cr-pagination__step, .cr-pagination__gap, .cr-pagination__jump) {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 28px;
+    padding: 0 var(--cr-space-1);
+  }
+}

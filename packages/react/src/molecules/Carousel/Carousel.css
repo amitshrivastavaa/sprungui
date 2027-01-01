@@ -1,0 +1,170 @@
+.cr-carousel {
+  --cr-dot-a: 0;
+  --cr-dot-b: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--cr-space-2);
+  width: 100%;
+  font-family: var(--cr-font-family-sans);
+}
+
+.cr-carousel__stage { position: relative; }
+
+.cr-carousel__track {
+  display: flex;
+  gap: var(--cr-gap);
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: var(--cr-radius-2xl);
+  list-style: none;
+}
+
+.cr-carousel__track::-webkit-scrollbar { display: none; }
+
+.cr-carousel__track:focus-visible {
+  outline: var(--cr-focus-width) solid var(--cr-color-focus);
+  outline-offset: var(--cr-focus-offset);
+}
+
+.cr-carousel__slide {
+  flex: none;
+  box-sizing: border-box;
+  width: calc((100% - (var(--cr-show) - 1) * var(--cr-gap)) / var(--cr-show));
+  scroll-snap-align: start;
+  /* What it gives when it is pulled past an end. */
+  translate: var(--cr-over, 0px);
+}
+
+.cr-carousel[data-parallax] .cr-carousel__slide img { scale: 1.16; translate: calc(var(--cr-from, 0) * -7%); }
+
+/* On its way out a slide steps back. */
+.cr-carousel__slide > div {
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--cr-radius-2xl);
+  opacity: calc(1 - var(--cr-away, 0) * 0.35);
+  transform: scale(calc(1 - var(--cr-away, 0) * 0.07));
+}
+
+.cr-carousel__slide img { user-select: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  .cr-carousel__track { cursor: grab; }
+}
+
+.cr-carousel .cr-carousel__track[data-moving] { scroll-snap-type: none; }
+
+/* While it is pulled or thrown, it stops where the hand lets go and not at the next slide. */
+.cr-carousel .cr-carousel__track[data-pulled] {
+  scroll-snap-type: none;
+  cursor: grabbing;
+  user-select: none;
+}
+
+.cr-carousel__arrow {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--cr-color-glass-edge);
+  border-radius: var(--cr-radius-full);
+  background: var(--cr-color-bg-surface);
+  box-shadow: var(--cr-shadow-md);
+  color: var(--cr-color-text-default);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: transform var(--cr-trail), opacity var(--cr-lead), pointer-events 0s;
+}
+
+.cr-carousel__arrow[data-side='start'] { inset-inline-start: 12px; }
+.cr-carousel__arrow[data-side='end'] { inset-inline-end: 12px; }
+.cr-carousel__arrow > .cr-icon { transition: translate var(--cr-lead); }
+.cr-carousel__arrow[data-side='start']:hover > .cr-icon { translate: -2px; }
+.cr-carousel__arrow[data-side='end']:hover > .cr-icon { translate: 2px; }
+[dir='rtl'] .cr-carousel__arrow > .cr-icon { scale: -1 1; }
+[dir='rtl'] .cr-carousel__arrow[data-side='start']:hover > .cr-icon { translate: 2px; }
+[dir='rtl'] .cr-carousel__arrow[data-side='end']:hover > .cr-icon { translate: -2px; }
+.cr-carousel__arrow:active { transform: translateY(-50%) scale(0.9); }
+
+.cr-carousel__arrow[aria-disabled] {
+  opacity: 0;
+  transform: translateY(-50%) scale(0.6);
+  pointer-events: none;
+  /* It goes on catching quick clicks for a moment, or the last of them would land on the slide. */
+  transition: transform var(--cr-trail), opacity var(--cr-lead), pointer-events 0s 0.6s allow-discrete;
+}
+
+.cr-carousel__arrow:focus-visible {
+  opacity: 1;
+  outline: var(--cr-focus-width) solid var(--cr-color-focus);
+  outline-offset: var(--cr-focus-offset);
+}
+
+.cr-carousel__dots {
+  justify-self: center;
+  max-width: 168px;
+  overflow: clip;
+  overflow-clip-margin: 2px;
+  direction: ltr;
+}
+
+.cr-carousel__dots > div {
+  position: relative;
+  display: flex;
+  transform: translateX(calc(var(--cr-dots-by, 0) * -24px));
+}
+
+/* 24 pixels for a finger, 6 for the eye. */
+.cr-carousel__dots button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--cr-radius-full);
+  background: transparent;
+  cursor: pointer;
+}
+
+.cr-carousel__dots button::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cr-color-border-strong);
+  transform: scale(var(--cr-size, 1));
+  transition: scale var(--cr-lead);
+}
+
+.cr-carousel__dots button:hover::before { scale: 1.5; }
+
+.cr-carousel__dots button:focus-visible {
+  outline: var(--cr-focus-width) solid var(--cr-color-focus);
+  outline-offset: -2px;
+}
+
+/* From --cr-dot-a to --cr-dot-b. */
+.cr-carousel__dot {
+  position: absolute;
+  top: 8px;
+  left: calc(var(--cr-dot-a) * 24px + 5px);
+  width: calc((var(--cr-dot-b) - var(--cr-dot-a)) * 24px + 14px);
+  height: 8px;
+  border-radius: 4px;
+  background: var(--cr-color-ink-bg);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-carousel__slide > div { opacity: 1; transform: none; }
+  .cr-carousel[data-parallax] .cr-carousel__slide img { translate: none; }
+}

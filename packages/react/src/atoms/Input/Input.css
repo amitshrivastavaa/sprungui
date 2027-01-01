@@ -1,0 +1,117 @@
+/*
+ * Text fields share one look: a shallow hollow in the page. When one takes the focus, a blue line runs both ways along
+ * the edge from where you pressed, or from the start. It is red when invalid.
+ */
+.cr-input {
+  --cr-line-on: var(--cr-color-focus);
+  --cr-line-from: var(--cr-tx, 0px);
+  --cr-edge: linear-gradient(90deg, var(--cr-color-border-strong) calc(var(--cr-line-from) - var(--cr-line-at)), var(--cr-line-on) 0 calc(var(--cr-line-from) + var(--cr-line-at)), var(--cr-color-border-strong) 0);
+  --cr-caret: none;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: calc(var(--cr-control-height-md) + 4px);
+  padding: 0 13px;
+  border: 1px solid transparent;
+  border-radius: calc(var(--cr-radius-control) + 4px);
+  background: var(--cr-caret), linear-gradient(var(--cr-color-glass-control) 0 0) padding-box, var(--cr-edge) border-box;
+  box-shadow: var(--cr-well);
+  color: var(--cr-color-text-default);
+  font: inherit;
+  font-family: var(--cr-font-family-sans);
+  font-size: var(--cr-font-size-md);
+  transition: --cr-line-at var(--cr-trail), box-shadow var(--cr-lead);
+}
+
+[dir='rtl'] .cr-input {
+  --cr-line-from: var(--cr-tx, 100%);
+}
+
+/* The caret glides to its place, its front edge first. internal/caret.ts says where that is. */
+@property --cr-caret-a { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --cr-caret-b { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --cr-caret-on { syntax: '<number>'; inherits: false; initial-value: 1; }
+
+.cr-input[data-caret] {
+  --cr-caret: linear-gradient(color-mix(in srgb, var(--cr-line-on) calc(var(--cr-caret-on) * 100%), transparent) 0 0) var(--cr-caret-a) 50% / calc(var(--cr-caret-b) - var(--cr-caret-a)) 1.35em no-repeat padding-box;
+  caret-color: transparent;
+  --cr-blink: cr-caret;
+  animation: var(--cr-blink) 1.1s 0.45s infinite;
+}
+
+.cr-input[data-caret^='on'] {
+  transition: --cr-line-at var(--cr-trail), box-shadow var(--cr-lead), --cr-caret-b 70ms ease-out, --cr-caret-a 150ms var(--cr-pull);
+}
+
+.cr-input[data-caret^='back'] {
+  transition: --cr-line-at var(--cr-trail), box-shadow var(--cr-lead), --cr-caret-a 70ms ease-out, --cr-caret-b 150ms var(--cr-pull);
+}
+
+/* The same blink under another name, so that it starts over with every move. */
+.cr-input[data-caret$='again'] {
+  --cr-blink: cr-caret-again;
+}
+
+@keyframes cr-caret { 45%, 75% { --cr-caret-on: 0; } 30%, 90% { --cr-caret-on: 1; } }
+@keyframes cr-caret-again { 45%, 75% { --cr-caret-on: 0; } 30%, 90% { --cr-caret-on: 1; } }
+
+.cr-input::placeholder {
+  color: var(--cr-color-text-muted);
+}
+
+.cr-input:hover:not(:disabled) {
+  box-shadow: var(--cr-well), 0 0 0 4px color-mix(in srgb, var(--cr-color-text-default) 5%, transparent);
+}
+
+.cr-input:focus-visible:not(:disabled) {
+  --cr-line-at: 100%;
+  outline: none;
+  box-shadow: inset 0 1px 2.5px transparent, 0 0 0 4px var(--cr-color-accent-subtle), 0 6px 16px -8px color-mix(in srgb, var(--cr-color-focus) 45%, transparent);
+}
+
+.cr-input[aria-invalid='true'] {
+  --cr-line-on: var(--cr-color-danger-text);
+  --cr-line-at: 100%;
+}
+
+.cr-input[aria-invalid='true'] {
+  animation: cr-input-no calc(var(--cr-motion-duration-draw) * 0.8) ease-out;
+}
+
+.cr-input[aria-invalid='true'][data-caret] {
+  animation: cr-input-no calc(var(--cr-motion-duration-draw) * 0.8) ease-out, var(--cr-blink) 1.1s 0.45s infinite;
+}
+
+.cr-input[aria-invalid='true']:focus-visible {
+  box-shadow: inset 0 1px 2.5px transparent, 0 0 0 4px var(--cr-color-status-failed-bg);
+}
+
+/* A refused value says no: a small, dying shake of the head. */
+@keyframes cr-input-no {
+  15% { transform: translateX(-5px); animation-timing-function: ease-in-out; }
+  38% { transform: translateX(4px); animation-timing-function: ease-in-out; }
+  62% { transform: translateX(-2.5px); animation-timing-function: ease-in-out; }
+  82% { transform: translateX(1px); animation-timing-function: ease-in-out; }
+}
+
+.cr-input:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.cr-input[data-size='sm'] {
+  border-radius: calc(var(--cr-radius-control) + 2px);
+  min-height: var(--cr-control-height-sm);
+  font-size: var(--cr-font-size-sm);
+}
+
+textarea.cr-input {
+  padding: 11px 13px;
+  line-height: var(--cr-font-line-height-normal);
+  resize: vertical;
+}
+
+/* An iPhone zooms the page into a field whose letters are smaller than this. */
+@media (pointer: coarse) {
+  .cr-input,
+  .cr-input[data-size='sm'] { font-size: 16px; }
+}

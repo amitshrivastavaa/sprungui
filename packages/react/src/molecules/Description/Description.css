@@ -1,0 +1,90 @@
+.cr-description {
+  display: grid;
+  margin: 0;
+  color: var(--cr-color-text-default);
+  font-family: var(--cr-font-family-sans);
+  font-size: var(--cr-font-size-md);
+}
+
+.cr-description[data-layout='columns'] {
+  grid-template-columns: auto 1fr;
+  column-gap: var(--cr-space-6);
+}
+
+/* Rows under fine lines, and a pale tile behind the one you are reading. */
+.cr-description__row {
+  position: relative;
+  isolation: isolate;
+  padding-block: 9px;
+}
+
+.cr-description__row + .cr-description__row {
+  border-top: 1px solid var(--cr-color-border-default);
+}
+
+.cr-description__row::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 2px -10px;
+  border-radius: var(--cr-radius-md);
+  background: var(--cr-color-bg-subtle);
+  opacity: 0;
+  scale: 0.98 0.8;
+  transition: opacity var(--cr-lead), scale var(--cr-lead);
+}
+
+.cr-description__row:hover::before {
+  opacity: 1;
+  scale: 1;
+}
+
+.cr-description[data-layout='columns'] .cr-description__row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+
+.cr-description[data-layout='stacked'] .cr-description__row {
+  display: grid;
+  gap: 2px;
+}
+
+.cr-description__term {
+  color: var(--cr-color-text-muted);
+  transition: color var(--cr-lead);
+}
+
+.cr-description__row:hover .cr-description__term {
+  color: var(--cr-color-text-default);
+}
+
+.cr-description__details {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cr-description__value {
+  border-radius: 4px;
+  background: linear-gradient(var(--cr-picked) 0 0) 0 0 / 0 100% no-repeat;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cr-description__value[data-changed] { animation: cr-description-mark 1.4s var(--cr-pull); }
+  .cr-description__value[data-changed='again'] { animation-name: cr-description-mark-again; }
+}
+
+@keyframes cr-description-mark {
+  from { background-position: 0 0; background-size: 0 100%; }
+  35%, 60% { background-position: 0 0; background-size: 100% 100%; }
+  61% { background-position: 100% 0; background-size: 100% 100%; }
+  to { background-position: 100% 0; background-size: 0 100%; }
+}
+
+@keyframes cr-description-mark-again {
+  from { background-position: 0 0; background-size: 0 100%; }
+  35%, 60% { background-position: 0 0; background-size: 100% 100%; }
+  61% { background-position: 100% 0; background-size: 100% 100%; }
+  to { background-position: 100% 0; background-size: 0 100%; }
+}

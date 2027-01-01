@@ -1,0 +1,394 @@
+/*
+ * What every Sprung UI block shares: one surface per block, with its rows as tiles inside. What is live or waits for a
+ * person is ink, dark in both themes. The fallbacks are for library versions before 0.7.
+ */
+.crb {
+  /* The front of anything that moves sets off first, and the rest follows. */
+  --crb-pull: var(--cr-pull, cubic-bezier(0.28, 0.08, 0.2, 1));
+  --crb-lead: 440ms var(--crb-pull);
+  --crb-trail: 640ms var(--crb-pull);
+  --crb-ink: var(--cr-color-bg-ink, var(--cr-color-ink-bg));
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--cr-color-glass-edge);
+  border-radius: calc(var(--cr-radius-xl) + 6px);
+  background: var(--cr-color-glass-sheet);
+  box-shadow: var(--cr-shadow-sheet), inset 0 1px 0 var(--cr-color-glass-highlight);
+  color: var(--cr-color-text-default);
+  font-family: var(--cr-font-family-sans);
+  font-size: var(--cr-font-size-sm);
+  line-height: var(--cr-font-line-height-normal);
+}
+
+.crb *,
+.crb *::before,
+.crb *::after {
+  box-sizing: border-box;
+}
+
+:where(.crb) :where(h2, h3, h4, p, ul, ol, dl, dd, figure) {
+  margin: 0;
+  padding: 0;
+}
+
+:where(.crb) :where(ul, ol) {
+  list-style: none;
+}
+
+.crb__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cr-space-3) var(--cr-space-6);
+  padding: var(--cr-space-6) var(--cr-space-6) var(--cr-space-5);
+}
+
+.crb__titles {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.crb__title {
+  font-family: var(--cr-font-family-display);
+  font-size: var(--cr-font-size-2xl);
+  font-weight: var(--cr-font-weight-medium);
+  letter-spacing: -0.03em;
+  line-height: var(--cr-font-line-height-tight);
+}
+
+.crb .crb__summary {
+  margin-top: var(--cr-space-1);
+  color: var(--cr-color-text-muted);
+  font-size: var(--cr-font-size-md);
+}
+
+.crb__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cr-space-2);
+}
+
+.crb-rule {
+  border-top: 1px solid var(--cr-color-border-default);
+}
+
+/* The content follows its title without a line between them. */
+.crb__head + .crb-rule {
+  border-top: 0;
+}
+
+/* Rows as tiles, one after another. */
+.crb .crb-tiles {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  padding: 0 var(--cr-space-3) var(--cr-space-3);
+}
+
+.crb-tiles > li {
+  position: relative;
+  border-radius: var(--cr-radius-lg);
+  /* Solid, so that a row on its way to another place covers the ones it passes. */
+  background: linear-gradient(var(--cr-color-bg-subtle) 0 0), var(--cr-color-bg-surface);
+  animation: crb-rise var(--crb-trail) backwards;
+}
+
+.crb-tiles > li:nth-child(2) { animation-delay: 50ms; }
+.crb-tiles > li:nth-child(3) { animation-delay: 100ms; }
+.crb-tiles > li:nth-child(4) { animation-delay: 150ms; }
+.crb-tiles > li:nth-child(n + 5) { animation-delay: 200ms; }
+
+/*
+ * A row that goes live is poured full of ink from its start, and the ink runs out the other way when it is over. Text
+ * and background never fade past each other. In a dark theme an edge is what lifts ink off the tiles around it.
+ */
+.crb-tiles > li::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--crb-ink);
+  clip-path: inset(0 0 0 100%);
+  pointer-events: none;
+  transition: clip-path var(--crb-lead);
+}
+
+.crb-tiles > li.cr-ink::before {
+  visibility: hidden;
+  clip-path: inset(0);
+  transition: none;
+}
+
+.crb-tiles > li.cr-ink {
+  animation: crb-rise var(--crb-trail) backwards, crb-pour var(--crb-lead);
+  background: var(--cr-color-bg-ink, var(--cr-color-bg-subtle));
+  box-shadow: inset 0 0 0 1px var(--cr-color-border-default);
+}
+
+/* The light round what works is blue, and round what waits for a person amber. */
+.crb .cr-light[data-light='running'] {
+  --cr-light: var(--cr-blue-300);
+}
+
+/* A value on a chart. */
+.crb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 var(--cr-space-3);
+  border-radius: var(--cr-radius-full);
+  background: var(--crb-ink);
+  color: var(--cr-gray-0);
+  font-weight: var(--cr-font-weight-semibold);
+  white-space: nowrap;
+}
+
+.crb-mark {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--crb-ink);
+  color: var(--cr-gray-0);
+  font-weight: var(--cr-font-weight-semibold);
+  font-size: var(--cr-font-size-sm);
+}
+
+/* On ink the disc needs an edge. */
+.cr-ink .crb-mark:not([data-status='waiting'], [data-status='done'], [data-status='failed']) {
+  background: var(--cr-color-bg-subtle, transparent);
+}
+
+.crb-mark svg {
+  width: 56%;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.crb-mark i {
+  width: 3px;
+  height: 42%;
+  border-radius: 2px;
+  background: var(--cr-blue-300, currentcolor);
+  animation: crb-mark-bar 620ms ease-in-out infinite alternate;
+}
+
+.crb-mark i:nth-child(2) { animation-duration: 780ms; animation-delay: -500ms; }
+.crb-mark i:nth-child(3) { animation-duration: 550ms; animation-delay: -300ms; }
+
+.crb-mark[data-status='waiting'] i {
+  width: 34%;
+  height: 34%;
+  border-radius: 50%;
+  background: var(--cr-color-signal-bg, currentcolor);
+  animation: crb-mark-beat 1.4s ease-in-out infinite;
+}
+
+.crb-mark[data-status='done'] { background: var(--cr-color-button-done, var(--crb-ink)); }
+.crb-mark[data-status='failed'] { background: var(--cr-color-danger-bg); }
+
+.crb-mark:is([data-status='done'], [data-status='failed']) {
+  animation: crb-mark-open var(--crb-trail);
+}
+
+.crb-mark path {
+  stroke-dasharray: 1;
+  animation: crb-draw var(--crb-trail) 180ms backwards;
+}
+
+/* The highlight of useGlide lies under what is picked: a raised piece in a track, pale blue in a list. */
+.crb :has(> .crb-glide) {
+  isolation: isolate;
+}
+
+.crb .crb-glide {
+  position: absolute;
+  z-index: -1;
+  border-radius: var(--cr-radius-lg);
+  background: var(--cr-raised, var(--cr-color-bg-surface));
+  box-shadow: var(--cr-raised-shadow, 0 0 0 1px var(--cr-color-border-default));
+  pointer-events: none;
+  animation: none;
+  transition: top var(--crb-trail), bottom var(--crb-lead), left var(--crb-trail), right var(--crb-lead), opacity var(--cr-motion-duration-base);
+}
+
+.crb .crb-glide[data-down='false'] { transition: top var(--crb-lead), bottom var(--crb-trail), left var(--crb-trail), right var(--crb-lead); }
+.crb .crb-glide[data-right='false'] { transition: top var(--crb-trail), bottom var(--crb-lead), left var(--crb-lead), right var(--crb-trail); }
+.crb .crb-glide[data-down='false'][data-right='false'] { transition: top var(--crb-lead), bottom var(--crb-trail), left var(--crb-lead), right var(--crb-trail); }
+.crb ul > .crb-glide { background: var(--cr-picked, var(--cr-color-bg-subtle)); box-shadow: none; }
+.crb .crb-glide::before { content: none; }
+.crb .crb-glide[data-still] { transition: none; }
+.crb .crb-glide[data-off] { opacity: 0; }
+
+@keyframes crb-rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes crb-pour { from { clip-path: inset(0 100% -20px 0 round 14px); } to { clip-path: inset(0 0 -20px 0 round 14px); } }
+@keyframes crb-mark-open { from { clip-path: circle(0); } to { clip-path: circle(51%); } }
+@keyframes crb-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes crb-mark-bar { from { transform: scaleY(0.35); } }
+@keyframes crb-mark-beat { 50% { transform: scale(1.35); } }
+
+.crb-muted {
+  color: var(--cr-color-text-muted);
+}
+
+.crb-strong {
+  font-weight: var(--cr-font-weight-semibold);
+}
+
+.crb-danger {
+  color: var(--cr-color-danger-text);
+}
+
+.crb-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.crb-mono {
+  font-family: var(--cr-font-family-mono);
+  font-size: 0.94em;
+  overflow-wrap: anywhere;
+}
+
+.crb-label {
+  color: var(--cr-color-text-muted);
+  font-size: var(--cr-font-size-xs);
+  font-weight: var(--cr-font-weight-medium);
+}
+
+.crb-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A quiet button for rows and marks, with the same focus ring as the library. */
+.crb-plain {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.crb :is(.crb-plain, .crb-hold, .crb-focus):focus-visible {
+  outline: var(--cr-focus-width) solid var(--cr-color-focus);
+  outline-offset: var(--cr-focus-offset);
+}
+
+.crb-hold {
+  --crb-disc: 14px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: var(--cr-control-height-md);
+  padding: 0 18px 0 42px;
+  border: 0;
+  border-radius: var(--cr-radius-button, var(--cr-radius-control, var(--cr-radius-md)));
+  background: var(--cr-color-button-bg, var(--cr-color-ink-bg));
+  color: var(--cr-color-button-fg, var(--cr-color-ink-fg));
+  font: inherit;
+  font-size: var(--cr-font-size-md);
+  font-weight: var(--cr-font-weight-semibold);
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: scale var(--crb-lead);
+}
+
+.crb-hold[data-holding] {
+  scale: 0.98;
+}
+
+.crb-hold:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.crb-hold > span,
+.crb-hold__fill > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cr-space-2);
+}
+
+/* A disc that opens while the button is held. It carries a second copy of the label, so the word reads on both sides of its edge. */
+.crb-hold .crb-hold__fill {
+  position: absolute;
+  inset: 0;
+  gap: 0;
+  padding: 0 18px 0 42px;
+  background: var(--cr-color-button-fill, var(--cr-color-accent-bg));
+  color: var(--cr-color-button-fill-fg, var(--cr-color-accent-fg));
+  clip-path: circle(var(--crb-disc) at 18px 50%);
+  transition: clip-path var(--crb-lead);
+}
+
+/* A small square on the disc, which turns while the button is held. */
+.crb-hold__fill > i {
+  position: absolute;
+  top: calc(50% - 4px);
+  left: 14px;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: currentcolor;
+  transition: rotate var(--crb-lead);
+}
+
+.crb-hold[data-holding] .crb-hold__fill > i {
+  rotate: 180deg;
+  transition: rotate var(--crb-hold) linear;
+}
+
+.crb-hold[data-tone='danger'] .crb-hold__fill {
+  background: var(--cr-color-danger-bg);
+  color: var(--cr-color-danger-fg);
+}
+
+.crb-hold[data-holding] .crb-hold__fill {
+  clip-path: circle(142% at 18px 50%);
+  transition: clip-path var(--crb-hold) linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crb *,
+  .crb *::before,
+  .crb *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  /* The fill is information, not decoration: it says how long is left. */
+  .crb .crb-hold[data-holding] .crb-hold__fill {
+    transition-duration: var(--crb-hold) !important;
+  }
+}
+
+/* An iPhone zooms the page into a field with smaller letters. */
+@media (pointer: coarse) {
+  .crb :is(input:not([type='range'], [type='checkbox'], [type='radio']), textarea, select) {
+    font-size: 16px;
+  }
+}

@@ -1,0 +1,111 @@
+/*
+ * Sprung UI in a shadcn/ui app: takes its colours, corners and font from the app's own theme variables
+ * (--primary, --radius, --border and so on), so both sets of components look like one. Import it after
+ * tokens.css. Light and dark follow the app, because its variables change with .dark.
+ *
+ * For themes whose variables hold whole colours, as shadcn has written them since Tailwind v4. A theme
+ * with bare HSL numbers ("--primary: 222 47% 11%") needs hsl() around them first.
+ */
+:root {
+  /* Surfaces: flat and opaque, with the app's border. */
+  --cr-color-bg-canvas: var(--background);
+  --cr-color-bg-surface: var(--card);
+  --cr-color-bg-raised: var(--popover);
+  --cr-color-bg-subtle: var(--muted);
+  /* Dark in both themes, in the app's own hue. */
+  --cr-color-bg-ink: oklch(from var(--foreground) min(l, 0.22) min(c, 0.04) h);
+  --cr-color-bg-inverse: var(--foreground);
+  --cr-color-glass-tint: var(--card);
+  --cr-color-glass-window: var(--card);
+  --cr-color-glass-tile: var(--card);
+  --cr-color-glass-sheet: var(--card);
+  --cr-color-glass-surface: var(--card);
+  --cr-color-glass-control: var(--background);
+  --cr-color-glass-popover: var(--popover);
+  --cr-color-glass-edge: var(--border);
+  --cr-color-glass-highlight: transparent;
+  --cr-glass-opacity-window: 100%;
+  --cr-glass-opacity-tile: 100%;
+  --cr-glass-opacity-sheet: 100%;
+  --cr-glass-opacity-popover: 100%;
+  --cr-glass-opacity-control: 100%;
+  --cr-glass-filter-window: none;
+  --cr-glass-filter-sheet: none;
+  --cr-gradient-canvas: none;
+  --cr-gradient-horizon: none;
+
+  /* Text. Sprung UI puts muted text on tinted pills, so it is a step stronger than --muted-foreground to stay readable there. */
+  --cr-color-text-default: var(--foreground);
+  --cr-color-text-secondary: color-mix(in oklab, var(--foreground) 82%, var(--background));
+  --cr-color-text-muted: color-mix(in oklab, var(--muted-foreground) 80%, var(--foreground));
+  --cr-color-text-inverse: var(--background);
+  --cr-color-text-link: var(--primary);
+
+  /* Charts: the theme's own five, and one more between the first and the last. */
+  --cr-color-data-1: var(--chart-1, var(--primary));
+  --cr-color-data-2: var(--chart-2, var(--primary));
+  --cr-color-data-3: var(--chart-3, var(--primary));
+  --cr-color-data-4: var(--chart-4, var(--primary));
+  --cr-color-data-5: var(--chart-5, var(--primary));
+  --cr-color-data-6: color-mix(in oklab, var(--cr-color-data-1), var(--cr-color-data-5));
+
+  --cr-color-border-default: var(--border);
+  --cr-color-border-strong: color-mix(in oklab, var(--border), var(--foreground) 22%);
+  --cr-color-focus: var(--ring);
+
+  /* The primary action is the app's primary. */
+  --cr-color-accent-bg: var(--primary);
+  --cr-color-accent-bg-hover: color-mix(in oklab, var(--primary) 88%, var(--background));
+  --cr-color-accent-bg-active: color-mix(in oklab, var(--primary) 80%, var(--background));
+  --cr-color-accent-fg: var(--primary-foreground);
+  --cr-color-accent-subtle: color-mix(in oklab, var(--primary) 12%, transparent);
+  /* The main button is the app's primary too, so the disc that fills it is a shade of the same colour. */
+  --cr-color-button-bg: var(--primary);
+  --cr-color-button-fg: var(--primary-foreground);
+  --cr-color-button-fill: color-mix(in oklab, var(--primary) 82%, var(--primary-foreground));
+  --cr-color-button-fill-fg: var(--primary-foreground);
+  --cr-color-ink-bg: var(--foreground);
+  --cr-color-ink-bg-hover: color-mix(in oklab, var(--foreground) 85%, var(--background));
+  --cr-color-ink-fg: var(--background);
+  --cr-color-ink-subtle: color-mix(in oklab, var(--foreground) 8%, transparent);
+  --cr-color-tether-slack: color-mix(in oklab, var(--foreground) 22%, transparent);
+
+  /* --destructive as text and behind white text, darkened or lightened just enough to be readable as both. */
+  --cr-color-danger-bg: color-mix(in oklab, var(--destructive) 78%, black);
+  --cr-color-danger-bg-hover: color-mix(in oklab, var(--destructive) 68%, black);
+  --cr-color-danger-fg: white;
+  --cr-color-danger-text: color-mix(in oklab, var(--destructive) 82%, var(--foreground));
+
+  /* Amber for what waits on a person, green for done and added: these keep their own colours in every theme. */
+  --cr-color-status-running-fg: var(--cr-color-text-secondary);
+  --cr-color-status-running-bg: var(--cr-color-ink-subtle);
+  --cr-color-status-blocked-fg: var(--cr-color-text-muted);
+  --cr-color-status-blocked-bg: color-mix(in oklab, var(--foreground) 5%, transparent);
+  --cr-color-status-failed-fg: var(--cr-color-danger-text);
+  --cr-color-status-failed-bg: color-mix(in oklab, var(--destructive) 10%, transparent);
+  --cr-color-risk-low-fg: var(--cr-color-text-muted);
+  --cr-color-risk-low-bg: color-mix(in oklab, var(--foreground) 5%, transparent);
+  --cr-color-risk-high-fg: var(--cr-color-danger-text);
+  --cr-color-risk-high-bg: color-mix(in oklab, var(--destructive) 10%, transparent);
+  --cr-color-diff-removed-fg: var(--cr-color-danger-text);
+  --cr-color-diff-removed-bg: color-mix(in oklab, var(--destructive) 10%, transparent);
+
+  /* Corners step around --radius, as shadcn's do. Controls take it too, in place of capsules. */
+  --cr-radius-control: calc(var(--radius) * 0.8);
+  --cr-radius-button: var(--cr-radius-control);
+  --cr-radius-sm: calc(var(--radius) * 0.6);
+  --cr-radius-md: calc(var(--radius) * 0.8);
+  --cr-radius-lg: var(--radius);
+  --cr-radius-xl: calc(var(--radius) * 1.4);
+  --cr-radius-2xl: calc(var(--radius) * 1.8);
+
+  --cr-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.05);
+  --cr-shadow-card: 0 1px 2px rgb(0 0 0 / 0.05);
+  --cr-shadow-md: 0 1px 3px rgb(0 0 0 / 0.1), 0 1px 2px rgb(0 0 0 / 0.06);
+  --cr-shadow-sheet: 0 4px 12px rgb(0 0 0 / 0.08);
+  --cr-shadow-accent: none;
+
+  /* The app's typeface, if its theme names one. */
+  --cr-font-family-sans: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+  --cr-font-family-display: var(--font-heading, var(--font-sans, ui-sans-serif, system-ui, sans-serif));
+}

@@ -1,0 +1,37 @@
+.cr-stack {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.cr-stack[data-direction='row'] {
+  flex-flow: row wrap;
+  align-items: center;
+}
+
+.cr-stack[data-nowrap] {
+  flex-wrap: nowrap;
+}
+
+/* Long words and wide tables shrink with the stack instead of pushing it open. */
+.cr-stack > * {
+  min-width: 0;
+}
+
+ul.cr-stack,
+ol.cr-stack {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cr-stack[data-align='start'] { align-items: flex-start; }
+.cr-stack[data-align='center'] { align-items: center; }
+.cr-stack[data-align='end'] { align-items: flex-end; }
+.cr-stack[data-align='stretch'] { align-items: stretch; }
+.cr-stack[data-align='baseline'] { align-items: baseline; }
+
+.cr-stack[data-justify='center'] { justify-content: center; }
+.cr-stack[data-justify='end'] { justify-content: flex-end; }
+.cr-stack[data-justify='between'] { justify-content: space-between; }

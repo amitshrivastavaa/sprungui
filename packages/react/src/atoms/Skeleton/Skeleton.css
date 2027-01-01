@@ -1,0 +1,109 @@
+/*
+ * One light passes over all of them: it hangs on the window and not on each piece, so what loads together shines together.
+ */
+.cr-skeleton,
+.cr-skeleton-for[data-loading]:not([data-shape='line']),
+.cr-skeleton-for[data-loading] > span {
+  --cr-skeleton: color-mix(in srgb, var(--cr-color-text-default) 9%, transparent);
+  --cr-skeleton-light: color-mix(in srgb, var(--cr-color-text-default) 3%, transparent);
+  background: linear-gradient(100deg, var(--cr-skeleton) 42%, var(--cr-skeleton-light) 50%, var(--cr-skeleton) 58%) 150% 0 / 250vw 100% fixed;
+  animation: cr-skeleton-pass 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.cr-skeleton {
+  display: block;
+  height: 12px;
+  border-radius: var(--cr-radius-full);
+}
+
+.cr-skeleton[data-shape='block'] {
+  height: 64px;
+  border-radius: var(--cr-radius-lg);
+}
+
+.cr-skeleton[data-shape='circle'] {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+/* Around text: each line gets a bar as long as its words. */
+.cr-skeleton-for[data-loading] {
+  user-select: none;
+  pointer-events: none;
+}
+
+.cr-skeleton-for[data-loading] > span {
+  border-radius: 0.45em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  color: transparent;
+}
+
+.cr-skeleton-for[data-loading] > span * { visibility: hidden; }
+
+/* Around a picture or a part: its own box. */
+.cr-skeleton-for:not([data-shape='line']) {
+  display: block;
+  border-radius: var(--cr-radius-lg);
+}
+
+.cr-skeleton-for:not([data-shape='line']) > span {
+  display: block;
+  background: none;
+  animation: none;
+}
+
+.cr-skeleton-for[data-shape='circle'] {
+  width: fit-content;
+  border-radius: 50%;
+}
+
+.cr-skeleton-for[data-loading]:not([data-shape='line']) > span { visibility: hidden; }
+
+/* What arrives is uncovered from its start, as the light would. */
+@property --cr-skeleton-out {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 130%;
+}
+
+/* The grey stays under it until it is covered, so nothing is ever empty in between. */
+@media (prefers-reduced-motion: no-preference) {
+  .cr-skeleton-for[data-arrived]:not([data-shape='line']) {
+    animation: cr-skeleton-rest var(--cr-motion-duration-draw) linear;
+  }
+
+  .cr-skeleton-for[data-arrived]:not([data-shape='line']) > span {
+    mask: linear-gradient(100deg, #000 calc(var(--cr-skeleton-out) - 30%), transparent var(--cr-skeleton-out));
+    animation: cr-skeleton-out var(--cr-motion-duration-draw) var(--cr-pull);
+  }
+
+  /* Words: the bar drains to its end while they darken. */
+  .cr-skeleton-for[data-arrived][data-shape='line'] > span {
+    border-radius: 0.45em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    background: linear-gradient(100deg, transparent calc(var(--cr-skeleton-out) - 30%), color-mix(in srgb, var(--cr-color-text-default) 9%, transparent) var(--cr-skeleton-out));
+    animation: cr-skeleton-out var(--cr-motion-duration-draw) var(--cr-pull), cr-skeleton-words calc(var(--cr-motion-duration-draw) * 0.6) var(--cr-pull);
+  }
+}
+
+@keyframes cr-skeleton-out { from { --cr-skeleton-out: 0%; } }
+@keyframes cr-skeleton-words { from { color: transparent; } }
+@keyframes cr-skeleton-rest {
+  from, 65% { background-color: color-mix(in srgb, var(--cr-color-text-default) 9%, transparent); }
+  to { background-color: transparent; }
+}
+
+@keyframes cr-skeleton-pass {
+  from { background-position: 125% 0; }
+  to { background-position: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-skeleton,
+  .cr-skeleton-for[data-loading],
+  .cr-skeleton-for > span { animation: none !important; }
+}

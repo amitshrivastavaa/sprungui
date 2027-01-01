@@ -1,0 +1,24 @@
+/* Green runs in from where you pressed. */
+.cr-copy-button[data-copied] {
+  --cr-button-flood: var(--cr-color-status-done-bg);
+  border-color: transparent;
+  color: var(--cr-color-status-done-fg);
+}
+
+.cr-copy-button.cr-copy-button[data-copied]::before {
+  --cr-flood: 145%;
+  animation: cr-copy-flood var(--cr-lead);
+}
+
+@keyframes cr-copy-flood {
+  from { --cr-flood: 0%; }
+}
+
+.cr-copy-button[data-copied] .cr-icon {
+  animation: cr-stroke var(--cr-lead);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-copy-button .cr-icon,
+  .cr-copy-button::before { animation: none !important; }
+}

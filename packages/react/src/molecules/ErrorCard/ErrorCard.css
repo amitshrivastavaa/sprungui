@@ -1,0 +1,64 @@
+.cr-error-card {
+  display: grid;
+  gap: var(--cr-space-3);
+  padding: var(--cr-space-5);
+  border-radius: var(--cr-radius-2xl);
+  box-shadow: var(--cr-shadow-card), inset 0 0 0 1px var(--cr-color-status-failed-bg);
+  color: var(--cr-color-text-default);
+  font-family: var(--cr-font-family-sans);
+  font-size: var(--cr-font-size-md);
+}
+
+.cr-error-card__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: var(--cr-font-size-xl);
+  font-weight: var(--cr-font-weight-semibold);
+}
+
+.cr-error-card__description {
+  margin: 0;
+  color: var(--cr-color-text-secondary);
+  line-height: var(--cr-font-line-height-normal);
+}
+
+.cr-error-card__details {
+  margin: 0;
+  position: relative;
+  padding: var(--cr-space-3) var(--cr-space-4) var(--cr-space-3) var(--cr-space-5);
+  overflow-x: auto;
+  background: var(--cr-color-bg-subtle);
+  border-radius: var(--cr-radius-lg);
+  font-family: var(--cr-font-family-mono);
+  font-size: var(--cr-font-size-sm);
+  white-space: pre-wrap;
+}
+
+.cr-error-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* A red line runs down beside the evidence. */
+.cr-error-card__details::before {
+  content: '';
+  position: absolute;
+  inset-block: 10px;
+  inset-inline-start: 9px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--cr-color-danger-bg);
+  transform-origin: top;
+  animation: cr-error-card-line var(--cr-motion-duration-draw) calc(var(--cr-motion-duration-slow) * 0.8) var(--cr-pull) backwards;
+}
+
+@keyframes cr-error-card-line {
+  from { transform: scaleY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-error-card__details::before { animation: none; }
+}

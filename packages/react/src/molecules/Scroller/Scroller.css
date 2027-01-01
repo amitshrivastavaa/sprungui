@@ -1,0 +1,96 @@
+.cr-scroller {
+  position: relative;
+}
+
+.cr-scroller__track {
+  display: flex;
+  gap: var(--cr-space-3);
+  padding: var(--cr-space-1);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  /* Snap to the padding edge, so the strip rests at scrollLeft 0 and shows no start fade. */
+  scroll-padding-inline: var(--cr-space-1);
+  scrollbar-width: none;
+}
+
+.cr-scroller__track::-webkit-scrollbar {
+  display: none;
+}
+
+.cr-scroller__track > * {
+  flex: none;
+  scroll-snap-align: start;
+}
+
+.cr-scroller__track:focus-visible {
+  outline: var(--cr-focus-width) solid var(--cr-color-focus);
+  outline-offset: var(--cr-focus-offset);
+  border-radius: var(--cr-radius-md);
+}
+
+/* Fade only the edges that have more beyond them. The fade comes and goes with what is there. */
+@property --cr-scroller-a { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --cr-scroller-b { syntax: '<length>'; inherits: false; initial-value: 0px; }
+
+.cr-scroller__track {
+  -webkit-mask-image: linear-gradient(to right, transparent, black var(--cr-scroller-a), black calc(100% - var(--cr-scroller-b)), transparent);
+  mask-image: linear-gradient(to right, transparent, black var(--cr-scroller-a), black calc(100% - var(--cr-scroller-b)), transparent);
+  transition: --cr-scroller-a var(--cr-lead), --cr-scroller-b var(--cr-lead);
+}
+
+.cr-scroller[data-start] .cr-scroller__track { --cr-scroller-a: 28px; }
+.cr-scroller[data-end] .cr-scroller__track { --cr-scroller-b: 56px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .cr-scroller:is([data-start], [data-end]) .cr-scroller__track { cursor: grab; }
+}
+
+/* Past its ends it gives a little. */
+.cr-scroller__track > * { translate: var(--cr-over, 0px); }
+
+/* While it is pulled or thrown, it stops where the hand lets go and not at the next item. */
+.cr-scroller .cr-scroller__track[data-pulled] {
+  scroll-snap-type: none;
+  cursor: grabbing;
+  user-select: none;
+}
+
+.cr-scroller__arrow {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--cr-color-glass-edge);
+  border-radius: var(--cr-radius-full);
+  background: var(--cr-color-bg-surface);
+  box-shadow: var(--cr-shadow-sheet);
+  color: var(--cr-color-text-default);
+  cursor: pointer;
+  transform: translateY(-50%) scale(0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform var(--cr-trail), opacity var(--cr-lead);
+}
+
+.cr-scroller__arrow > .cr-icon {
+  transition: translate var(--cr-lead);
+}
+
+.cr-scroller__arrow[data-side='start']:hover > .cr-icon { translate: -2px; }
+.cr-scroller__arrow[data-side='end']:hover > .cr-icon { translate: 2px; }
+
+.cr-scroller__arrow[data-side='start'] { left: -14px; }
+.cr-scroller__arrow[data-side='end'] { right: -14px; }
+
+.cr-scroller:is(:hover, :focus-within)[data-start] .cr-scroller__arrow[data-side='start'],
+.cr-scroller:is(:hover, :focus-within)[data-end] .cr-scroller__arrow[data-side='end'] {
+  transform: translateY(-50%);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.cr-scroller .cr-scroller__arrow:active {
+  transform: translateY(-50%) scale(0.9);
+}

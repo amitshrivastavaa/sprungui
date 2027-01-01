@@ -1,0 +1,74 @@
+.cr-toggle-group {
+  display: inline-flex;
+  padding: var(--cr-space-1);
+  border-radius: calc(var(--cr-radius-button) + 2px);
+  background: color-mix(in srgb, var(--cr-color-text-default) 6%, var(--cr-color-bg-canvas));
+  box-shadow: var(--cr-well);
+}
+
+.cr-toggle-group__item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 34px;
+  min-height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: calc(var(--cr-radius-button) - 1px);
+  background: transparent;
+  color: var(--cr-color-text-secondary);
+  font: inherit;
+  font-family: var(--cr-font-family-sans);
+  font-size: var(--cr-font-size-sm);
+  font-weight: var(--cr-font-weight-medium);
+  cursor: pointer;
+}
+
+@media (pointer: coarse) {
+  .cr-toggle-group__item {
+    min-width: var(--cr-control-height-sm);
+    min-height: var(--cr-control-height-sm);
+  }
+}
+
+.cr-toggle-group__item:hover:not(:disabled) {
+  color: var(--cr-color-text-default);
+}
+
+.cr-toggle-group__item[data-state='on'] {
+  background: var(--cr-raised);
+  box-shadow: var(--cr-raised-shadow);
+  color: var(--cr-color-text-default);
+}
+
+.cr-toggle-group__item:focus-visible {
+  outline: var(--cr-focus-width) solid var(--cr-color-focus);
+  outline-offset: var(--cr-focus-offset);
+}
+
+.cr-toggle-group[data-pointer] > .cr-toggle-group__item {
+  outline: none;
+}
+
+.cr-toggle-group__item:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* One thumb travels between the choices. With several on, each keeps its own. */
+.cr-toggle-group {
+  position: relative;
+  isolation: isolate;
+}
+
+.cr-toggle-group[data-glide] > [data-state='on'] {
+  background: none;
+  box-shadow: none;
+  color: var(--cr-color-text-default);
+  transition: none;
+}
+
+.cr-toggle-group > .cr-glide {
+  border-radius: calc(var(--cr-radius-button) - 1px);
+}

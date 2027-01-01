@@ -1,0 +1,21 @@
+/* A transform makes the box the place that fixed positions are measured from. */
+.cr-overlay-frame {
+  position: relative;
+  overflow: clip;
+  transform: translate(0);
+}
+
+/* A small box needs less shade than a whole page. */
+.cr-overlay-frame :is(.cr-dialog-overlay, .cr-run-layout__overlay) {
+  background: color-mix(in srgb, var(--cr-color-bg-overlay) 50%, transparent);
+}
+
+.cr-overlay-frame .cr-dialog,
+.cr-overlay-frame .cr-command {
+  max-width: calc(100% - 2 * var(--cr-space-4));
+  max-height: calc(100% - 2 * var(--cr-space-3));
+}
+
+.cr-overlay-frame .cr-sheet {
+  max-width: 100%;
+}

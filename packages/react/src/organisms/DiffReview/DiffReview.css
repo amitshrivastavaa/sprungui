@@ -1,0 +1,184 @@
+.cr-diff-review {
+  display: grid;
+  gap: var(--cr-space-3);
+  color: var(--cr-color-text-default);
+  font-family: var(--cr-font-family-sans);
+  font-size: var(--cr-font-size-md);
+}
+
+.cr-diff-review__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--cr-space-2);
+}
+
+.cr-diff-review__title {
+  margin: 0;
+  letter-spacing: var(--cr-font-tracking-tight);
+  font-size: var(--cr-font-size-lg);
+  font-weight: var(--cr-font-weight-semibold);
+}
+
+.cr-diff-review__stat {
+  font-family: var(--cr-font-family-mono);
+  font-size: var(--cr-font-size-sm);
+}
+
+.cr-diff-review__added { color: var(--cr-color-diff-added-fg); }
+.cr-diff-review__removed { color: var(--cr-color-diff-removed-fg); }
+
+.cr-diff-review__description {
+  margin: 0;
+  color: var(--cr-color-text-muted);
+}
+
+.cr-diff-review__hunks {
+  display: grid;
+  gap: 10px;
+}
+
+.cr-diff-review__hunk {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--cr-radius-2xl);
+}
+
+.cr-diff-review__hunk:focus-visible {
+  outline: var(--cr-focus-width) solid var(--cr-color-focus);
+  outline-offset: var(--cr-focus-offset);
+}
+
+.cr-diff-review__hunk[data-decision='accepted'] {
+  border-color: var(--cr-color-status-done-fg);
+}
+
+.cr-diff-review__hunk[data-decision='rejected'] {
+  border-color: var(--cr-color-status-failed-fg);
+}
+
+/* Rejected hunks are marked by a dashed border and the Reject state, not by dimming: dimmed text fails contrast. */
+.cr-diff-review__hunk[data-decision='rejected'] {
+  border-style: dashed;
+}
+
+.cr-diff-review__hunk-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cr-space-2);
+  padding: 10px 10px 10px 18px;
+  border-bottom: 1px solid var(--cr-color-border-default);
+  background: color-mix(in srgb, var(--cr-color-text-default) 2.5%, transparent);
+}
+
+.cr-diff-review__hunk-title {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cr-space-2);
+  margin: 0;
+  font-size: var(--cr-font-size-sm);
+  font-weight: var(--cr-font-weight-semibold);
+}
+
+.cr-diff-review__hunk-header {
+  color: var(--cr-color-text-muted);
+  font-family: var(--cr-font-family-mono);
+  font-weight: var(--cr-font-weight-regular);
+}
+
+.cr-diff-review__hunk-actions {
+  display: flex;
+  gap: var(--cr-space-1);
+}
+
+.cr-diff-review__hunk-actions .cr-button[data-choice='accept'][aria-pressed='true'] {
+  border-color: transparent;
+  background: var(--cr-color-button-done);
+  color: var(--cr-color-button-done-fg);
+}
+
+.cr-diff-review__hunk-actions .cr-button[data-choice='reject'][aria-pressed='true'] {
+  border-color: transparent;
+  background: var(--cr-color-danger-bg);
+  color: var(--cr-color-danger-fg);
+}
+
+.cr-diff-review__lines {
+  overflow-x: auto;
+  padding-block: var(--cr-space-1);
+}
+
+.cr-diff-review__bar {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cr-space-2);
+  padding: 10px 10px 10px var(--cr-space-5);
+  border-radius: min(28px, var(--cr-radius-button));
+  font-size: var(--cr-font-size-sm);
+}
+
+.cr-diff-review__progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cr-space-3);
+}
+
+.cr-diff-review__bar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cr-space-2);
+}
+
+/* A decision sweeps across the change it applies to: forwards to accept, back to reject. */
+.cr-diff-review__hunk {
+  transition: border-color var(--cr-motion-duration-base) var(--cr-pull);
+}
+
+.cr-diff-review:not([data-readonly]) .cr-diff-review__hunk[data-decision]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--cr-color-success-text) 18%, transparent), transparent);
+  opacity: 0;
+  pointer-events: none;
+  animation: cr-diff-accept calc(var(--cr-motion-duration-draw) * 1.1) var(--cr-pull);
+}
+
+.cr-diff-review:not([data-readonly]) .cr-diff-review__hunk[data-decision='rejected']::after {
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--cr-color-danger-text) 18%, transparent), transparent);
+  animation-name: cr-diff-reject;
+}
+
+.cr-diff-review__hunk-actions .cr-button[aria-pressed='true'] .cr-icon {
+  animation: cr-pop var(--cr-trail);
+}
+
+@keyframes cr-diff-accept {
+  from { opacity: 1; transform: translateX(-100%); }
+  to { opacity: 1; transform: translateX(100%); }
+}
+
+@keyframes cr-diff-reject {
+  from { opacity: 1; transform: translateX(100%); }
+  to { opacity: 1; transform: translateX(-100%); }
+}
+
+/* No keyboard, no shortcuts to explain. */
+@media (pointer: coarse), (max-width: 560px) {
+  .cr-diff-review__bar .cr-kbd-hint {
+    display: none;
+  }
+}
+
+.cr-diff-review__result:focus-visible {
+  outline: var(--cr-focus-width) solid var(--cr-color-focus);
+  outline-offset: var(--cr-focus-offset);
+}

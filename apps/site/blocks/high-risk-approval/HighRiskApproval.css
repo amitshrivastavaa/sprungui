@@ -1,0 +1,62 @@
+.crb-high {
+  max-width: 640px;
+}
+
+.crb .crb-high__command {
+  --cr-light: var(--cr-color-danger-text);
+  margin: 0 var(--cr-space-3);
+  padding: var(--cr-space-5);
+  border-radius: calc(var(--cr-radius-xl) + 2px);
+  font-size: var(--cr-font-size-2xl);
+  letter-spacing: -0.02em;
+  white-space: pre-wrap;
+}
+
+.crb .crb-high__changes {
+  display: grid;
+  gap: var(--cr-space-2);
+  padding: var(--cr-space-4) var(--cr-space-6) var(--cr-space-5);
+  font-size: var(--cr-font-size-md);
+}
+
+.crb-high__changes li {
+  display: grid;
+  grid-template-columns: 16px 1fr;
+  gap: var(--cr-space-3);
+}
+
+.crb-high__changes svg {
+  margin-top: 4px;
+}
+
+.crb-high__alt,
+.crb-high__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cr-space-3);
+}
+
+.crb-high__alt {
+  justify-content: space-between;
+  margin: 0 var(--cr-space-3) var(--cr-space-3);
+  padding: var(--cr-space-4) var(--cr-space-4) var(--cr-space-4) var(--cr-space-5);
+  border-radius: calc(var(--cr-radius-xl) + 2px);
+  background: var(--cr-color-bg-subtle);
+}
+
+.crb-high__alt > div {
+  flex: 1 1 260px;
+}
+
+.crb-high__confirm {
+  display: grid;
+  gap: var(--cr-space-3);
+  padding: var(--cr-space-5) var(--cr-space-6);
+}
+
+.crb-high__row > input {
+  flex: 1 1 160px;
+  min-width: 0;
+  width: auto;
+}

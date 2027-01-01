@@ -1,0 +1,7 @@
+{
+  "title": "Decision trail",
+  "category": "Decide",
+  "description": "Who let an agent do what, and what they knew when they decided.",
+  "whenToUse": "Showing past approvals to a person or an auditor: searchable, with the evidence behind each one.",
+  "whenNotToUse": "Raw logs of every tool call. Use RunTimeline for one run."
+}

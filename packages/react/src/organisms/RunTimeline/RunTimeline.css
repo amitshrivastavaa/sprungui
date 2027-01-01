@@ -1,0 +1,243 @@
+.cr-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  color: var(--cr-color-text-default);
+  font-family: var(--cr-font-family-sans);
+  font-size: var(--cr-font-size-md);
+}
+
+.cr-timeline__scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--cr-space-3);
+  overscroll-behavior: contain;
+}
+
+.cr-timeline__scroll:focus-visible {
+  outline: var(--cr-focus-width) solid var(--cr-color-focus);
+  outline-offset: calc(-1 * var(--cr-focus-width));
+}
+
+.cr-timeline__list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cr-timeline__list .cr-timeline__list {
+  margin-top: var(--cr-space-2);
+}
+
+.cr-timeline__step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: var(--cr-space-3);
+  padding-bottom: var(--cr-space-3);
+}
+
+/* The line that connects markers. It is drawn taut, in amber, down to the step that waits on you. */
+.cr-timeline__step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 31px;
+  bottom: -1px;
+  left: 12px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--cr-color-border-default);
+}
+
+.cr-timeline__marker {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--cr-radius-full);
+  font-size: var(--cr-font-size-xs);
+}
+
+.cr-timeline__step[data-status='running'] > .cr-timeline__marker { background: var(--cr-color-ink-bg); color: var(--cr-color-ink-fg); }
+.cr-timeline__step[data-status='waiting'] > .cr-timeline__marker { background: var(--cr-color-status-waiting-bg); color: var(--cr-color-status-waiting-fg); }
+.cr-timeline__step[data-status='done'] > .cr-timeline__marker    { background: var(--cr-color-button-done); color: var(--cr-color-button-done-fg); }
+.cr-timeline__step[data-status='failed'] > .cr-timeline__marker  { background: var(--cr-color-danger-bg); color: var(--cr-color-danger-fg); }
+
+.cr-timeline__body {
+  min-width: 0;
+}
+
+.cr-timeline__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cr-space-2);
+  min-height: 26px;
+}
+
+.cr-timeline__title {
+  font-weight: var(--cr-font-weight-medium);
+}
+
+.cr-timeline__calls {
+  display: grid;
+  gap: var(--cr-space-1);
+  margin: var(--cr-space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cr-timeline__call-row,
+.cr-timeline__call-button {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cr-space-2);
+  width: 100%;
+  padding: 7px 9px 7px var(--cr-space-3);
+  border: 1px solid var(--cr-color-border-default);
+  border-radius: var(--cr-radius-lg);
+  background: var(--cr-color-glass-tile);
+  color: inherit;
+  font: inherit;
+  font-size: var(--cr-font-size-sm);
+  text-align: start;
+}
+
+@media (pointer: coarse) {
+  .cr-timeline__call-button {
+    min-height: var(--cr-control-height-sm);
+  }
+}
+
+.cr-timeline__call-row .cr-badge,
+.cr-timeline__call-button .cr-badge {
+  margin-inline-start: auto;
+}
+
+.cr-timeline__call-button {
+  cursor: pointer;
+}
+
+.cr-timeline__call-button:hover {
+  border-color: var(--cr-color-border-strong);
+}
+
+.cr-timeline__call-button:focus-visible {
+  outline: var(--cr-focus-width) solid var(--cr-color-focus);
+  outline-offset: var(--cr-focus-offset);
+}
+
+.cr-timeline__call-button[aria-current='true'] {
+  border-color: var(--cr-color-accent-bg);
+  background: var(--cr-color-accent-subtle);
+}
+
+/* A red edge, not a red fill: the failed badge inside already carries the tint. */
+.cr-timeline__call[data-status='error'] > :first-child {
+  border-color: color-mix(in srgb, var(--cr-color-status-failed-fg) 50%, transparent);
+}
+
+.cr-timeline__attempt {
+  color: var(--cr-color-text-muted);
+  font-size: var(--cr-font-size-xs);
+}
+
+.cr-timeline__error {
+  margin: var(--cr-space-1) 0 0;
+  color: var(--cr-color-status-failed-fg);
+  font-size: var(--cr-font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.cr-timeline__empty {
+  margin: 0;
+  color: var(--cr-color-text-muted);
+}
+
+.cr-timeline__jump {
+  position: absolute;
+  z-index: 1;
+  bottom: var(--cr-space-3);
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: var(--cr-shadow-md);
+}
+
+.cr-timeline__icon {
+  display: grid;
+}
+
+/* Steps that arrive while the timeline is on screen rise in, and the rail grows down to meet them. */
+.cr-timeline__step[data-motion='new'],
+.cr-timeline__call[data-motion='new'] {
+  animation: cr-timeline-in var(--cr-trail) backwards;
+}
+
+.cr-timeline__step:has(+ .cr-timeline__step[data-motion='new'])::before {
+  transform-origin: top;
+  animation: cr-timeline-rail var(--cr-trail) backwards;
+}
+
+.cr-timeline__step[data-motion] > .cr-timeline__marker > .cr-timeline__icon {
+  animation: cr-pop var(--cr-trail) backwards;
+}
+
+.cr-timeline__marker {
+  transition: background-color var(--cr-motion-duration-base) var(--cr-pull),
+    color var(--cr-motion-duration-base) var(--cr-pull);
+}
+
+@keyframes cr-timeline-in {
+  from { opacity: 0; transform: translateY(10px); }
+}
+
+@keyframes cr-timeline-rail {
+  from { transform: scaleY(0); }
+}
+
+.cr-timeline__step:has(+ .cr-timeline__step[data-status='waiting'])::before {
+  background: var(--cr-color-tether-taut);
+}
+
+.cr-timeline__step[data-status='waiting'] > .cr-timeline__marker {
+  animation: cr-timeline-wait 2.4s ease-out infinite;
+}
+
+/* An arc turns round the marker of the step that is running. */
+.cr-timeline__step[data-status='running'] > .cr-timeline__marker {
+  position: relative;
+}
+
+.cr-timeline__step[data-status='running'] > .cr-timeline__marker::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: conic-gradient(transparent 30%, var(--cr-color-accent-bg));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cr-timeline__step[data-status='running'] > .cr-timeline__marker::after {
+    animation: cr-timeline-turn 1.1s linear infinite;
+  }
+}
+
+@keyframes cr-timeline-turn { to { rotate: 360deg; } }
+
+@keyframes cr-timeline-wait {
+  from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--cr-color-signal-bg) 60%, transparent); }
+  60%, to { box-shadow: 0 0 0 9px transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-timeline__step[data-status='waiting'] > .cr-timeline__marker { animation: none; box-shadow: 0 0 0 4px var(--cr-color-signal-subtle); }
+}

@@ -1,0 +1,51 @@
+import { ArgTypes, Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './FleetSky.stories';
+
+<Meta of={Stories} />
+
+# FleetSky
+
+Your agents, each on a line back to you. A slack line is an agent working on its own. A taut, bright line is one that has come back because it needs you. The line is the *sprungui* the kit is named after.
+
+<Canvas of={Stories.NeedsYou} />
+
+## When to use
+
+- The overview of several agents or runs: the first thing a person sees, answering "is anything waiting on me?" at a glance.
+- As a hero or header band above a run or an inbox.
+
+## When not to use
+
+- **Detail.** The sky says *that* an agent needs you, not *what* it wants. Pair it with **NeedsYouInbox** or an **ApprovalPrompt**.
+- **Many agents.** Past about eight agents it gets crowded. Group agents, or use NeedsYouInbox as the list.
+
+## How status reads
+
+| Status | Agent | Line |
+|---|---|---|
+| `running` | Drifts in its own loop | Slack and faint |
+| `waiting` | Returns and hovers near you, larger | Taut and bright |
+| `blocked` | Hovers in place | Slack, grey |
+| `done` | Rests near you, green | Short, grey |
+| `failed` | Sinks low, red | Dashed red |
+
+When an agent starts needing you, it visibly comes back: a status change is a movement, not just a colour swap.
+
+## Live
+
+<Canvas of={Stories.Live} />
+
+## Data
+
+`skyAgent(run)` turns a `RunState` into a `SkyAgent`. Combine runs from several agents into one `agents` array.
+
+## Props
+
+<ArgTypes of={Stories} />
+
+## Accessibility
+
+- **The canvas is decorative** (`aria-hidden`). Each agent also has a real name tag that follows it and says the status in words ("Deploy Fixer, needs you, wants to run npm install zod@3"). With `onSelect`, the tags are buttons, in a list, reachable by keyboard.
+- **Announcements.** When an agent starts needing you, a polite live region says so ("Deploy Fixer needs you").
+- **Motion.** Under `prefers-reduced-motion`, nothing drifts and lines don't animate; every agent is drawn still at its position.
+- **Not colour alone.** Status is carried by position, line shape (taut, dashed) and the tag text, as well as colour.

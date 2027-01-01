@@ -1,0 +1,7 @@
+{
+  "title": "High-risk approval",
+  "category": "Decide",
+  "description": "Type what is at stake, then hold to allow. A safer way is offered first.",
+  "whenToUse": "One action that cannot be undone, such as dropping a table or paying out.",
+  "whenNotToUse": "Everyday requests. Use ApprovalPrompt, or Approval deck for many."
+}

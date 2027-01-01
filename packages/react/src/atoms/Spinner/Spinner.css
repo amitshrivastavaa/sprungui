@@ -1,0 +1,43 @@
+.cr-spinner {
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+  color: var(--cr-color-text-default);
+}
+
+.cr-spinner[data-size='sm'] {
+  width: 12px;
+  height: 12px;
+}
+
+.cr-spinner__svg {
+  width: 100%;
+  height: 100%;
+  animation: cr-spin 1.6s linear infinite;
+}
+
+.cr-spinner__track { stroke: var(--cr-color-border-default); }
+
+/* A line that runs ahead and takes up its slack, again and again. */
+.cr-spinner__arc {
+  stroke: currentColor;
+  stroke-dasharray: 26 100;
+  animation: cr-spinner-slack 1.3s cubic-bezier(0.45, 0.05, 0.35, 1) infinite;
+}
+
+@keyframes cr-spinner-slack {
+  from { stroke-dasharray: 6 100; stroke-dashoffset: 0; }
+  50% { stroke-dasharray: 62 100; stroke-dashoffset: -22; }
+  to { stroke-dasharray: 6 100; stroke-dashoffset: -100; }
+}
+
+
+@keyframes cr-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Reduced motion: a static ring. The label (if any) still says what is happening. */
+@media (prefers-reduced-motion: reduce) {
+  .cr-spinner__svg,
+  .cr-spinner__arc { animation: none; }
+}

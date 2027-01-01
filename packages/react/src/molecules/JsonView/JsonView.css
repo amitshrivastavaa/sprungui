@@ -1,0 +1,171 @@
+.cr-json {
+  --cr-json-indent: 22px;
+  overflow: hidden;
+  border: 1px solid var(--cr-color-border-default);
+  border-radius: var(--cr-radius-xl);
+  background: var(--cr-color-bg-surface);
+  box-shadow: var(--cr-shadow-card);
+  color: var(--cr-color-text-default);
+  font-family: var(--cr-font-family-mono);
+  font-size: var(--cr-font-size-sm);
+  line-height: 24px;
+}
+
+.cr-json__head {
+  display: flex;
+  align-items: center;
+  gap: var(--cr-space-3);
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 6px 6px 6px var(--cr-space-4);
+  border-bottom: 1px solid var(--cr-color-border-default);
+}
+
+.cr-json__label {
+  flex: none;
+  max-width: 60%;
+  overflow: hidden;
+  font-family: var(--cr-font-family-sans);
+  font-weight: var(--cr-font-weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The way to the line under the pointer. Its end matters most, so its start is what gives way. */
+.cr-json__where {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--cr-color-text-muted);
+  font-size: var(--cr-font-size-xs);
+  direction: rtl;
+  text-align: right;
+  text-overflow: ellipsis;
+  unicode-bidi: plaintext;
+  white-space: nowrap;
+}
+
+.cr-json__tree {
+  padding: 10px 0;
+  overflow-x: auto;
+}
+
+.cr-json__tree > .cr-json__branch {
+  width: max-content;
+  min-width: 100%;
+}
+
+.cr-json__line {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-inline: 34px 14px;
+  white-space: pre;
+}
+
+/* Each step in is the same, and the row it belongs to runs from edge to edge. */
+.cr-json__children {
+  position: relative;
+  margin-inline-start: var(--cr-json-indent);
+}
+
+.cr-json__children::before {
+  content: '';
+  position: absolute;
+  inset-block: 2px;
+  inset-inline-start: 1px;
+  width: 1px;
+  background: var(--cr-color-border-default);
+  transition: background-color var(--cr-lead);
+}
+
+.cr-json__branch:hover > .cr-json__children:not(:has(.cr-json__branch:hover))::before {
+  background: var(--cr-color-accent-bg);
+}
+
+.cr-json__line[data-path]::before {
+  content: '';
+  position: absolute;
+  inset: 0 6px 0 8px;
+  border-radius: 6px;
+  background: var(--cr-color-bg-subtle);
+  opacity: 0;
+  transition: opacity var(--cr-motion-duration-fast);
+}
+
+.cr-json__line[data-path]:is(:hover, :focus-within)::before { opacity: 1; }
+.cr-json__line > * { position: relative; }
+
+.cr-json__toggle.cr-json__toggle {
+  position: absolute;
+  inset-inline-start: 11px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--cr-color-text-muted);
+  cursor: pointer;
+}
+
+.cr-json__toggle:hover { color: var(--cr-color-text-default); }
+
+.cr-json__toggle .cr-icon {
+  transition: transform var(--cr-lead);
+}
+
+[dir='rtl'] .cr-json__toggle .cr-icon { transform: rotate(180deg); }
+
+.cr-json__toggle.cr-json__toggle[aria-expanded='true'] .cr-icon {
+  transform: rotate(90deg);
+}
+
+.cr-json__toggle:focus-visible {
+  outline: var(--cr-focus-width) solid var(--cr-color-focus);
+  outline-offset: -1px;
+}
+
+.cr-json__value {
+  border-radius: 4px;
+}
+
+.cr-json__value[data-kind='string'] { color: color-mix(in oklab, var(--cr-color-success-text) 82%, var(--cr-color-text-default)); }
+.cr-json__value[data-kind='number'] { color: color-mix(in oklab, var(--cr-color-text-link) 82%, var(--cr-color-text-default)); }
+.cr-json__value[data-kind='boolean'] { color: color-mix(in oklab, var(--cr-color-signal-text) 82%, var(--cr-color-text-default)); }
+.cr-json__value[data-kind='null'],
+.cr-json__punct { color: var(--cr-color-text-muted); }
+
+.cr-json__count {
+  margin: 0 4px;
+  padding: 0 7px;
+  border-radius: var(--cr-radius-full);
+  background: var(--cr-color-bg-subtle);
+  color: var(--cr-color-text-secondary);
+  font-family: var(--cr-font-family-sans);
+  font-size: var(--cr-font-size-xs);
+  line-height: 18px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cr-json__children[data-unfold] {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    animation: cr-json-in var(--cr-lead);
+  }
+
+  .cr-json__value[data-changed] {
+    animation: cr-json-changed 1.6s var(--cr-pull);
+  }
+}
+
+@keyframes cr-json-in {
+  from { height: 0; opacity: 0; }
+}
+
+@keyframes cr-json-changed {
+  from, 30% { background: var(--cr-color-signal-subtle); box-shadow: 0 0 0 3px var(--cr-color-signal-subtle); }
+  to { box-shadow: 0 0 0 3px transparent; }
+}

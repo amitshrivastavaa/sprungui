@@ -1,0 +1,38 @@
+.cr-roll {
+  display: inline-block;
+  line-height: 1.2;
+  white-space: pre;
+}
+
+.cr-roll__marks {
+  display: inline-flex;
+}
+
+/* The digits fade out at the top and bottom of their window, like numbers on a drum. */
+.cr-roll__window {
+  font-variant-numeric: tabular-nums;
+  height: 1.2em;
+  overflow: hidden;
+  mask: linear-gradient(transparent, #000 14% 86%, transparent);
+}
+
+.cr-roll__wheel {
+  display: flex;
+  flex-direction: column;
+  translate: 0 calc(var(--cr-roll-to) * -10%);
+  transition: translate calc(var(--cr-motion-duration-draw) + var(--cr-roll-place) * var(--cr-motion-duration-fast) * 0.5) var(--cr-motion-easing-spring);
+}
+
+.cr-roll__wheel > span {
+  height: 1.2em;
+  text-align: center;
+}
+
+.cr-roll__window,
+.cr-roll__mark {
+  animation: cr-roll-in var(--cr-motion-duration-slow) var(--cr-pull);
+}
+
+@keyframes cr-roll-in {
+  from { opacity: 0; filter: blur(4px); }
+}

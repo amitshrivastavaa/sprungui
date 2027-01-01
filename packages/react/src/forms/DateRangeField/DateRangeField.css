@@ -1,0 +1,29 @@
+.cr-date-range {
+  max-width: 100%;
+}
+
+/* Six parts stand closer than three, to fit a narrow column. */
+.cr-date-range .cr-segments__strip { overflow: clip; overflow-clip-margin: 4px; }
+.cr-date-range .cr-segments__part::before { padding-inline: 3px; }
+.cr-date-range .cr-segments__mark { margin-inline: -2px; }
+.cr-date-range .cr-segments__arrow { margin-inline: 5px; }
+
+.cr-date-range__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cr-space-4);
+  min-height: 30px;
+  padding-inline: var(--cr-space-4);
+}
+
+.cr-date-range__foot > .cr-date-panel__presets { padding: 0; }
+
+.cr-date-range__days {
+  flex: none;
+  margin-inline-start: auto;
+  padding-inline: var(--cr-space-1);
+  color: var(--cr-color-text-secondary);
+  font-size: var(--cr-font-size-sm);
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,110 @@
+.cr-citation {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-width: 18px;
+  height: 18px;
+  margin: 0 1px;
+  padding: 0 var(--cr-space-1);
+  border: 0;
+  border-radius: var(--cr-radius-full);
+  background: var(--cr-color-bg-subtle);
+  color: var(--cr-color-text-secondary);
+  font-family: var(--cr-font-family-sans);
+  font-size: 11px;
+  font-weight: var(--cr-font-weight-bold);
+  line-height: 1;
+  text-decoration: none;
+  vertical-align: 2px;
+  cursor: pointer;
+  transition: background-color var(--cr-lead), color var(--cr-lead), scale var(--cr-trail);
+}
+
+/* A finger gets 24 pixels. */
+.cr-citation::after {
+  content: '';
+  position: absolute;
+  inset: -3px -1px;
+}
+
+.cr-citation:is(:hover, :focus-visible, [data-lit]) {
+  background: var(--cr-color-accent-bg);
+  color: var(--cr-color-accent-fg);
+  scale: 1.15;
+}
+
+.cr-citation:focus-visible,
+.cr-sources__item:focus-visible {
+  outline: var(--cr-focus-width) solid var(--cr-color-focus);
+  outline-offset: var(--cr-focus-offset);
+}
+
+.cr-sources {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--cr-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--cr-font-family-sans);
+}
+
+.cr-sources__item {
+  display: flex;
+  align-items: center;
+  gap: var(--cr-space-3);
+  box-sizing: border-box;
+  height: 100%;
+  padding: 10px 14px 10px 10px;
+  border-radius: var(--cr-radius-xl);
+  color: var(--cr-color-text-default);
+  font-size: var(--cr-font-size-sm);
+  text-decoration: none;
+}
+
+/* A number in the text and its source light up together: the colour comes out of the number. */
+.cr-sources__item {
+  --cr-flood-color: var(--cr-picked);
+  --cr-tx: 23px;
+  overflow: hidden;
+}
+
+.cr-sources__item:is([href]:hover, [data-lit])::before {
+  --cr-flood: 145%;
+}
+
+.cr-sources__item:is([href]:hover, [data-lit]) .cr-sources__number {
+  background: var(--cr-color-accent-bg);
+  color: var(--cr-color-accent-fg);
+  scale: 1.08;
+}
+
+.cr-sources__number {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--cr-radius-full);
+  background: var(--cr-picked);
+  color: var(--cr-color-text-link);
+  font-size: 11px;
+  font-weight: var(--cr-font-weight-bold);
+  transition: background-color var(--cr-lead), color var(--cr-lead), scale var(--cr-trail);
+}
+
+.cr-sources__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cr-sources__title {
+  font-weight: var(--cr-font-weight-semibold);
+}
+
+.cr-sources__detail {
+  color: var(--cr-color-text-muted);
+  font-size: var(--cr-font-size-xs);
+}

@@ -1,0 +1,65 @@
+.cr-mark {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5px;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--cr-color-bg-ink);
+  color: var(--cr-gray-0);
+}
+
+.cr-mark svg {
+  width: 56%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cr-mark i {
+  width: 3px;
+  height: 42%;
+  border-radius: 2px;
+  background: var(--cr-blue-300);
+}
+
+.cr-mark[data-status='pending'] { border: 2px dashed var(--cr-color-border-strong); background: none; }
+.cr-mark[data-status='done'] { background: var(--cr-color-button-done); }
+.cr-mark[data-status='failed'] { background: var(--cr-red-600); }
+
+.cr-mark[data-status='waiting'] { background: none; }
+
+.cr-mark[data-status='waiting']::before {
+  content: '';
+  width: 34%;
+  height: 34%;
+  border-radius: 50%;
+  background: var(--cr-amber-400);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cr-mark[data-status='done'],
+  .cr-mark[data-status='failed'] {
+    animation: cr-mark-open var(--cr-trail);
+  }
+
+  .cr-mark path {
+    stroke-dasharray: 1;
+    animation: cr-mark-draw var(--cr-trail) calc(var(--cr-motion-duration-fast) * 1.5) backwards;
+  }
+
+  .cr-mark i { animation: cr-mark-bar 0.62s ease-in-out infinite alternate; }
+  .cr-mark i:nth-child(2) { animation-duration: 0.78s; animation-delay: -0.5s; }
+  .cr-mark i:nth-child(3) { animation-duration: 0.55s; animation-delay: -0.3s; }
+  .cr-mark[data-status='waiting']::before { animation: cr-mark-beat 1.4s ease-in-out infinite; }
+}
+
+@keyframes cr-mark-open { from { clip-path: circle(0); } to { clip-path: circle(51%); } }
+@keyframes cr-mark-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes cr-mark-bar { from { transform: scaleY(0.35); } }
+@keyframes cr-mark-beat { 50% { transform: scale(1.35); } }

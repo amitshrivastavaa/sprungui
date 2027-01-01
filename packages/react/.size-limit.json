@@ -1,0 +1,58 @@
+[
+  {
+    "name": "@sprungui/react (all components, JS)",
+    "path": "dist/index.js",
+    "import": "*",
+    "ignore": [
+      "react",
+      "react-dom",
+      "@radix-ui/react-accordion",
+      "@radix-ui/react-context-menu",
+      "@radix-ui/react-dialog",
+      "@radix-ui/react-dropdown-menu",
+      "@radix-ui/react-popover",
+      "@radix-ui/react-slider",
+      "@radix-ui/react-tabs",
+      "@radix-ui/react-toast",
+      "@radix-ui/react-toggle-group",
+      "@radix-ui/react-tooltip"
+    ],
+    "limit": "322 kB"
+  },
+  {
+    "name": "@sprungui/react: ApprovalPrompt only (tree-shaken)",
+    "path": "dist/index.js",
+    "import": "{ ApprovalPrompt }",
+    "ignore": [
+      "react",
+      "react-dom",
+      "@radix-ui/react-accordion",
+      "@radix-ui/react-context-menu",
+      "@radix-ui/react-dialog",
+      "@radix-ui/react-dropdown-menu",
+      "@radix-ui/react-popover",
+      "@radix-ui/react-slider",
+      "@radix-ui/react-tabs",
+      "@radix-ui/react-toast",
+      "@radix-ui/react-toggle-group",
+      "@radix-ui/react-tooltip"
+    ],
+    "limit": "3.7 kB"
+  },
+  {
+    "name": "@sprungui/react/styles.css",
+    "path": "dist/styles.css",
+    "limit": "140 kB",
+    "rolldown": false
+  },
+  {
+    "name": "@sprungui/react/simulator",
+    "path": "dist/simulator.js",
+    "import": "*",
+    "ignore": [
+      "react",
+      "react-dom"
+    ],
+    "limit": "3.5 kB"
+  }
+]

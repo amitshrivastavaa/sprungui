@@ -1,0 +1,59 @@
+.cr-status-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cr-space-2);
+  color: var(--cr-color-text-default);
+  font-family: var(--cr-font-family-sans);
+  font-size: var(--cr-font-size-md);
+}
+
+.cr-status-dot__mark {
+  box-sizing: border-box;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--cr-radius-full);
+}
+
+/* Running: a blue ring. Waiting: an amber dot with a halo. Done: a green dot. Failed: red. Queued: dashed. */
+.cr-status-dot[data-status='running'] .cr-status-dot__mark { border: 2px solid var(--cr-color-status-running-fg); }
+.cr-status-dot[data-status='waiting'] { font-weight: var(--cr-font-weight-semibold); }
+.cr-status-dot[data-status='waiting'] .cr-status-dot__mark { background: var(--cr-color-signal-line); box-shadow: 0 0 0 3px var(--cr-color-signal-subtle); }
+.cr-status-dot[data-status='done'] .cr-status-dot__mark { background: var(--cr-color-success-text); }
+.cr-status-dot[data-status='failed'] { color: var(--cr-color-status-failed-fg); }
+.cr-status-dot[data-status='failed'] .cr-status-dot__mark { background: var(--cr-color-danger-text); }
+.cr-status-dot[data-status='queued'] { color: var(--cr-color-text-muted); }
+.cr-status-dot[data-status='queued'] .cr-status-dot__mark { border: 2px dashed var(--cr-color-text-muted); }
+
+/* What runs turns, what waits calls three times and then rests, and an end arrives with a small pop. */
+.cr-status-dot__mark {
+  transition: background-color var(--cr-lead), border-color var(--cr-lead), box-shadow var(--cr-lead);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cr-status-dot[data-status='running'] .cr-status-dot__mark {
+    width: 10px;
+    height: 10px;
+    margin: -1px;
+    border-color: color-mix(in srgb, var(--cr-color-status-running-fg) 24%, transparent);
+    border-top-color: var(--cr-color-status-running-fg);
+    animation: cr-dot-turn 0.9s linear infinite;
+  }
+
+  .cr-status-dot[data-status='waiting'] .cr-status-dot__mark {
+    animation: cr-dot-call 1.6s ease-out 3;
+  }
+
+  .cr-status-dot:is([data-status='done'], [data-status='failed']) .cr-status-dot__mark {
+    animation: cr-pop var(--cr-lead);
+  }
+}
+
+@keyframes cr-dot-turn {
+  to { rotate: 360deg; }
+}
+
+@keyframes cr-dot-call {
+  from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--cr-color-signal-line) 60%, transparent); }
+  70%, to { box-shadow: 0 0 0 8px transparent; }
+}

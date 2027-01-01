@@ -1,0 +1,29 @@
+.cr-risk {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cr-space-1);
+  padding: 2px 9px;
+  border-radius: var(--cr-radius-full);
+  font-size: var(--cr-font-size-xs);
+  font-weight: var(--cr-font-weight-medium);
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.cr-risk[data-level='low']    { background: var(--cr-color-risk-low-bg);    color: var(--cr-color-risk-low-fg); }
+.cr-risk[data-level='medium'] { background: var(--cr-color-risk-medium-bg); color: var(--cr-color-risk-medium-fg); }
+.cr-risk[data-level='high']   { background: var(--cr-color-risk-high-bg);   color: var(--cr-color-risk-high-fg); }
+
+/* Its sign is drawn, and a high risk rocks once to be seen. */
+.cr-risk > .cr-icon > * {
+  stroke-dasharray: 44;
+  animation: cr-sign var(--cr-motion-duration-draw) ease-out backwards;
+}
+
+.cr-risk[data-level='high'] > .cr-icon {
+  animation: cr-rock 0.6s 0.35s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-risk > .cr-icon > *, .cr-risk[data-level] > .cr-icon { animation: none; }
+}

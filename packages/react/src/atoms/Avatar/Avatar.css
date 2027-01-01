@@ -1,0 +1,49 @@
+.cr-avatar {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--cr-radius-full);
+  background: linear-gradient(150deg, oklch(0.93 0.055 var(--cr-avatar-hue)), oklch(0.8 0.105 calc(var(--cr-avatar-hue) + 40)));
+  color: oklch(0.33 0.09 calc(var(--cr-avatar-hue) + 20));
+  font-size: var(--cr-font-size-xs);
+  font-weight: var(--cr-font-weight-semibold);
+  letter-spacing: 0.02em;
+  user-select: none;
+  position: relative;
+  overflow: hidden;
+}
+
+/* The picture opens over the initials once it is there. */
+.cr-avatar__picture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  clip-path: circle(0%);
+  scale: 1.35;
+  transition: clip-path var(--cr-trail), scale var(--cr-trail);
+}
+
+.cr-avatar__picture[data-loaded] {
+  clip-path: circle(75%);
+  scale: 1;
+}
+
+/* People: a pale circle. Agents: a deep square. The shape tells them apart, the colour only helps to find one again. */
+.cr-avatar[data-kind='agent'] {
+  border-radius: var(--cr-radius-md);
+  background: linear-gradient(150deg, oklch(0.55 0.15 var(--cr-avatar-hue)), oklch(0.34 0.12 calc(var(--cr-avatar-hue) + 40)));
+  color: oklch(0.99 0.01 var(--cr-avatar-hue));
+}
+
+.cr-avatar[data-size='sm'] {
+  width: 24px;
+  height: 24px;
+}
+
+.cr-avatar[data-kind='agent'][data-size='sm'] {
+  border-radius: var(--cr-radius-sm);
+}

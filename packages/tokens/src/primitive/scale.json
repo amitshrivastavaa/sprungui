@@ -1,0 +1,241 @@
+{
+  "space": {
+    "0": {
+      "$value": "0px",
+      "$type": "dimension"
+    },
+    "1": {
+      "$value": "4px",
+      "$type": "dimension"
+    },
+    "2": {
+      "$value": "8px",
+      "$type": "dimension"
+    },
+    "3": {
+      "$value": "12px",
+      "$type": "dimension"
+    },
+    "4": {
+      "$value": "16px",
+      "$type": "dimension"
+    },
+    "5": {
+      "$value": "20px",
+      "$type": "dimension"
+    },
+    "6": {
+      "$value": "24px",
+      "$type": "dimension"
+    },
+    "8": {
+      "$value": "32px",
+      "$type": "dimension"
+    },
+    "10": {
+      "$value": "40px",
+      "$type": "dimension"
+    },
+    "12": {
+      "$value": "48px",
+      "$type": "dimension"
+    }
+  },
+  "radius": {
+    "sm": {
+      "$value": "6px",
+      "$type": "dimension"
+    },
+    "md": {
+      "$value": "10px",
+      "$type": "dimension"
+    },
+    "lg": {
+      "$value": "14px",
+      "$type": "dimension"
+    },
+    "xl": {
+      "$value": "18px",
+      "$type": "dimension"
+    },
+    "2xl": {
+      "$value": "22px",
+      "$type": "dimension"
+    },
+    "full": {
+      "$value": "9999px",
+      "$type": "dimension"
+    },
+    "control": {
+      "$value": "8px",
+      "$type": "dimension"
+    },
+    "button": {
+      "$value": "9999px",
+      "$type": "dimension"
+    }
+  },
+  "font": {
+    "family": {
+      "sans": {
+        "$value": "'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif",
+        "$type": "fontFamily"
+      },
+      "display": {
+        "$value": "{font.family.sans}",
+        "$type": "fontFamily"
+      },
+      "mono": {
+        "$value": "'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace",
+        "$type": "fontFamily"
+      }
+    },
+    "size": {
+      "xs": {
+        "$value": "12px",
+        "$type": "dimension"
+      },
+      "sm": {
+        "$value": "13px",
+        "$type": "dimension"
+      },
+      "md": {
+        "$value": "14px",
+        "$type": "dimension"
+      },
+      "lg": {
+        "$value": "15px",
+        "$type": "dimension"
+      },
+      "xl": {
+        "$value": "17px",
+        "$type": "dimension"
+      },
+      "2xl": {
+        "$value": "20px",
+        "$type": "dimension"
+      },
+      "3xl": {
+        "$value": "26px",
+        "$type": "dimension"
+      },
+      "4xl": {
+        "$value": "40px",
+        "$type": "dimension"
+      }
+    },
+    "weight": {
+      "regular": {
+        "$value": 400,
+        "$type": "fontWeight"
+      },
+      "medium": {
+        "$value": 500,
+        "$type": "fontWeight"
+      },
+      "semibold": {
+        "$value": 600,
+        "$type": "fontWeight"
+      },
+      "bold": {
+        "$value": "{font.weight.semibold}",
+        "$type": "fontWeight"
+      }
+    },
+    "line-height": {
+      "tight": {
+        "$value": 1.25,
+        "$type": "number"
+      },
+      "normal": {
+        "$value": 1.5,
+        "$type": "number"
+      }
+    },
+    "tracking": {
+      "tight": {
+        "$value": "-0.01em"
+      },
+      "title": {
+        "$value": "-0.018em"
+      }
+    }
+  },
+  "motion": {
+    "duration": {
+      "fast": {
+        "$value": "120ms",
+        "$type": "duration"
+      },
+      "base": {
+        "$value": "180ms",
+        "$type": "duration"
+      },
+      "slow": {
+        "$value": "360ms",
+        "$type": "duration"
+      },
+      "draw": {
+        "$value": "800ms",
+        "$type": "duration"
+      }
+    },
+    "easing": {
+      "standard": {
+        "$value": "cubic-bezier(0.2, 0, 0, 1)"
+      },
+      "spring": {
+        "$value": "linear(0, 0.013 1.7%, 0.052 3.5%, 0.222 8%, 0.608 16.8%, 0.773 21.6%, 0.902 26.9%, 0.988 32.7%, 1.028 38.6%, 1.038 44.8%, 1.031 52.6%, 1.006 70%, 1)"
+      }
+    }
+  },
+  "focus": {
+    "width": {
+      "$value": "2px",
+      "$type": "dimension"
+    },
+    "offset": {
+      "$value": "2px",
+      "$type": "dimension"
+    }
+  },
+  "glass": {
+    "opacity": {
+      "window": {
+        "$value": "100%"
+      },
+      "tile": {
+        "$value": "100%"
+      },
+      "sheet": {
+        "$value": "100%"
+      },
+      "popover": {
+        "$value": "100%"
+      },
+      "control": {
+        "$value": "100%"
+      }
+    },
+    "filter": {
+      "window": {
+        "$value": "none"
+      },
+      "sheet": {
+        "$value": "none"
+      }
+    }
+  },
+  "control": {
+    "height": {
+      "md": {
+        "$value": "36px",
+        "$type": "dimension"
+      },
+      "sm": {
+        "$value": "30px",
+        "$type": "dimension"
+      }
+    }
+  }
+}

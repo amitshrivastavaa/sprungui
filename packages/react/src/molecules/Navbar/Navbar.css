@@ -1,0 +1,293 @@
+/* The nav is the container, so the bar responds to its own width, not the window's. */
+.cr-navbar {
+  container-type: inline-size;
+  color: var(--cr-color-text-default);
+  font-family: var(--cr-font-family-sans);
+}
+
+.cr-navbar__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--cr-space-2);
+  box-sizing: border-box;
+  min-height: 56px;
+  padding: var(--cr-space-2) 10px var(--cr-space-2) var(--cr-space-5);
+  border-radius: min(28px, var(--cr-radius-button));
+}
+
+.cr-navbar[data-variant='flush'] .cr-navbar__inner {
+  padding-inline: var(--cr-space-2);
+  border-bottom: 1px solid var(--cr-color-border-default);
+  border-radius: 0;
+}
+
+.cr-navbar__brand {
+  display: flex;
+  align-items: center;
+  margin-inline-end: var(--cr-space-2);
+  font-size: var(--cr-font-size-lg);
+  font-weight: var(--cr-font-weight-bold);
+  letter-spacing: var(--cr-font-tracking-tight);
+}
+
+.cr-navbar__brand a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cr-space-2);
+  border-radius: var(--cr-radius-sm);
+  color: inherit;
+  text-decoration: none;
+}
+
+.cr-navbar__links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cr-navbar__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cr-space-2);
+  box-sizing: border-box;
+  min-height: var(--cr-control-height-sm);
+  padding: 0 14px;
+  border-radius: var(--cr-radius-button);
+  color: var(--cr-color-text-secondary);
+  font-size: var(--cr-font-size-md);
+  font-weight: var(--cr-font-weight-medium);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.cr-navbar__link:hover:not([aria-current='page']) {
+  color: var(--cr-color-text-default);
+}
+
+.cr-navbar__menu {
+  position: relative;
+  isolation: isolate;
+}
+
+.cr-navbar__menu > .cr-glide {
+  border-radius: var(--cr-radius-button);
+  background: var(--cr-color-bg-subtle);
+}
+
+.cr-navbar__more {
+  display: none;
+}
+
+.cr-navbar__link[aria-current='page'] {
+  background: var(--cr-picked);
+  color: var(--cr-color-text-default);
+}
+
+/* Flush: the current page is underlined instead of filled. */
+.cr-navbar[data-variant='flush'] .cr-navbar__link[aria-current='page'] {
+  border-radius: 0;
+  background: none;
+  box-shadow: inset 0 -2px 0 var(--cr-color-ink-bg);
+  color: var(--cr-color-text-default);
+}
+
+.cr-navbar__count {
+  box-sizing: border-box;
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: var(--cr-radius-full);
+  background: var(--cr-color-bg-subtle);
+  font-size: 11px;
+  font-weight: var(--cr-font-weight-bold);
+  line-height: 18px;
+  text-align: center;
+}
+
+.cr-navbar__link[aria-current='page'] .cr-navbar__count {
+  background: color-mix(in srgb, currentColor 22%, transparent);
+}
+
+.cr-navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--cr-space-2);
+  margin-inline-start: auto;
+}
+
+.cr-navbar__toggle {
+  display: none;
+  place-items: center;
+  flex: none;
+  width: var(--cr-control-height-sm);
+  height: var(--cr-control-height-sm);
+  margin-inline-start: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--cr-radius-control);
+  background: none;
+  color: var(--cr-color-text-default);
+  cursor: pointer;
+  transition: background-color var(--cr-lead);
+}
+
+/* Two lines that cross when the menu is open. */
+.cr-navbar__lines {
+  display: grid;
+  width: 18px;
+  height: 18px;
+}
+
+.cr-navbar__lines::before,
+.cr-navbar__lines::after {
+  content: '';
+  grid-area: 1 / 1;
+  align-self: center;
+  height: 1.75px;
+  border-radius: 1px;
+  background: currentColor;
+  transition: transform var(--cr-trail);
+}
+
+.cr-navbar__lines::before { transform: translateY(-3.5px); }
+.cr-navbar__lines::after { transform: translateY(3.5px); }
+.cr-navbar[data-open] .cr-navbar__lines::before { transform: rotate(45deg); }
+.cr-navbar[data-open] .cr-navbar__lines::after { transform: rotate(-45deg); }
+
+.cr-navbar__actions + .cr-navbar__toggle {
+  margin-inline-start: 0;
+}
+
+.cr-navbar__toggle:hover,
+.cr-navbar__toggle[aria-expanded='true'] {
+  background: var(--cr-color-bg-subtle);
+}
+
+.cr-navbar__link:focus-visible,
+.cr-navbar__brand a:focus-visible,
+.cr-navbar__toggle:focus-visible {
+  outline: var(--cr-focus-width) solid var(--cr-color-focus);
+  outline-offset: var(--cr-focus-offset);
+}
+
+/* One highlight, or one line, travels to the page you open. */
+.cr-navbar__links {
+  position: relative;
+  isolation: isolate;
+}
+
+.cr-navbar__link {
+  transition: color var(--cr-lead);
+}
+
+.cr-navbar__links[data-glide] .cr-navbar__link[aria-current='page'] {
+  background: none;
+  color: var(--cr-color-text-default);
+  transition: none;
+  box-shadow: none;
+}
+
+.cr-navbar__links > .cr-glide {
+  border-radius: var(--cr-radius-button);
+}
+
+.cr-navbar[data-variant='flush'] .cr-navbar__links > .cr-glide {
+  border-radius: 0;
+  background: linear-gradient(var(--cr-color-ink-bg) 0 0) bottom / 100% 2px no-repeat;
+}
+
+/* Narrow: the links leave the row and drop from the bar in a panel, over the page, so nothing below moves. */
+@container (max-width: 640px) {
+  .cr-navbar__inner {
+    position: relative;
+  }
+
+  .cr-navbar__toggle {
+    display: grid;
+  }
+
+  .cr-navbar__menu {
+    position: absolute;
+    z-index: 1;
+    inset: calc(100% + 8px) 0 auto;
+    display: grid;
+    gap: var(--cr-space-2);
+    padding: 10px;
+    border: 1px solid var(--cr-color-glass-edge);
+    border-radius: calc(var(--cr-radius-2xl) + 4px);
+    background: var(--cr-color-bg-surface);
+    box-shadow: var(--cr-shadow-sheet);
+    transform-origin: 90% 0;
+    transition: opacity var(--cr-lead), transform var(--cr-lead), visibility 0s;
+  }
+
+  .cr-navbar:not([data-open]) .cr-navbar__menu {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-10px) scale(0.97);
+    transition: opacity var(--cr-motion-duration-base), transform var(--cr-motion-duration-base) var(--cr-pull), visibility 0s var(--cr-motion-duration-base);
+  }
+
+  /* It still stands where the wide bar had it, which can be past the edge of a phone. */
+  .cr-navbar:not([data-open]) .cr-glide {
+    display: none;
+  }
+
+  .cr-navbar__links {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cr-navbar__more {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--cr-space-2);
+    padding: var(--cr-space-3) 6px var(--cr-space-1);
+    border-top: 1px solid var(--cr-color-border-default);
+  }
+
+  /* The lines come in one after another. */
+  .cr-navbar__links > li:not(.cr-glide),
+  .cr-navbar__more {
+    transition: opacity var(--cr-trail), transform var(--cr-trail);
+    transition-delay: calc(var(--cr-i) * 28ms);
+  }
+
+  .cr-navbar:not([data-open]) :is(.cr-navbar__links > li:not(.cr-glide), .cr-navbar__more) {
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: none;
+  }
+
+  .cr-navbar .cr-navbar__menu .cr-glide {
+    border-radius: var(--cr-radius-lg);
+  }
+
+  .cr-navbar .cr-navbar__links > .cr-glide {
+    background: var(--cr-picked);
+  }
+
+  .cr-navbar__link {
+    display: flex;
+    min-height: 48px;
+    border-radius: var(--cr-radius-lg);
+    font-size: var(--cr-font-size-lg);
+  }
+
+  .cr-navbar__link .cr-navbar__count {
+    margin-inline-start: auto;
+  }
+
+  .cr-navbar[data-variant='flush'] .cr-navbar__link[aria-current='page'] {
+    border-radius: var(--cr-radius-lg);
+    background: var(--cr-picked);
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-navbar__menu, .cr-navbar__links > li, .cr-navbar__more { transition: none !important; }
+}

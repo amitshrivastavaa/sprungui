@@ -1,0 +1,428 @@
+.cr-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-sizing: border-box;
+  width: var(--cr-sidebar-width, 240px);
+  min-height: 100%;
+  padding: 10px;
+  color: var(--cr-color-text-default);
+  font-family: var(--cr-font-family-sans);
+}
+
+.cr-sidebar.cr-surface {
+  border-radius: var(--cr-radius-2xl);
+}
+
+.cr-sidebar[data-collapsed] {
+  width: var(--cr-sidebar-collapsed-width, 56px);
+}
+
+/* The icons stay where they are while it narrows around them. */
+.cr-sidebar[data-collapsed] > :not(.cr-sidebar__body) {
+  align-self: flex-start;
+  display: grid;
+  justify-items: center;
+  min-width: 36px;
+}
+
+.cr-sidebar__header {
+  margin-bottom: var(--cr-space-1);
+}
+
+.cr-sidebar__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* It grows with the groups that open, so the highlight keeps its place. */
+.cr-sidebar__groups {
+  position: relative;
+  isolation: isolate;
+}
+
+.cr-sidebar__title {
+  margin: 14px 9px var(--cr-space-1);
+  color: var(--cr-color-text-muted);
+  font-size: var(--cr-font-size-xs);
+  font-weight: var(--cr-font-weight-semibold);
+}
+
+.cr-sidebar__title {
+  display: flex;
+  align-items: center;
+  gap: var(--cr-space-2);
+}
+
+.cr-sidebar__total {
+  margin-inline-start: auto;
+  font-weight: var(--cr-font-weight-regular);
+  font-variant-numeric: tabular-nums;
+}
+
+.cr-sidebar__opener {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 34px;
+  margin: 2px 0;
+  padding: 0 9px;
+  border: 0;
+  border-radius: var(--cr-radius-lg);
+  background: none;
+  color: var(--cr-color-text-default);
+  font: inherit;
+  font-size: var(--cr-font-size-md);
+  font-weight: var(--cr-font-weight-medium);
+  text-align: start;
+  cursor: pointer;
+  transition: background-color var(--cr-motion-duration-base);
+}
+
+.cr-sidebar__opener:hover { background: var(--cr-color-bg-subtle); }
+.cr-sidebar__opener .cr-sidebar__total { color: var(--cr-color-text-muted); font-size: var(--cr-font-size-xs); }
+
+.cr-sidebar__opener > .cr-icon {
+  margin-inline-start: auto;
+  color: var(--cr-color-text-muted);
+  font-size: 12px;
+  transition: transform var(--cr-trail);
+}
+
+/* The numbers stand in one column, beside the arrows. */
+.cr-sidebar__opener > .cr-sidebar__total ~ .cr-icon { margin-inline-start: 0; }
+
+.cr-sidebar__opener[aria-expanded='true'] > .cr-icon { transform: rotate(90deg); }
+
+/* The heading and its list share a grid, whose second row opens. An `auto` row would swell with the space the list has yet to take. */
+.cr-sidebar__group:has(> .cr-sidebar__opener) {
+  display: grid;
+  grid-template-rows: min-content 1fr;
+  overflow: clip;
+  transition: grid-template-rows var(--cr-trail);
+}
+
+.cr-sidebar__group:has(> .cr-sidebar__opener) > .cr-sidebar__list {
+  align-self: start;
+  min-height: 0;
+  padding-inline-start: var(--cr-space-3);
+  transition: opacity var(--cr-trail), visibility 0s;
+}
+
+.cr-sidebar__group[data-state='closed'] { grid-template-rows: min-content 0fr; }
+
+.cr-sidebar__group[data-state='closed'] > .cr-sidebar__list {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity var(--cr-lead), visibility 0s calc(var(--cr-motion-duration-slow) * 1.6);
+}
+
+.cr-sidebar__opener + .cr-sidebar__list .cr-sidebar__link { min-height: 32px; }
+
+/* Without an icon the first letter stands in, but only where there is no label beside it. */
+.cr-sidebar:not([data-collapsed]) .cr-sidebar__icon[data-letter] { display: none; }
+
+.cr-sidebar__list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cr-sidebar__link {
+  display: flex;
+  align-items: center;
+  gap: var(--cr-space-3);
+  box-sizing: border-box;
+  min-height: 38px;
+  padding: 0 9px;
+  border-radius: var(--cr-radius-lg);
+  color: var(--cr-color-text-secondary);
+  font-size: var(--cr-font-size-md);
+  font-weight: var(--cr-font-weight-medium);
+  text-decoration: none;
+}
+
+@media (pointer: coarse) {
+  .cr-sidebar__link {
+    min-height: var(--cr-control-height-sm);
+  }
+}
+
+.cr-sidebar__link:hover:not([aria-current]) {
+  background: var(--cr-color-bg-subtle);
+  color: var(--cr-color-text-default);
+}
+
+.cr-sidebar__link[aria-current] {
+  background: var(--cr-picked);
+  color: var(--cr-color-text-default);
+  font-weight: var(--cr-font-weight-semibold);
+}
+
+.cr-sidebar__link:focus-visible,
+.cr-sidebar__opener:focus-visible {
+  outline: var(--cr-focus-width) solid var(--cr-color-focus);
+  /* Inside the row: around it, the edge of the list would cut it off. */
+  outline-offset: calc(var(--cr-focus-width) * -1);
+}
+
+.cr-sidebar__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 18px;
+  font-size: var(--cr-font-size-lg);
+  font-weight: var(--cr-font-weight-semibold);
+}
+
+.cr-sidebar__label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cr-sidebar__count {
+  box-sizing: border-box;
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: var(--cr-radius-full);
+  background: var(--cr-color-bg-subtle);
+  font-size: 11px;
+  font-weight: var(--cr-font-weight-bold);
+  line-height: 18px;
+  text-align: center;
+}
+
+.cr-sidebar__tag {
+  flex: none;
+  color: var(--cr-color-text-muted);
+  font-size: var(--cr-font-size-xs);
+  font-weight: var(--cr-font-weight-regular);
+}
+
+.cr-sidebar__link[aria-current='page'] .cr-sidebar__tag {
+  color: inherit;
+}
+
+.cr-sidebar[data-collapsed] .cr-sidebar__tag {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.cr-sidebar__link[aria-current='page'] .cr-sidebar__count {
+  background: color-mix(in srgb, currentColor 22%, transparent);
+}
+
+.cr-sidebar__footer {
+  display: flex;
+  align-items: center;
+  gap: var(--cr-space-2);
+  padding-top: var(--cr-space-3);
+  border-top: 1px solid var(--cr-color-border-default);
+}
+
+.cr-sidebar__footer-slot {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Collapsed: icons only. Labels stay in the page for screen readers; the count becomes a dot. */
+.cr-sidebar[data-collapsed] .cr-sidebar__title {
+  height: 1px;
+  margin: var(--cr-space-3) var(--cr-space-2);
+  overflow: hidden;
+  background: var(--cr-color-border-default);
+  color: transparent;
+}
+
+.cr-sidebar[data-collapsed] .cr-sidebar__link {
+  position: relative;
+  justify-content: center;
+  width: min(36px, 100%);
+  min-height: 36px;
+  padding: 0;
+}
+
+.cr-sidebar[data-collapsed] .cr-sidebar__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.cr-sidebar[data-collapsed] .cr-sidebar__count {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 8px;
+  min-width: 0;
+  height: 8px;
+  padding: 0;
+  overflow: hidden;
+  background: currentColor;
+  color: inherit;
+  font-size: 0;
+}
+
+
+/* One highlight travels to the page you open. */
+.cr-sidebar {
+  transition: width var(--cr-trail);
+}
+
+.cr-sidebar__link {
+  transition: color var(--cr-lead);
+}
+
+.cr-sidebar__groups[data-glide] .cr-sidebar__link[aria-current]:not(.cr-sidebar__page) {
+  background: none;
+  color: var(--cr-color-text-default);
+  transition: none;
+}
+
+.cr-sidebar__groups > .cr-glide {
+  border-radius: var(--cr-radius-lg);
+}
+
+.cr-sidebar[data-used]:not([data-collapsed]) :is(.cr-sidebar__label, .cr-sidebar__count, .cr-sidebar__tag, .cr-sidebar__title) {
+  animation: cr-sidebar-words var(--cr-trail);
+}
+
+@keyframes cr-sidebar-words {
+  from, 30% { opacity: 0; }
+}
+
+/* The pages of the place the person is on. */
+.cr-sidebar__pages {
+  padding: 2px 0 var(--cr-space-2);
+  animation: cr-sidebar-pages var(--cr-trail);
+}
+
+@keyframes cr-sidebar-pages {
+  /* They wait until the places after them have made room. */
+  from, 30% { opacity: 0; }
+}
+
+.cr-sidebar__pages .cr-sidebar__list { gap: 0; }
+
+.cr-sidebar__page.cr-sidebar__link {
+  min-height: 32px;
+  padding-inline-start: 39px;
+}
+
+/* A bar beside the page they are on. */
+.cr-sidebar__page[aria-current] {
+  position: relative;
+  background: none;
+}
+
+.cr-sidebar__page::before {
+  content: '';
+  position: absolute;
+  inset: 8px auto 8px 24px;
+  width: 3px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0;
+  scale: 1 0;
+  transition: opacity var(--cr-lead), scale var(--cr-lead);
+}
+
+.cr-sidebar__page { position: relative; }
+.cr-sidebar__page[aria-current]::before { opacity: 1; scale: 1; }
+
+/* Collapsed, they open beside the icon that is pointed at or holds the keyboard. */
+.cr-sidebar[data-collapsed]:has(.cr-sidebar__pages) .cr-sidebar__body { overflow: visible; }
+.cr-sidebar[data-collapsed] .cr-sidebar__place { position: relative; }
+
+.cr-sidebar[data-collapsed] .cr-sidebar__pages {
+  position: absolute;
+  z-index: 2;
+  top: -8px;
+  left: 100%;
+  box-sizing: border-box;
+  min-width: 200px;
+  margin-inline-start: 8px;
+  padding: 8px;
+  border-radius: var(--cr-radius-2xl);
+  background: var(--cr-color-bg-surface);
+  box-shadow: var(--cr-shadow-sheet);
+  visibility: hidden;
+  opacity: 0;
+  translate: -6px 0;
+  animation: none;
+  transition: opacity var(--cr-lead), translate var(--cr-lead), visibility 0s 0.12s;
+}
+
+/* The way from the icon to them. */
+.cr-sidebar[data-collapsed] .cr-sidebar__pages::before { content: ''; position: absolute; inset: 0 100% 0 -12px; }
+
+.cr-sidebar[data-collapsed] .cr-sidebar__place:is(:hover, :focus-within) > .cr-sidebar__pages {
+  visibility: visible;
+  opacity: 1;
+  translate: 0;
+  transition: opacity var(--cr-lead), translate var(--cr-lead), visibility 0s;
+}
+
+.cr-sidebar__pages-title {
+  display: block;
+  padding: 6px 14px 6px;
+  color: var(--cr-color-text-secondary);
+  font-size: var(--cr-font-size-md);
+  font-weight: var(--cr-font-weight-semibold);
+}
+
+.cr-sidebar[data-collapsed] .cr-sidebar__pages .cr-sidebar__link { justify-content: flex-start; width: 100%; min-height: 34px; padding: 0 12px; white-space: nowrap; }
+.cr-sidebar[data-collapsed] .cr-sidebar__pages .cr-sidebar__label { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+.cr-sidebar[data-collapsed] .cr-sidebar__page.cr-sidebar__link::before { display: none; }
+.cr-sidebar[data-collapsed] .cr-sidebar__page[aria-current] { background: color-mix(in srgb, currentColor 8%, transparent); }
+.cr-sidebar[data-collapsed] .cr-sidebar__page .cr-sidebar__count { position: static; width: auto; min-width: 18px; height: auto; margin-inline-start: auto; padding: 0 5px; color: inherit; font-size: 11px; background: var(--cr-color-bg-subtle); }
+
+/* A few large words. The place the person is on is a solid block. */
+.cr-sidebar[data-size='lg'] {
+  --cr-sidebar-width: 232px;
+  --cr-sidebar-collapsed-width: 76px;
+  padding: 14px;
+}
+
+.cr-sidebar[data-size='lg'] .cr-sidebar__link:not(.cr-sidebar__page) {
+  min-height: 46px;
+  padding-inline: 14px;
+  border-radius: 14px;
+  color: var(--cr-color-text-default);
+  font-size: 21px;
+  font-weight: var(--cr-font-weight-semibold);
+  letter-spacing: -0.025em;
+}
+
+.cr-sidebar[data-size='lg']:not([data-collapsed]) .cr-sidebar__link:not(.cr-sidebar__page) > .cr-sidebar__icon { display: none; }
+/* The block belongs to the word and slides with it, so nothing travels on its own. */
+.cr-sidebar[data-size='lg'] .cr-sidebar__groups > .cr-glide { display: none; }
+.cr-sidebar[data-size='lg'] .cr-sidebar__groups .cr-sidebar__link[aria-current]:not(.cr-sidebar__page) { background: var(--cr-color-ink-bg); }
+.cr-sidebar[data-size='lg'] .cr-sidebar__groups .cr-sidebar__link[aria-current]:not(.cr-sidebar__page) { color: var(--cr-color-button-fg); }
+.cr-sidebar[data-size='lg'] .cr-sidebar__page.cr-sidebar__link { min-height: 34px; padding-inline-start: 30px; color: var(--cr-color-text-default); font-size: 16px; }
+.cr-sidebar[data-size='lg'] .cr-sidebar__page::before { inset-inline-start: 15px; }
+.cr-sidebar[data-size='lg'][data-collapsed] .cr-sidebar__place > .cr-sidebar__link .cr-sidebar__count { top: 8px; right: 8px; width: 9px; height: 9px; }
+.cr-sidebar[data-size='lg'] .cr-sidebar__pages { padding: 6px 0 12px; }
+.cr-sidebar[data-size='lg'] .cr-sidebar__footer { border: 0; }
+.cr-sidebar[data-size='lg'][data-collapsed] .cr-sidebar__link:not(.cr-sidebar__page) { width: 48px; min-height: 48px; padding: 0; }
+.cr-sidebar[data-size='lg'][data-collapsed] .cr-sidebar__pages { padding: 8px; }
+.cr-sidebar[data-size='lg'][data-collapsed] .cr-sidebar__page.cr-sidebar__link { padding-inline: 14px; }
+.cr-sidebar[data-size='lg'] .cr-sidebar__icon { width: 22px; font-size: 21px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-sidebar__pages { animation: none; transition: none !important; }
+  .cr-sidebar__group, .cr-sidebar__list, .cr-sidebar__opener > .cr-icon { transition: none !important; }
+  .cr-sidebar[data-used] * { animation: none !important; }
+}

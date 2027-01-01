@@ -1,0 +1,85 @@
+.cr-tabs {
+  display: grid;
+  gap: var(--cr-space-4);
+  color: var(--cr-color-text-default);
+  font-family: var(--cr-font-family-sans);
+}
+
+.cr-tabs__list {
+  display: inline-flex;
+  justify-self: start;
+  padding: var(--cr-space-1);
+  border-radius: calc(var(--cr-radius-button) + 2px);
+  /* Solid, because the thumb is this strip turned inside out. */
+  background: color-mix(in srgb, var(--cr-color-text-default) 6%, var(--cr-color-bg-canvas));
+  box-shadow: var(--cr-well);
+}
+
+.cr-tabs__trigger {
+  min-height: 34px;
+  padding: 0 var(--cr-space-4);
+  border: 0;
+  border-radius: calc(var(--cr-radius-button) - 1px);
+  background: transparent;
+  color: var(--cr-color-text-secondary);
+  font: inherit;
+  font-size: var(--cr-font-size-sm);
+  font-weight: var(--cr-font-weight-medium);
+  cursor: pointer;
+  transition: color var(--cr-lead);
+}
+
+@media (pointer: coarse) {
+  .cr-tabs__trigger {
+    min-height: var(--cr-control-height-sm);
+  }
+}
+
+.cr-tabs__trigger:hover {
+  color: var(--cr-color-text-default);
+}
+
+.cr-tabs__trigger[data-state='active'] {
+  background: var(--cr-raised);
+  box-shadow: var(--cr-raised-shadow);
+  color: var(--cr-color-text-default);
+}
+
+.cr-tabs__trigger:focus-visible,
+.cr-tabs__content:focus-visible {
+  outline: var(--cr-focus-width) solid var(--cr-color-focus);
+  outline-offset: var(--cr-focus-offset);
+}
+
+.cr-tabs__list[data-pointer] .cr-tabs__trigger {
+  outline: none;
+}
+
+.cr-tabs__trigger:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* One thumb travels between the choices, and can be dragged. The view comes in from the side it went to. */
+.cr-tabs__list {
+  position: relative;
+  isolation: isolate;
+}
+
+.cr-tabs__list[data-glide] .cr-tabs__trigger[data-state='active'] {
+  background: none;
+  box-shadow: none;
+  color: var(--cr-color-text-default);
+}
+
+.cr-tabs__list > .cr-glide {
+  border-radius: calc(var(--cr-radius-button) - 1px);
+}
+
+.cr-tabs__content[data-state='active'] {
+  animation: cr-tabs-in var(--cr-trail);
+}
+
+@keyframes cr-tabs-in {
+  from { opacity: 0; transform: translateX(calc(var(--cr-way, 0) * 28px)); }
+}

@@ -1,0 +1,117 @@
+.cr-kill {
+  --cr-kill-disc: 14px;
+  display: inline-grid;
+  justify-items: start;
+  gap: var(--cr-space-2);
+  font-family: var(--cr-font-family-sans);
+}
+
+.cr-kill__button {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  min-height: var(--cr-control-height-md);
+  padding: 0 18px 0 10px;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--cr-radius-button);
+  background: var(--cr-color-button-bg);
+  color: var(--cr-color-button-fg);
+  font: inherit;
+  font-size: var(--cr-font-size-md);
+  font-weight: var(--cr-font-weight-semibold);
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* A red disc, like the blue one of the primary button. It opens while held; once it fills the button, the agent stops. */
+.cr-kill__fill {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  padding: 0 18px 0 10px;
+  background: var(--cr-color-danger-bg);
+  color: var(--cr-color-danger-fg);
+  clip-path: circle(var(--cr-kill-disc) at 18px 50%);
+  transition: clip-path var(--cr-lead);
+}
+
+.cr-kill__button[data-holding] .cr-kill__fill {
+  clip-path: circle(142% at 18px 50%);
+  transition: clip-path var(--cr-kill-hold) linear;
+}
+
+.cr-kill__button:focus-visible {
+  outline: var(--cr-focus-width) solid var(--cr-color-focus);
+  outline-offset: var(--cr-focus-offset);
+}
+
+/* Reduced motion: no sweep, the button fills at once and the label says to keep holding. */
+@media (prefers-reduced-motion: reduce) {
+  .cr-kill__button[data-holding] .cr-kill__fill { transition: none; }
+}
+
+.cr-kill__description {
+  color: var(--cr-color-text-muted);
+  font-size: var(--cr-font-size-sm);
+}
+
+.cr-kill__stopped {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  min-height: var(--cr-control-height-md);
+  padding: 0 14px;
+  box-sizing: border-box;
+  border-radius: var(--cr-radius-button);
+  background: var(--cr-color-ink-bg);
+  color: var(--cr-color-ink-fg);
+  font-size: var(--cr-font-size-md);
+  font-weight: var(--cr-font-weight-semibold);
+}
+
+.cr-kill__resume {
+  padding: var(--cr-space-1) 0;
+  border: 0;
+  background: none;
+  color: var(--cr-color-text-link);
+  font: inherit;
+  font-weight: var(--cr-font-weight-semibold);
+  cursor: pointer;
+}
+
+.cr-kill__stopped:focus-visible,
+.cr-kill__resume:focus-visible {
+  outline: var(--cr-focus-width) solid var(--cr-color-focus);
+  outline-offset: var(--cr-focus-offset);
+}
+
+.cr-kill[data-compact] .cr-kill__button,
+.cr-kill[data-compact] .cr-kill__fill {
+  min-height: var(--cr-control-height-sm);
+  padding: 0 14px 0 10px;
+  font-size: var(--cr-font-size-sm);
+}
+
+.cr-kill[data-compact] {
+  --cr-kill-disc: 11px;
+}
+
+/* The red it was held to cools down into ink. */
+.cr-kill__stopped {
+  animation: cr-kill-stopped calc(var(--cr-motion-duration-draw) * 1.2) var(--cr-pull);
+}
+
+@keyframes cr-kill-stopped {
+  from { background: var(--cr-color-danger-bg); color: var(--cr-color-danger-fg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-kill__stopped { animation: none; }
+}

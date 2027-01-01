@@ -1,0 +1,152 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Types, lint, unit tests, bundle size
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm --filter @sprungui/react test
+      - run: pnpm --filter ai-sdk-example test
+      - run: pnpm --filter @sprungui/tokens test
+      - run: pnpm --filter @sprungui/react size
+
+  react-18:
+    name: Unit tests on React 18
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      # Installs React 18 for the run, then restores the lockfile.
+      - run: pnpm test:react18
+
+  storybook-a11y:
+    name: Axe on every story (light and dark)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm --filter docs exec playwright install --with-deps chromium
+      # In two halves: the test browser grows with every story, and closed twice near the end of one long run.
+      - run: pnpm --filter docs test --shard=1/2
+      - run: pnpm --filter docs test --shard=2/2
+
+  apps:
+    name: The demo and the AI SDK example, end to end
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm --filter demo build
+      - run: pnpm test:e2e
+      - run: pnpm test:ai-sdk
+
+  release-dry-run:
+    name: Changesets status and publish dry run
+    runs-on: ubuntu-latest
+    outputs:
+      unpublished: ${{ steps.pack.outputs.unpublished }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Lists pending changesets and the version bumps they would make. Skipped on a release branch,
+      # whose version bump has used the changesets up.
+      - if: ${{ !startsWith(github.head_ref, 'release/') }}
+        run: pnpm changeset status
+      # Builds and packs both packages exactly as `npm publish` would, without publishing.
+      - run: pnpm release:dry-run
+      # On main, packs a version that npm doesn't have yet, for the release job below.
+      # Pending changesets mean that main holds changes the version's notes don't name, so nothing is packed then.
+      - id: pack
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: sh scripts/pack-unpublished.sh packed
+      - if: steps.pack.outputs.unpublished == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: npm-packages
+          path: packed/*.tgz
+          if-no-files-found: error
+
+  release:
+    name: Publish to npm
+    # Switched off until the first release from this repository. To switch it on, take out "false && ".
+    if: false && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.release-dry-run.outputs.unpublished == 'true'
+    needs: [checks, react-18, storybook-a11y, apps, release-dry-run]
+    runs-on: ubuntu-latest
+    permissions:
+      # npm trusts this workflow file (trusted publishing), so no npm token is stored anywhere.
+      # No repository code or dependency runs in this job, so none can use that trust.
+      id-token: write
+      # For the version tags.
+      contents: write
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          name: npm-packages
+          path: packed
+      # Safe to run again: a version that npm already has, or a tag that exists, is skipped.
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for file in ./packed/*.tgz; do
+            id=$(tar -xzOf "$file" package/package.json | jq -r '.name + "@" + .version')
+            if [ -n "$(npm view "$id" version 2>/dev/null)" ]; then
+              echo "$id is already on npm."
+            else
+              npm publish "$file" --access public
+            fi
+            if ! gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$id" >/dev/null 2>&1; then
+              gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$id" -f sha="$GITHUB_SHA"
+            fi
+          done

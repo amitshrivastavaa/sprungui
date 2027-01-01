@@ -1,0 +1,41 @@
+/* The outer box only measures: a container can't answer to its own width. */
+.cr-grid {
+  container: cr-grid / inline-size;
+  width: 100%;
+  min-width: 0;
+}
+
+.cr-grid__cells {
+  --cr-grid-now: var(--cr-grid-base);
+  display: grid;
+  grid-template-columns: repeat(var(--cr-grid-now), minmax(0, 1fr));
+}
+
+@container cr-grid (min-width: 480px) {
+  .cr-grid__cells { --cr-grid-now: var(--cr-grid-sm); }
+}
+
+@container cr-grid (min-width: 720px) {
+  .cr-grid__cells { --cr-grid-now: var(--cr-grid-md); }
+}
+
+@container cr-grid (min-width: 960px) {
+  .cr-grid__cells { --cr-grid-now: var(--cr-grid-lg); }
+}
+
+.cr-grid__cells > * {
+  min-width: 0;
+}
+
+.cr-grid__cells[data-align='start'] { align-items: start; }
+.cr-grid__cells[data-align='center'] { align-items: center; }
+.cr-grid__cells[data-align='end'] { align-items: end; }
+
+/* Never more columns than there are, or the grid would grow new ones. */
+.cr-grid__item {
+  grid-column: span min(var(--cr-grid-span, 1), var(--cr-grid-now));
+}
+
+.cr-grid__item[data-full] {
+  grid-column: 1 / -1;
+}

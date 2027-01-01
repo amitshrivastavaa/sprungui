@@ -1,0 +1,204 @@
+.cr-calendar {
+  display: inline-grid;
+  gap: var(--cr-space-2);
+  padding: var(--cr-space-4);
+  border-radius: var(--cr-radius-2xl);
+  color: var(--cr-color-text-default);
+  font-family: var(--cr-font-family-sans);
+}
+
+.cr-calendar[data-months] {
+  grid-auto-flow: column;
+  gap: var(--cr-space-6);
+}
+
+.cr-calendar__month {
+  display: grid;
+  gap: var(--cr-space-2);
+}
+
+.cr-calendar[data-months] .cr-calendar__head { height: 34px; }
+.cr-calendar[data-months] .cr-calendar__month { align-content: start; }
+/* It stays over the middle of its month, with a button on one side only. */
+.cr-calendar[data-months] .cr-calendar__title { flex: 1; text-align: center; }
+.cr-calendar[data-months] .cr-calendar__month:first-child .cr-calendar__title { margin-inline-end: 34px; }
+.cr-calendar[data-months] .cr-calendar__month:last-child .cr-calendar__title { margin-inline-start: 34px; }
+
+.cr-calendar__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--cr-space-1);
+}
+
+.cr-calendar__title {
+  margin: 0;
+  font-family: var(--cr-font-family-display);
+  font-size: var(--cr-font-size-xl);
+  font-weight: var(--cr-font-weight-semibold);
+}
+
+.cr-calendar__nav {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: var(--cr-radius-full);
+  /* The names of the months pass under the buttons. */
+  position: relative;
+  z-index: 1;
+  background: var(--cr-calendar-nav, linear-gradient(transparent 0 0)), linear-gradient(var(--cr-color-bg-subtle) 0 0), var(--cr-panel-ground, var(--cr-color-bg-surface));
+  color: inherit;
+  cursor: pointer;
+}
+
+@media (pointer: coarse) {
+  .cr-calendar__nav {
+    width: var(--cr-control-height-sm);
+    height: var(--cr-control-height-sm);
+  }
+}
+
+.cr-calendar__nav:hover { --cr-calendar-nav: linear-gradient(var(--cr-color-bg-subtle) 0 0); }
+
+.cr-calendar__grid {
+  border-collapse: collapse;
+}
+
+.cr-calendar__grid th {
+  height: 32px;
+  color: var(--cr-color-text-muted);
+  font-size: var(--cr-font-size-xs);
+  font-weight: var(--cr-font-weight-semibold);
+}
+
+.cr-calendar__grid td {
+  padding: 1px 0;
+}
+
+.cr-calendar__day {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: var(--cr-radius-full);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--cr-font-size-md);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  user-select: none;
+}
+
+.cr-calendar__day:hover {
+  background: var(--cr-color-bg-subtle);
+}
+
+.cr-calendar__day[data-outside] {
+  color: var(--cr-color-text-muted);
+}
+
+.cr-calendar__day[aria-current='date'] {
+  background-image: radial-gradient(circle at 50% 84%, currentColor 2px, transparent 2.5px);
+}
+
+.cr-calendar__day[data-between] {
+  border-radius: 0;
+  background-color: var(--cr-color-accent-subtle);
+}
+
+.cr-calendar__day[data-selected] {
+  background-color: var(--cr-color-accent-bg);
+  color: var(--cr-color-accent-fg);
+  font-weight: var(--cr-font-weight-semibold);
+}
+
+.cr-calendar__day[aria-disabled] {
+  cursor: not-allowed;
+  opacity: 0.35;
+  text-decoration: line-through;
+}
+
+.cr-calendar__day:focus-visible,
+.cr-calendar__nav:focus-visible {
+  outline: var(--cr-focus-width) solid var(--cr-color-focus);
+  outline-offset: var(--cr-focus-offset);
+}
+
+/* One disc travels between the days you pick. */
+.cr-calendar__grid {
+  position: relative;
+  isolation: isolate;
+}
+
+.cr-calendar__grid[data-glide] .cr-calendar__day[data-selected] {
+  background-color: transparent;
+}
+
+.cr-calendar__grid > .cr-glide {
+  border-radius: 19px;
+  background: var(--cr-color-accent-bg);
+}
+
+.cr-calendar__day {
+  /* As quick as the disc under it. */
+  transition: color var(--cr-motion-duration-fast);
+}
+
+/* The month on its way out, pushed by the one coming in. */
+/* Clipped and not just hidden: focus on a day that is still on its way must not scroll it. */
+.cr-calendar {
+  position: relative;
+  overflow: clip;
+}
+
+.cr-calendar__leaving {
+  position: absolute;
+  pointer-events: none;
+}
+
+.cr-calendar__title > span {
+  display: inline-block;
+}
+
+/* The days of a range take their colour as the line is pulled across them. */
+.cr-calendar__day[data-between] {
+  animation: cr-calendar-between var(--cr-motion-duration-base) ease-out;
+}
+
+@keyframes cr-calendar-between {
+  from { background-color: transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-calendar__day[data-between] { animation: none; }
+}
+
+/* It is round where a week or the month begins and ends. */
+.cr-calendar__grid td:is(:first-child, :empty + td) > [data-between] { border-start-start-radius: 10px; border-end-start-radius: 10px; }
+.cr-calendar__grid td:is(:last-child, :has(+ td:empty)) > [data-between] { border-start-end-radius: 10px; border-end-end-radius: 10px; }
+
+/* Every month is six weeks high, so that two stay in line. */
+.cr-calendar[data-months] td { height: 38px; }
+
+/* The band of a range runs in behind the discs at its ends. */
+.cr-calendar__grid td {
+  background-clip: content-box;
+}
+
+.cr-calendar__grid td:has([data-selected]):has(+ td > [data-between]) {
+  background-image: linear-gradient(var(--cr-on, 90deg), transparent 50%, var(--cr-color-accent-subtle) 0);
+}
+
+.cr-calendar__grid td:has([data-between]) + td:has([data-selected]) {
+  background-image: linear-gradient(var(--cr-on, 90deg), var(--cr-color-accent-subtle) 50%, transparent 0);
+}
+
+/* A day that is chosen but may not be: still to be read. */
+.cr-calendar__day[data-selected][aria-disabled] { opacity: 0.75; }
+
+[dir='rtl'] .cr-calendar { --cr-on: -90deg; }
+[dir='rtl'] .cr-calendar__nav > .cr-icon { scale: -1 1; }

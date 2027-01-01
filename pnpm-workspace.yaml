@@ -1,0 +1,17 @@
+packages:
+  - packages/*
+  - apps/*
+allowBuilds:
+  esbuild: true
+  # Its install script only speeds up the command line; the site's local server works without it.
+  workerd: false
+  # Its install script only reports the installation to PostHog.
+  '@openuidev/lang-core': false
+minimumReleaseAgeExclude:
+  - playwright-core@1.64.0
+  - playwright@1.64.0
+  - '@playwright/test@1.64.0'
+  - '@size-limit/file@14.2.0'
+  - '@size-limit/preset-small-lib@14.2.0'
+  - '@size-limit/rolldown@14.2.0'
+  - size-limit@14.2.0

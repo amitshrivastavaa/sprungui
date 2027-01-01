@@ -1,0 +1,88 @@
+/* Page chrome for the demo. Everything else comes from the kit. */
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--cr-color-bg-canvas);
+  color: var(--cr-color-text-default);
+  font-family: var(--cr-font-family-sans);
+}
+
+.demo-note {
+  margin: 0;
+  padding: var(--cr-space-6) var(--cr-space-4);
+  color: var(--cr-color-text-muted);
+  font-size: var(--cr-font-size-sm);
+  text-align: center;
+}
+
+/* The same bar as on the site, with the controls of the simulation in it. */
+.demo-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cr-space-2) var(--cr-space-4);
+  box-sizing: border-box;
+  width: min(1240px, 100% - 16px);
+  margin: 8px auto 0;
+  padding: 8px 12px 8px 20px;
+  border-radius: 28px;
+  background: var(--cr-color-bg-surface);
+  box-shadow: var(--cr-shadow-md);
+}
+
+.demo-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 36px;
+  color: var(--cr-color-text-default);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.demo-home:focus-visible {
+  border-radius: 8px;
+  outline: var(--cr-focus-width) solid var(--cr-color-focus);
+  outline-offset: var(--cr-focus-offset);
+}
+
+.demo-sim {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--cr-space-2);
+}
+
+.demo-speed {
+  display: flex;
+  align-items: center;
+  gap: var(--cr-space-1);
+  color: var(--cr-color-text-muted);
+  font-size: var(--cr-font-size-sm);
+}
+
+.demo-empty {
+  margin: 0;
+  color: var(--cr-color-text-muted);
+}
+
+.demo-status p {
+  margin: 0;
+  padding: 0 var(--cr-space-4) var(--cr-space-4);
+  color: var(--cr-color-text-muted);
+  font-size: var(--cr-font-size-sm);
+}
+
+.demo-status,
+#root > .cr-run-layout {
+  box-sizing: border-box;
+  max-width: 1240px;
+  margin-inline: auto;
+}

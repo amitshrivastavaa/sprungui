@@ -1,0 +1,40 @@
+.cr-radio-group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--cr-color-text-default);
+  font-family: var(--cr-font-family-sans);
+}
+
+.cr-radio-group__legend {
+  margin-bottom: var(--cr-space-3);
+  padding: 0;
+  font-size: var(--cr-font-size-sm);
+  font-weight: var(--cr-font-weight-semibold);
+}
+
+.cr-radio-group__options {
+  display: grid;
+  gap: var(--cr-space-3);
+  position: relative;
+  isolation: isolate;
+}
+
+/* One dot for the group. It stretches into a line on its way from the old answer to the new one. */
+.cr-radio-group .cr-check__input {
+  background: none;
+}
+
+.cr-radio-group__options[data-glide] .cr-check__input::before {
+  display: none;
+}
+
+.cr-radio-group__options > .cr-glide {
+  padding: 4.5px;
+  border-radius: var(--cr-radius-full);
+  background: var(--cr-color-accent-bg) content-box;
+}
+
+@media (forced-colors: active) {
+  .cr-radio-group__options > .cr-glide { display: none; }
+}

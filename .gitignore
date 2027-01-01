@@ -1,0 +1,22 @@
+node_modules
+dist
+storybook-static
+*.log
+.DS_Store
+.playwright-mcp
+test-results
+playwright-report
+.next
+next-env.d.ts
+*.tsbuildinfo
+apps/site/src/props.json
+.env*.local
+apps/site/registry
+apps/site/public/r
+.wrangler
+.dev.vars
+# Written by apps/site/scripts/check-examples.mjs
+apps/site/.examples/
+# Written by scripts/exports.mjs
+packages/react/src/all.ts
+/site

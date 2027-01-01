@@ -1,0 +1,106 @@
+.cr-snippet {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 7px 7px 7px 18px;
+  border: 1px solid var(--cr-color-border-default);
+  border-radius: var(--cr-radius-xl);
+  background: var(--cr-color-glass-tile);
+  box-shadow: var(--cr-shadow-card);
+  color: var(--cr-color-text-default);
+}
+
+/* Dark stays dark in both themes: it reads as a terminal. */
+.cr-snippet[data-tone='dark'] {
+  background: var(--cr-color-bg-ink);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--cr-gray-0) 9%, transparent), var(--cr-shadow-card);
+}
+
+/* With a choice, the tools stand above the commands. */
+.cr-snippet[data-choice] {
+  display: grid;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.cr-snippet__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cr-space-2);
+  padding: 7px;
+  border-bottom: 1px solid var(--cr-color-border-default);
+}
+
+.cr-snippet .cr-tabs__list {
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: none;
+  box-shadow: none;
+  padding: 0;
+}
+
+.cr-snippet .cr-tabs__trigger {
+  min-height: 32px;
+  padding: 0 var(--cr-space-3);
+  font-family: var(--cr-font-family-mono);
+  font-size: var(--cr-font-size-xs);
+}
+
+@media (pointer: coarse) {
+  .cr-snippet .cr-tabs__trigger { min-height: var(--cr-control-height-sm); }
+}
+
+.cr-snippet .cr-tabs__content {
+  padding: 10px 18px 12px;
+}
+
+.cr-snippet .cr-tabs__trigger:focus-visible,
+.cr-snippet .cr-tabs__content:focus-visible {
+  outline-offset: calc(var(--cr-focus-width) * -1);
+}
+
+.cr-snippet__lines {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding-block: 7px;
+  font-family: var(--cr-font-family-mono);
+  font-size: var(--cr-font-size-sm);
+  line-height: 1.75;
+}
+
+.cr-snippet[data-choice] .cr-snippet__lines { padding-block: 0; }
+
+.cr-snippet__line {
+  display: flex;
+  gap: 12px;
+}
+
+.cr-snippet__prompt {
+  color: var(--cr-color-text-link);
+  user-select: none;
+}
+
+.cr-snippet [data-kind='program'] { font-weight: var(--cr-font-weight-semibold); }
+.cr-snippet [data-kind='option'] { color: var(--cr-color-text-muted); }
+.cr-snippet [data-kind='string'] { color: var(--cr-color-status-done-fg); }
+
+/* Long commands wrap: a line that scrolls sideways hides its end, and the keyboard can't reach it. */
+.cr-snippet__line code {
+  min-width: 0;
+  border-radius: 4px;
+  /* What was copied is run over once with a marker, line by line. */
+  background: linear-gradient(color-mix(in srgb, var(--cr-color-status-done-fg) 26%, transparent) 0 0) 0 0 / 0 100% no-repeat;
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cr-snippet:has([data-copied]) .cr-snippet__line code {
+    animation: cr-marker 0.9s var(--cr-pull) calc(var(--cr-snippet-line, 0) * 90ms);
+  }
+}

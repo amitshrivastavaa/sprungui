@@ -1,0 +1,128 @@
+.cr-code {
+  padding: 0.14em 0.42em;
+  border-radius: 0.42em;
+  background: var(--cr-color-bg-subtle);
+  color: var(--cr-color-text-default);
+  font-family: var(--cr-font-family-mono);
+  font-size: 0.88em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.cr-code-block {
+  --cr-code-line: 1.75em;
+  margin: 0;
+  padding: var(--cr-space-4) 0;
+  overflow: auto;
+  border: 1px solid var(--cr-color-border-default);
+  border-radius: var(--cr-radius-lg);
+  background: var(--cr-color-bg-surface);
+  color: var(--cr-color-text-default);
+  font-family: var(--cr-font-family-mono);
+  font-size: var(--cr-font-size-sm);
+  line-height: var(--cr-code-line);
+  tab-size: 2;
+}
+
+.cr-code-block > code {
+  position: relative;
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  box-sizing: border-box;
+  padding-inline: var(--cr-space-4);
+  font: inherit;
+}
+
+.cr-code-block__line {
+  position: relative;
+  display: block;
+}
+
+.cr-code-block [data-kind='comment'] { color: var(--cr-color-text-muted); font-style: italic; }
+.cr-code-block [data-kind='string'] { color: color-mix(in oklab, var(--cr-color-success-text) 80%, var(--cr-color-text-default)); }
+.cr-code-block [data-kind='number'] { color: color-mix(in oklab, var(--cr-color-signal-text) 85%, var(--cr-color-text-default)); }
+.cr-code-block [data-kind='keyword'] { color: color-mix(in oklab, var(--cr-color-text-link) 80%, var(--cr-color-text-default)); }
+.cr-code-block [data-kind='call'] { color: color-mix(in oklab, var(--cr-color-data-6) 66%, var(--cr-color-text-default)); }
+
+/* The numbers are drawn, so they are never selected or copied. */
+.cr-code-block[data-numbered] { counter-reset: cr-line; }
+.cr-code-block[data-numbered] > code { padding-inline-start: 3.6em; }
+
+.cr-code-block[data-numbered] .cr-code-block__line::before {
+  counter-increment: cr-line;
+  content: counter(cr-line);
+  position: absolute;
+  inset-inline-start: -3.6em;
+  width: 2.4em;
+  color: var(--cr-color-text-muted);
+  text-align: end;
+  transition: color var(--cr-lead);
+}
+
+.cr-code-block[data-numbered] .cr-code-block__line[data-marked]::before {
+  color: var(--cr-color-text-link);
+}
+
+/* What it points at. The mark is one piece, so it travels from line to line. */
+.cr-code-block__mark {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(var(--cr-code-at) * var(--cr-code-line));
+  height: calc(var(--cr-code-lines) * var(--cr-code-line));
+  background: var(--cr-picked);
+  box-shadow: inset 2px 0 0 var(--cr-color-accent-bg);
+  transition: top var(--cr-lead), height var(--cr-trail);
+}
+
+[dir='rtl'] .cr-code-block__mark {
+  box-shadow: inset -2px 0 0 var(--cr-color-accent-bg);
+}
+
+.cr-code-block:focus-visible {
+  outline: var(--cr-focus-width) solid var(--cr-color-focus);
+  outline-offset: var(--cr-focus-offset);
+}
+
+.cr-code-file {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--cr-color-border-default);
+  border-radius: var(--cr-radius-xl);
+  background: var(--cr-color-bg-surface);
+  box-shadow: var(--cr-shadow-card);
+}
+
+.cr-code-file__title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cr-space-3);
+  min-height: 32px;
+  padding: 6px 6px 6px var(--cr-space-4);
+  border-bottom: 1px solid var(--cr-color-border-default);
+  color: var(--cr-color-text-secondary);
+  font-family: var(--cr-font-family-mono);
+  font-size: var(--cr-font-size-xs);
+}
+
+.cr-code-file__title > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cr-code-file > .cr-code-block {
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.cr-code-file > .cr-code-block:focus-visible {
+  outline-offset: calc(var(--cr-focus-width) * -1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-code-block__mark { transition: none; }
+}

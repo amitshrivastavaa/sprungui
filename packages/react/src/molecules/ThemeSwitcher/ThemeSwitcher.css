@@ -1,0 +1,56 @@
+.cr-theme-switcher {
+  display: inline-flex;
+  justify-self: start;
+  padding: var(--cr-space-1);
+  border-radius: var(--cr-radius-button);
+  background: color-mix(in srgb, var(--cr-color-text-default) 6%, var(--cr-color-bg-canvas));
+}
+
+.cr-theme-switcher__option {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 32px;
+  border-radius: var(--cr-radius-button);
+  color: var(--cr-color-text-secondary);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.cr-theme-switcher__option:hover {
+  color: var(--cr-color-text-default);
+}
+
+.cr-theme-switcher__option:has(:checked) {
+  background: var(--cr-raised);
+  box-shadow: var(--cr-raised-shadow);
+  color: var(--cr-color-text-default);
+}
+
+.cr-theme-switcher__option:has(:focus-visible) {
+  outline: var(--cr-focus-width) solid var(--cr-color-focus);
+  outline-offset: var(--cr-focus-offset);
+}
+
+.cr-theme-switcher {
+  position: relative;
+  isolation: isolate;
+}
+
+.cr-theme-switcher[data-glide] > :has(:checked) {
+  background: none;
+  box-shadow: none;
+  color: var(--cr-color-text-default);
+  transition: none;
+}
+
+.cr-theme-switcher > .cr-glide {
+  border-radius: var(--cr-radius-button);
+}
+
+/* While the theme changes, the new page opens over the old one and nothing fades. */
+:root[data-cr-theming]::view-transition-old(root),
+:root[data-cr-theming]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}

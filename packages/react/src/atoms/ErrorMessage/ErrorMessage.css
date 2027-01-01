@@ -1,0 +1,33 @@
+.cr-error-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+  color: var(--cr-color-status-failed-fg);
+  font-family: var(--cr-font-family-sans);
+  font-size: var(--cr-font-size-md);
+  line-height: var(--cr-font-line-height-normal);
+}
+
+.cr-error-message > .cr-icon {
+  flex: none;
+  margin-top: 0.25em;
+}
+
+/* It slides out from under the field, then its sign is drawn. */
+.cr-error-message > span {
+  animation: cr-error-message var(--cr-trail);
+}
+
+.cr-error-message > .cr-icon > * {
+  stroke-dasharray: 44;
+  animation: cr-sign var(--cr-motion-duration-draw) ease-out backwards;
+}
+
+@keyframes cr-error-message {
+  from { opacity: 0; transform: translateY(-8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-error-message > span, .cr-error-message > .cr-icon > * { animation: none; }
+}

@@ -1,0 +1,129 @@
+.cr-popover-panel {
+  /* The strip it unfolds from is as wide as its button, and lies where the button is. */
+  --cr-strip: max(0px, 100% - var(--radix-popover-trigger-width, 100px));
+  --cr-strip-l: calc(var(--cr-strip) / 2);
+  --cr-strip-r: calc(var(--cr-strip) / 2);
+  /* Quick, as someone waits for it: most of the way is done in the first tenth of a second. */
+  --cr-unfold: calc(var(--cr-motion-duration-slow) * 0.8) cubic-bezier(0.16, 1, 0.3, 1);
+  /* What sticks inside it stands on the same colour. */
+  --cr-panel-ground: var(--cr-color-glass-popover);
+  z-index: 50;
+  box-sizing: border-box;
+  max-width: min(var(--radix-popover-content-available-width, 100vw), calc(100vw - 24px));
+  max-height: var(--radix-popover-content-available-height, none);
+  display: flex;
+  padding: 1px;
+  isolation: isolate;
+  outline: none;
+  color: var(--cr-color-text-default);
+  font-family: var(--cr-font-family-sans);
+  font-size: var(--cr-font-size-md);
+  line-height: var(--cr-font-line-height-normal);
+}
+
+/* The panel itself, with its edge and its shadow. It unfolds behind what is in it, which is cut to the same shape. */
+.cr-popover-panel__plate {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: var(--cr-radius-2xl);
+  animation: cr-popover-down var(--cr-unfold);
+}
+
+.cr-popover-panel__view {
+  flex: 1;
+  min-width: 0;
+  overflow: clip auto;
+  border-radius: calc(var(--cr-radius-2xl) - 1px);
+  animation: cr-popover-cut-down var(--cr-unfold);
+}
+
+.cr-popover-panel__inner { padding: var(--cr-popover-pad, var(--cr-space-4)); }
+
+.cr-popover-panel[data-align='start'] { --cr-strip-l: 0px; --cr-strip-r: var(--cr-strip); }
+.cr-popover-panel[data-align='end'] { --cr-strip-l: var(--cr-strip); --cr-strip-r: 0px; }
+.cr-popover-panel[data-side='top'] > .cr-popover-panel__plate { animation-name: cr-popover-up; }
+.cr-popover-panel[data-side='top'] > .cr-popover-panel__view { animation-name: cr-popover-cut-up; }
+.cr-popover-panel:is([data-side='left'], [data-side='right']) { animation: cr-menu-in var(--cr-lead); }
+.cr-popover-panel:is([data-side='left'], [data-side='right']) > * { animation: none; }
+
+.cr-popover-panel[data-state='closed'] {
+  animation: cr-popover-out var(--cr-motion-duration-fast) var(--cr-pull) forwards;
+}
+
+.cr-popover-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cr-space-3);
+  margin-bottom: var(--cr-space-3);
+}
+
+.cr-popover-panel__title {
+  font-size: var(--cr-font-size-md);
+  font-weight: var(--cr-font-weight-semibold);
+}
+
+.cr-popover-panel__close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  margin: -4px -6px -4px 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--cr-radius-full);
+  background: transparent;
+  color: var(--cr-color-text-muted);
+  cursor: pointer;
+  transition: background-color var(--cr-lead), color var(--cr-lead);
+}
+
+.cr-popover-panel__close > .cr-icon { transition: rotate var(--cr-lead); }
+.cr-popover-panel__close:hover { background: var(--cr-color-bg-subtle); color: var(--cr-color-text-default); }
+.cr-popover-panel__close:hover > .cr-icon { rotate: 90deg; }
+
+.cr-popover-panel__close:focus-visible {
+  outline: var(--cr-focus-width) solid var(--cr-color-focus);
+  outline-offset: 0;
+}
+
+/* What is in it follows a moment behind the panel. */
+.cr-popover-panel[data-state='open'] .cr-popover-panel__inner > * { animation: cr-popover-content var(--cr-unfold) backwards; }
+
+@media (pointer: coarse) {
+  .cr-popover-panel__close { width: 36px; height: 36px; margin: -8px -10px -8px 0; }
+}
+
+@keyframes cr-popover-content {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+@keyframes cr-popover-down {
+  from { inset: 0 var(--cr-strip-r) calc(100% - 36px) var(--cr-strip-l); opacity: 0; }
+  18% { opacity: 1; }
+}
+
+@keyframes cr-popover-up {
+  from { inset: calc(100% - 36px) var(--cr-strip-r) 0 var(--cr-strip-l); opacity: 0; }
+  18% { opacity: 1; }
+}
+
+@keyframes cr-popover-cut-down {
+  from { clip-path: inset(0 var(--cr-strip-r) calc(100% - 34px) var(--cr-strip-l) round var(--cr-radius-2xl)); }
+  to { clip-path: inset(0 round var(--cr-radius-2xl)); }
+}
+
+@keyframes cr-popover-cut-up {
+  from { clip-path: inset(calc(100% - 34px) var(--cr-strip-r) 0 var(--cr-strip-l) round var(--cr-radius-2xl)); }
+  to { clip-path: inset(0 round var(--cr-radius-2xl)); }
+}
+
+@keyframes cr-popover-out {
+  to { opacity: 0; transform: scale(0.97); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-popover-panel, .cr-popover-panel[data-state], .cr-popover-panel[data-state] :is(.cr-popover-panel__plate, .cr-popover-panel__view, .cr-popover-panel__inner > *) { animation: none; }
+}

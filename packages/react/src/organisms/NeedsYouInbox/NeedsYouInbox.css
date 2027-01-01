@@ -1,0 +1,164 @@
+.cr-inbox {
+  display: grid;
+  align-content: start;
+  gap: var(--cr-space-3);
+  color: var(--cr-color-text-default);
+  font-family: var(--cr-font-family-sans);
+  font-size: var(--cr-font-size-md);
+}
+
+.cr-inbox__header {
+  display: grid;
+  gap: var(--cr-space-2);
+}
+
+.cr-inbox__title {
+  display: flex;
+  align-items: center;
+  gap: var(--cr-space-2);
+  margin: 0;
+  font-family: var(--cr-font-family-display);
+  font-size: var(--cr-font-size-2xl);
+  font-weight: var(--cr-font-weight-bold);
+  letter-spacing: var(--cr-font-tracking-title);
+}
+
+.cr-inbox__total {
+  box-sizing: border-box;
+  min-width: 1.6em;
+  padding: 0 var(--cr-space-2);
+  border-radius: var(--cr-radius-full);
+  background: var(--cr-color-signal-bg);
+  color: var(--cr-color-signal-fg);
+  font-family: var(--cr-font-family-sans);
+  font-size: var(--cr-font-size-xs);
+  font-weight: var(--cr-font-weight-semibold);
+  text-align: center;
+  line-height: 1.6;
+}
+
+.cr-inbox__counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cr-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cr-inbox__counts li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cr-space-1);
+  padding: var(--cr-space-1) 11px;
+  border-radius: var(--cr-radius-full);
+  background: var(--cr-color-bg-subtle);
+  color: var(--cr-color-text-muted);
+  font-size: var(--cr-font-size-xs);
+}
+
+.cr-inbox__list {
+  position: relative;
+  display: grid;
+  gap: var(--cr-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cr-inbox__item {
+  position: relative;
+  display: grid;
+  gap: var(--cr-space-1);
+  padding: var(--cr-space-4) 18px;
+  border-radius: var(--cr-radius-2xl);
+}
+
+/* What to answer next is larger, with the light of a request that waits running round it. */
+.cr-inbox__item--next {
+  padding: var(--cr-space-5) 22px;
+}
+
+.cr-inbox__item--next .cr-inbox__item-title {
+  font-size: var(--cr-font-size-xl);
+}
+
+.cr-inbox__item[data-urgency='high']:not(.cr-inbox__item--next) {
+  box-shadow: var(--cr-shadow-card);
+  border-color: color-mix(in srgb, var(--cr-color-danger-text) 40%, transparent);
+}
+
+.cr-inbox__item:has(button.cr-inbox__item-title:hover) {
+  border-color: var(--cr-color-border-strong);
+  box-shadow: var(--cr-shadow-sheet);
+}
+
+.cr-inbox__kind {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cr-space-1);
+  color: var(--cr-color-text-muted);
+  font-size: var(--cr-font-size-xs);
+  font-weight: var(--cr-font-weight-medium);
+}
+
+.cr-inbox__item[data-kind='failed-run'] .cr-inbox__kind { color: var(--cr-color-status-failed-fg); }
+.cr-inbox__item[data-kind='approval'] .cr-inbox__kind { color: var(--cr-color-signal-text); }
+
+.cr-inbox__urgent {
+  margin-inline-start: var(--cr-space-1);
+  padding: 1px var(--cr-space-2);
+  border-radius: var(--cr-radius-full);
+  background: var(--cr-color-risk-high-bg);
+  color: var(--cr-color-risk-high-fg);
+}
+
+.cr-inbox__item-title {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cr-color-text-default);
+  font: inherit;
+  font-size: var(--cr-font-size-lg);
+  font-weight: var(--cr-font-weight-semibold);
+  text-align: start;
+}
+
+button.cr-inbox__item-title {
+  cursor: pointer;
+}
+
+/* The whole card is the click target; the button keeps the accessible name short. */
+button.cr-inbox__item-title::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--cr-radius-2xl);
+}
+
+button.cr-inbox__item-title:focus-visible {
+  outline: none;
+}
+
+button.cr-inbox__item-title:focus-visible::after {
+  outline: var(--cr-focus-width) solid var(--cr-color-focus);
+  outline-offset: var(--cr-focus-offset);
+}
+
+.cr-inbox__detail {
+  color: var(--cr-color-text-muted);
+  font-size: var(--cr-font-size-sm);
+}
+
+.cr-inbox__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--cr-space-1);
+  color: var(--cr-color-text-muted);
+  font-size: var(--cr-font-size-xs);
+}
+
+.cr-inbox__empty {
+  margin: 0;
+  color: var(--cr-color-text-muted);
+}

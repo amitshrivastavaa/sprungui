@@ -1,0 +1,95 @@
+.cr-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--cr-space-3);
+  min-height: 52px;
+  box-sizing: border-box;
+  padding: 6px 10px;
+  border-radius: min(26px, var(--cr-radius-button));
+  background: var(--cr-color-glass-tile);
+  color: var(--cr-color-text-default);
+  font-family: var(--cr-font-family-sans);
+  font-size: var(--cr-font-size-md);
+  border: 1px solid var(--cr-color-border-default);
+}
+
+.cr-banner > .cr-icon {
+  box-sizing: content-box;
+  flex: none;
+  padding: 6px;
+  border-radius: 50%;
+  background: var(--cr-picked);
+  color: var(--cr-color-text-link);
+  font-size: 16px;
+}
+
+.cr-banner[data-tone='ink'] > .cr-icon {
+  background: var(--cr-color-signal-fg);
+  color: var(--cr-color-signal-bg);
+}
+
+.cr-banner__text {
+  flex: 1;
+  min-width: 0;
+  padding-block: 6px;
+}
+
+.cr-banner__action a,
+.cr-banner__action .cr-link {
+  color: inherit;
+  font-weight: var(--cr-font-weight-semibold);
+  text-underline-offset: 3px;
+}
+
+.cr-banner[data-tone='ink'] {
+  border-color: transparent;
+  background: var(--cr-color-signal-bg);
+  color: var(--cr-color-signal-fg);
+}
+
+.cr-banner[data-tone='ink'] .cr-banner__dismiss {
+  color: inherit;
+}
+
+.cr-banner[data-tone='ink'] .cr-banner__dismiss:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--cr-color-signal-fg) 14%, transparent);
+}
+
+.cr-banner[data-tone='danger'] {
+  background: var(--cr-color-status-failed-bg);
+  border-color: color-mix(in srgb, var(--cr-color-danger-text) 25%, transparent);
+}
+
+.cr-banner[data-tone='danger'] > .cr-icon {
+  background: var(--cr-color-danger-bg);
+  color: var(--cr-color-danger-fg);
+}
+
+.cr-banner[data-tone='danger'] .cr-banner__action a {
+  color: var(--cr-color-status-failed-fg);
+}
+
+.cr-banner__dismiss {
+  flex: none;
+}
+
+/* The disc opens after the words are there. */
+.cr-banner > .cr-icon {
+  animation: cr-pop var(--cr-trail) calc(var(--cr-motion-duration-fast) * 1.2) backwards;
+}
+
+/* Then its sign is drawn, and a warning rocks once to be seen. */
+.cr-banner > .cr-icon > * {
+  stroke-dasharray: 44;
+  animation: cr-sign var(--cr-motion-duration-draw) calc(var(--cr-motion-duration-slow) * 0.9) ease-out backwards;
+}
+
+.cr-banner[data-tone='danger'] > .cr-icon {
+  animation:
+    cr-pop var(--cr-trail) calc(var(--cr-motion-duration-fast) * 1.2) backwards,
+    cr-rock 0.6s 0.55s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-banner > .cr-icon, .cr-banner[data-tone] > .cr-icon, .cr-banner > .cr-icon > * { animation: none; }
+}

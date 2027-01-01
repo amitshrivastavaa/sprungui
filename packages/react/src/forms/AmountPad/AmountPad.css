@@ -1,0 +1,110 @@
+.cr-amountpad {
+  display: grid;
+  justify-items: center;
+  width: 300px;
+  max-width: 100%;
+  color: var(--cr-color-text-default);
+  font-family: var(--cr-font-family-sans);
+}
+
+.cr-amountpad__label {
+  font-size: var(--cr-font-size-md);
+  font-weight: var(--cr-font-weight-medium);
+}
+
+.cr-amountpad__amount {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 78px;
+  font-family: var(--cr-font-family-display);
+  font-size: 68px;
+  font-weight: var(--cr-font-weight-medium);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.cr-amountpad__amount > div {
+  display: flex;
+  white-space: nowrap;
+  transition: transform var(--cr-lead);
+}
+
+.cr-amountpad__amount b {
+  margin-right: var(--cr-space-1);
+  font-weight: inherit;
+}
+
+.cr-amountpad__amount span {
+  overflow: clip;
+  overflow-clip-margin: 6px;
+}
+
+.cr-amountpad__amount i {
+  display: block;
+  font-style: normal;
+  animation: cr-amountpad-drop var(--cr-lead);
+}
+
+.cr-amountpad__amount [data-ghost] {
+  color: var(--cr-color-text-muted);
+  opacity: 0.55;
+}
+
+@keyframes cr-amountpad-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-60%);
+  }
+}
+
+.cr-amountpad__hint {
+  min-height: 20px;
+  color: var(--cr-color-text-muted);
+  font-size: var(--cr-font-size-md);
+}
+
+.cr-amountpad__keys {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--cr-space-2);
+  width: 100%;
+  margin-top: 18px;
+}
+
+.cr-amountpad__keys button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 54px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--cr-radius-xl);
+  background: var(--cr-color-bg-raised);
+  box-shadow: var(--cr-shadow-sm);
+  color: inherit;
+  font: inherit;
+  font-size: var(--cr-font-size-2xl);
+  font-weight: var(--cr-font-weight-medium);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform var(--cr-motion-duration-base) var(--cr-pull);
+  user-select: none;
+}
+
+.cr-amountpad__keys button:active {
+  transform: scale(0.92);
+}
+
+.cr-amountpad__keys button:focus-visible {
+  outline: var(--cr-focus-width) solid var(--cr-color-focus);
+}
+
+.cr-amountpad__keys svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

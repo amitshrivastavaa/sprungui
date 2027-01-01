@@ -1,0 +1,315 @@
+.cr-video {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--cr-font-family-sans);
+}
+
+/* Controls sit on the picture, so they are light on dark in both themes. */
+.cr-video__stage {
+  position: relative;
+  overflow: hidden;
+  container-type: inline-size;
+  border-radius: var(--cr-radius-xl);
+  background: var(--cr-gray-950);
+  box-shadow: var(--cr-shadow-md);
+  color: var(--cr-gray-0);
+  --cr-color-focus: var(--cr-blue-300);
+}
+
+.cr-video__media {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--cr-video-ratio, 16 / 9);
+  object-fit: contain;
+}
+
+.cr-video:fullscreen { background: var(--cr-gray-950); }
+.cr-video:fullscreen .cr-video__stage { height: 100vh; border-radius: 0; }
+.cr-video:fullscreen .cr-video__media { height: 100%; aspect-ratio: auto; }
+.cr-video:fullscreen .cr-video__caption { display: none; }
+
+.cr-video__big-play {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin: auto;
+  padding: 0 0 0 3px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--cr-gray-0);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--cr-gray-950) 30%, transparent), 0 18px 40px -8px color-mix(in srgb, var(--cr-gray-950) 60%, transparent);
+  color: var(--cr-gray-950);
+  font-size: 26px;
+  cursor: pointer;
+  transition: scale var(--cr-lead);
+}
+
+.cr-video__big-play:hover { scale: 1.07; }
+.cr-video__big-play:active { scale: 0.94; }
+
+/* A shade under the controls, as deep as they need to be read on any picture. */
+.cr-video__bar {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  padding: 56px 12px 8px;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--cr-gray-950) 42%, transparent) 40%, color-mix(in srgb, var(--cr-gray-950) 84%, transparent));
+  pointer-events: none;
+  transition: opacity var(--cr-lead), translate var(--cr-lead);
+}
+
+.cr-video__bar > * { pointer-events: auto; }
+
+.cr-video[data-quiet] .cr-video__bar {
+  opacity: 0;
+  translate: 0 10px;
+}
+
+.cr-video[data-quiet] .cr-video__stage { cursor: none; }
+
+/* Whoever is on the controls keeps them. */
+.cr-video[data-quiet] .cr-video__bar:has(:focus-visible) {
+  opacity: 1;
+  translate: 0;
+}
+
+.cr-video__line {
+  position: relative;
+  flex: 0 0 100%;
+  box-sizing: border-box;
+  height: 28px;
+  touch-action: none;
+}
+
+.cr-video__parts {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.cr-video__parts > i {
+  --at: clamp(0%, (var(--cr-video-at) - var(--cr-video-from)) / var(--cr-video-size) * 100%, 100%);
+  --loaded: clamp(0%, (var(--cr-video-loaded) - var(--cr-video-from)) / var(--cr-video-size) * 100%, 100%);
+  flex: 1 1 0;
+  height: 4px;
+  border-radius: 3px;
+  background:
+    linear-gradient(var(--cr-gray-0) 0 0) 0 0 / var(--at) 100% no-repeat,
+    linear-gradient(color-mix(in srgb, var(--cr-gray-0) 28%, transparent) 0 0) 0 0 / var(--loaded) 100% no-repeat,
+    color-mix(in srgb, var(--cr-gray-0) 26%, transparent);
+  transition: height var(--cr-lead);
+}
+
+.cr-video__line:hover .cr-video__parts > i { height: 6px; }
+.cr-video__line:hover .cr-video__parts > i[data-aimed] { height: 10px; border-radius: 5px; }
+
+.cr-video__seek {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.cr-video__knob {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--cr-video-at) * 100%);
+  width: 16px;
+  height: 16px;
+  margin: -8px;
+  border-radius: 50%;
+  background: var(--cr-gray-0);
+  box-shadow: 0 1px 5px color-mix(in srgb, var(--cr-gray-950) 50%, transparent);
+  pointer-events: none;
+  scale: 0;
+  transition: scale var(--cr-lead);
+}
+
+.cr-video__line:hover .cr-video__knob,
+.cr-video__seek:focus-visible ~ .cr-video__knob { scale: 1; }
+
+.cr-video__line:has(.cr-video__seek:focus-visible) {
+  border-radius: 8px;
+  outline: var(--cr-focus-width) solid var(--cr-color-focus);
+}
+
+/* The time under the pointer. It stays inside the picture. */
+.cr-video__aim {
+  position: absolute;
+  bottom: 26px;
+  left: calc(var(--cr-video-aim) * 100%);
+  display: flex;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: 9px;
+  background: var(--cr-gray-950);
+  font-size: var(--cr-font-size-xs);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  transform: translateX(calc(var(--cr-video-aim) * -100%));
+  white-space: nowrap;
+}
+
+.cr-video__aim > b { font-weight: var(--cr-font-weight-semibold); }
+
+.cr-video__button {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--cr-radius-full);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color var(--cr-lead), scale var(--cr-lead);
+}
+
+.cr-video__button:hover { background: color-mix(in srgb, var(--cr-gray-0) 18%, transparent); }
+.cr-video__button:active { scale: 0.9; }
+.cr-video__button[data-main] { font-size: 19px; }
+
+.cr-video__words {
+  padding-inline: 8px;
+  font-size: var(--cr-font-size-xs);
+  font-weight: var(--cr-font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Captions on: a line under the letters. */
+.cr-video__words[aria-pressed]::after {
+  content: '';
+  position: absolute;
+  inset: auto 10px 7px;
+  height: 2px;
+  border-radius: 1px;
+  background: currentcolor;
+  scale: 0 1;
+  transition: scale var(--cr-lead);
+}
+
+.cr-video__words[aria-pressed='true']::after { scale: 1; }
+
+.cr-video__time {
+  padding-inline: 4px 10px;
+  font-size: var(--cr-font-size-sm);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cr-video__time > span { color: var(--cr-gray-200); }
+
+.cr-video__chapter {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--cr-gray-200);
+  font-size: var(--cr-font-size-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Over the controls while they are there, and down where they were once they leave. */
+.cr-video__captions {
+  position: absolute;
+  inset: auto 24px 88px;
+  margin: 0;
+  font-size: clamp(14px, 2.9cqi, 26px);
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+  white-space: pre-line;
+  pointer-events: none;
+  transition: translate var(--cr-lead);
+}
+
+.cr-video__captions > span {
+  padding: 0.18em 0.6em;
+  border-radius: 0.4em;
+  background: color-mix(in srgb, var(--cr-gray-950) 82%, transparent);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.cr-video[data-quiet] .cr-video__captions { translate: 0 64px; }
+.cr-video__stage:has(.cr-video__aim) .cr-video__captions { translate: 0 -24px; }
+
+.cr-video__waiting {
+  position: absolute;
+  inset: 0;
+  width: 44px;
+  height: 44px;
+  margin: auto;
+  border: 3px solid color-mix(in srgb, var(--cr-gray-0) 25%, transparent);
+  border-top-color: var(--cr-gray-0);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.cr-video__failed {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 0 24px;
+  background: var(--cr-gray-900);
+  color: var(--cr-gray-200);
+  font-size: var(--cr-font-size-md);
+  text-align: center;
+}
+
+.cr-video__failed > .cr-icon { font-size: 22px; }
+
+.cr-video__button:focus-visible,
+.cr-video__big-play:focus-visible {
+  outline: var(--cr-focus-width) solid var(--cr-color-focus);
+  outline-offset: var(--cr-focus-offset);
+}
+
+.cr-video__caption {
+  color: var(--cr-color-text-muted);
+  font-size: var(--cr-font-size-sm);
+}
+
+@container (max-width: 440px) {
+  .cr-video__bar { gap: 0; padding: 28px 8px 4px; }
+  .cr-video__chapter { display: none; }
+  .cr-video__button { min-width: 34px; }
+  .cr-video__time { margin-inline-end: auto; padding-inline: 2px 0; font-size: var(--cr-font-size-xs); }
+  .cr-video__big-play { width: 60px; height: 60px; font-size: 22px; }
+  .cr-video__captions { inset: auto 10px 74px; }
+}
+
+/* Where even that is too wide, the speed goes first. */
+@container (max-width: 270px) {
+  .cr-video__words:not([aria-pressed]) { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cr-video__big-play { animation: cr-pop var(--cr-lead); }
+  .cr-video__aim { animation: cr-rise var(--cr-motion-duration-base); }
+  .cr-video__waiting { animation: cr-video-turn 0.9s linear infinite; }
+}
+
+@keyframes cr-video-turn { to { rotate: 1turn; } }

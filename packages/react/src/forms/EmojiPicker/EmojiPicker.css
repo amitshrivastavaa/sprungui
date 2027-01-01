@@ -1,0 +1,236 @@
+.cr-emoji-picker {
+  box-sizing: border-box;
+  max-width: 100%;
+  color: var(--cr-color-text-default);
+  font-family: var(--cr-font-family-sans);
+  font-size: var(--cr-font-size-md);
+}
+
+/* In a popover it goes to the edges. */
+.cr-popover-panel:has(.cr-emoji-picker) { --cr-popover-pad: 0px; }
+
+.cr-emoji-picker__search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 var(--cr-space-4);
+  color: var(--cr-color-text-muted);
+}
+
+.cr-emoji-picker__search > input {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--cr-color-text-default);
+  font: inherit;
+  appearance: none;
+}
+
+.cr-emoji-picker__search > input::placeholder { color: var(--cr-color-text-muted); }
+.cr-emoji-picker__search > input::-webkit-search-cancel-button { display: none; }
+
+.cr-emoji-picker__groups {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 var(--cr-space-2) 6px;
+  border-bottom: 1px solid var(--cr-color-border-default);
+  isolation: isolate;
+}
+
+.cr-emoji-picker__groups > button {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--cr-radius-md);
+  background: transparent;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  filter: grayscale(1);
+  opacity: 0.6;
+  transition: filter var(--cr-trail), opacity var(--cr-trail), scale var(--cr-lead);
+}
+
+.cr-emoji-picker__groups > button:is(:hover, [data-active]) { filter: none; opacity: 1; }
+.cr-emoji-picker__groups > button:active { scale: 0.88; }
+.cr-emoji-picker__groups > .cr-glide { border-radius: var(--cr-radius-md); }
+
+.cr-emoji-picker__view {
+  position: relative;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  padding-inline: var(--cr-space-2);
+  scrollbar-width: none;
+}
+
+.cr-emoji-picker__view::-webkit-scrollbar { display: none; }
+.cr-emoji-picker__grid { position: relative; }
+
+.cr-emoji-picker__title {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  padding-inline-start: 7px;
+  color: var(--cr-color-text-muted);
+  font-size: var(--cr-font-size-xs);
+  font-weight: var(--cr-font-weight-semibold);
+}
+
+/* It takes no room of its own: the rows run under it. */
+.cr-emoji-picker__held {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  height: 0;
+}
+
+.cr-emoji-picker__held > .cr-emoji-picker__title {
+  inset-inline: 0;
+  background: linear-gradient(var(--cr-panel-ground, var(--cr-color-bg-surface)) 70%, transparent);
+}
+
+.cr-emoji-picker__wait {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  padding-inline: var(--cr-space-2);
+}
+
+.cr-emoji-picker__wait > i {
+  width: 26px;
+  height: 26px;
+  margin: 7px;
+  border-radius: 50%;
+  background: var(--cr-color-bg-subtle);
+  animation: cr-emoji-picker-wait 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes cr-emoji-picker-wait {
+  from { opacity: 0.35; }
+}
+
+.cr-emoji-picker__row {
+  position: absolute;
+  display: flex;
+}
+
+.cr-emoji-picker__row button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--cr-radius-lg);
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color var(--cr-trail);
+}
+
+.cr-emoji-picker__row button[data-hit] { background: var(--cr-picked); }
+.cr-emoji-picker__row button > span { transition: transform var(--cr-lead); }
+.cr-emoji-picker__row button:focus-visible { box-shadow: inset 0 0 0 2px var(--cr-color-focus); }
+
+/* The one under the pointer swells, and the two beside it lean away. */
+@media (hover: hover) {
+  .cr-emoji-picker__row button:hover { background: var(--cr-color-bg-subtle); transition-duration: 0s; }
+  .cr-emoji-picker__row button:hover > span { transform: scale(1.42) translateY(-1px); }
+  .cr-emoji-picker__row [role='gridcell']:has(+ [role='gridcell'] button:hover) button > span { transform: translateX(-4px) scale(0.9); }
+  .cr-emoji-picker__row [role='gridcell']:has(button:hover) + [role='gridcell'] button > span { transform: translateX(4px) scale(0.9); }
+}
+
+.cr-emoji-picker__row button:focus-visible > span { transform: scale(1.2); }
+.cr-emoji-picker__row button:active > span { transform: scale(0.86); }
+
+.cr-emoji-picker__empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  color: var(--cr-color-text-muted);
+}
+
+.cr-emoji-picker__foot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 var(--cr-space-2) 0 var(--cr-space-4);
+  border-top: 1px solid var(--cr-color-border-default);
+}
+
+.cr-emoji-picker__name {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: var(--cr-color-text-secondary);
+  font-size: var(--cr-font-size-sm);
+}
+
+.cr-emoji-picker__name > b { font-size: 24px; font-weight: var(--cr-font-weight-regular); line-height: 1; animation: cr-pop var(--cr-lead); }
+.cr-emoji-picker__name > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cr-emoji-picker__name > span::first-letter { text-transform: uppercase; }
+.cr-emoji-picker__name [data-idle] { color: var(--cr-color-text-muted); }
+
+/* Six hands in one place. A press fans them out. */
+.cr-emoji-picker__tones {
+  position: absolute;
+  right: var(--cr-space-2);
+  display: flex;
+  border-radius: var(--cr-radius-full);
+  background: var(--cr-panel-ground, var(--cr-color-bg-surface));
+}
+
+.cr-emoji-picker__tones > button {
+  display: grid;
+  place-items: center;
+  width: 0;
+  height: 32px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--cr-radius-full);
+  background: transparent;
+  font-size: 18px;
+  line-height: 1;
+  opacity: 0;
+  cursor: pointer;
+  transition: width var(--cr-trail), opacity var(--cr-lead), background-color var(--cr-lead);
+}
+
+.cr-emoji-picker__tones > button[aria-checked='true'],
+.cr-emoji-picker__tones[data-open] > button { width: 32px; opacity: 1; }
+.cr-emoji-picker__tones[data-open] { box-shadow: 0 0 0 4px var(--cr-panel-ground, var(--cr-color-bg-surface)); }
+.cr-emoji-picker__tones > button:hover { background: var(--cr-color-bg-subtle); }
+.cr-emoji-picker__tones[data-open] > button[aria-checked='true'] { background: var(--cr-picked); }
+
+.cr-emoji-picker :is(.cr-emoji-picker__groups, .cr-emoji-picker__tones) > button:focus-visible {
+  outline: var(--cr-focus-width) solid var(--cr-color-focus);
+  outline-offset: 0;
+}
+
+/* An iPhone zooms the page into a field whose letters are smaller than this. */
+@media (pointer: coarse) {
+  .cr-emoji-picker__search > input { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-emoji-picker__name > b, .cr-emoji-picker__wait > i { animation: none; }
+}

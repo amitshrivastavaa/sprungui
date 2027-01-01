@@ -1,0 +1,106 @@
+.cr-compare {
+  position: relative;
+  width: 460px;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 24px;
+  box-shadow: 0 26px 40px -20px var(--cr-object-shade);
+  font-family: var(--cr-font-family-sans);
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.cr-compare__side[data-after] {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 50%);
+}
+
+.cr-compare__side > img {
+  display: block;
+  width: 100%;
+  -webkit-user-drag: none;
+}
+
+.cr-compare__side[data-after] > img {
+  height: 100%;
+  object-fit: cover;
+}
+
+.cr-compare__name {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 6px 12px;
+  border-radius: 14px;
+  background: var(--cr-gray-0);
+  color: var(--cr-object-dark);
+  font-size: var(--cr-font-size-sm);
+  font-weight: var(--cr-font-weight-medium);
+  line-height: 1.3;
+}
+
+.cr-compare__name[data-after] {
+  right: 16px;
+  left: auto;
+}
+
+.cr-compare__edge {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--cr-gray-950) 34%, transparent));
+  pointer-events: none;
+}
+
+.cr-compare__edge path {
+  fill: none;
+  stroke: var(--cr-gray-0);
+  stroke-linejoin: round;
+  stroke-width: 4;
+}
+
+.cr-compare__handle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--cr-gray-0);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--cr-gray-950) 32%, transparent);
+  color: var(--cr-blue-500);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.cr-compare__handle svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  margin: 12px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.4;
+}
+
+/* For the keyboard and screen readers. The pointer drags the whole picture. */
+.cr-compare__input {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cr-compare__input:focus-visible + .cr-compare__handle {
+  outline: 3px solid var(--cr-color-focus);
+  outline-offset: 2px;
+}

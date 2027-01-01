@@ -1,0 +1,104 @@
+/* Room under the plot for the category labels, which hang below each column. */
+.cr-bar-chart__plot {
+  margin-bottom: 22px;
+  border-radius: var(--cr-radius-sm);
+}
+
+.cr-bar-chart__plot:focus-visible {
+  outline: var(--cr-focus-width) solid var(--cr-color-focus);
+  outline-offset: var(--cr-focus-offset);
+}
+
+.cr-bar-chart__bars {
+  position: absolute;
+  inset: 0;
+  touch-action: pan-y;
+  display: flex;
+  align-items: flex-end;
+}
+
+.cr-bar-chart__column {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+  height: 100%;
+}
+
+/* A bar stands in a track as tall as the scale. */
+.cr-bar-chart__column::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  width: min(68%, 44px);
+  border-radius: var(--cr-radius-lg);
+  background: var(--cr-color-bg-subtle);
+}
+
+/* First series at the bottom. */
+.cr-bar-chart__stack {
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+  width: min(68%, 44px);
+  min-height: 2px;
+  overflow: hidden;
+  border-radius: var(--cr-radius-lg);
+}
+
+.cr-bar-chart__bar {
+  flex-basis: 0;
+}
+
+.cr-bar-chart__column[data-dim] .cr-bar-chart__bar {
+  opacity: 0.3;
+}
+
+.cr-bar-chart__label {
+  position: absolute;
+  top: 100%;
+  padding-top: 6px;
+  color: var(--cr-color-text-muted);
+  font-size: 11px;
+  text-align: center;
+  white-space: pre;
+}
+
+/* They end under their bar. */
+.cr-bar-chart__plot[data-slant] .cr-bar-chart__label {
+  top: calc(100% + 6px);
+  right: 50%;
+  max-width: 120px;
+  padding: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transform: rotate(-55deg);
+  transform-origin: 100% 50%;
+}
+
+.cr-bar-chart__column[data-highlight] .cr-bar-chart__label {
+  color: var(--cr-color-text-default);
+  font-weight: var(--cr-font-weight-semibold);
+}
+
+/* The delay is a share of a motion token, so reduced motion removes it too. */
+.cr-bar-chart__stack {
+  animation: cr-bar-rise calc(var(--cr-motion-duration-draw) * 1.1) var(--cr-pull) backwards;
+  animation-delay: calc(var(--cr-chart-at, 0) * var(--cr-motion-duration-slow));
+  transition: height var(--cr-trail);
+}
+
+.cr-bar-chart__bar {
+  transition: opacity var(--cr-lead),
+    flex-grow var(--cr-trail);
+}
+
+/* The bar comes up out of the floor of its track, so its corners keep their shape. */
+@keyframes cr-bar-rise {
+  from { clip-path: inset(100% 0 0 round var(--cr-radius-lg)); }
+  to { clip-path: inset(0 round var(--cr-radius-lg)); }
+}

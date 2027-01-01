@@ -1,0 +1,28 @@
+.cr-tooltip {
+  z-index: 50;
+  max-width: 280px;
+  padding: 6px 11px;
+  border-radius: var(--cr-radius-md);
+  font-family: var(--cr-font-family-sans);
+  font-size: var(--cr-font-size-xs);
+  line-height: var(--cr-font-line-height-normal);
+}
+
+.cr-tooltip {
+  transform-origin: var(--radix-tooltip-content-transform-origin);
+  animation: cr-menu-in calc(var(--cr-motion-duration-slow) * 0.7) var(--cr-pull);
+}
+
+/* From one control to the next it is the same tooltip, moving over. */
+.cr-tooltip[data-travels] {
+  animation: cr-tooltip-over var(--cr-lead);
+}
+
+@keyframes cr-tooltip-over {
+  from { translate: var(--cr-from); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-tooltip,
+  .cr-tooltip[data-travels] { animation: none; }
+}

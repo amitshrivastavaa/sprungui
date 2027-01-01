@@ -1,0 +1,351 @@
+.cr-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.cr-icon {
+  flex: none;
+  vertical-align: -0.125em;
+}
+
+/*
+ * Layers, public so apps can use them. Each is a solid surface with a hairline edge; what floats also casts a soft shadow.
+ *   .cr-window   the frame of a screen
+ *   .cr-surface  a tile on the page or in a window (cards, rows, panels)
+ *   .cr-glass    a sheet that floats above (requests, bars, drawers)
+ *   .cr-popover  menus, tooltips, popovers
+ * To make them see-through again, lower --cr-glass-opacity-* and set --cr-glass-filter-*. They stay solid
+ * under prefers-reduced-transparency, prefers-contrast: more, or data-transparency="reduce" on the root.
+ */
+.cr-window,
+.cr-glass,
+.cr-popover {
+  border: 1px solid var(--cr-color-glass-edge);
+  box-shadow: var(--cr-shadow-md), inset 0 1px 0 var(--cr-color-glass-highlight);
+}
+
+.cr-window {
+  background-color: var(--cr-color-glass-window);
+  -webkit-backdrop-filter: var(--cr-glass-filter-window);
+  backdrop-filter: var(--cr-glass-filter-window);
+}
+
+.cr-glass,
+.cr-popover {
+  background-color: var(--cr-color-glass-sheet);
+  -webkit-backdrop-filter: var(--cr-glass-filter-sheet);
+  backdrop-filter: var(--cr-glass-filter-sheet);
+  box-shadow: var(--cr-shadow-sheet), inset 0 1px 0 var(--cr-color-glass-highlight);
+}
+
+.cr-popover {
+  background-color: var(--cr-color-glass-popover);
+}
+
+.cr-surface {
+  border: 1px solid var(--cr-color-glass-edge);
+  background-color: var(--cr-color-glass-tile);
+  box-shadow: var(--cr-shadow-card);
+}
+
+/*
+ * Ink: a dark object in both themes, for what is live or on top (a request, a menu, a value under the pointer).
+ * What sits inside it reads the dark colours.
+ */
+.cr-ink {
+  --cr-color-text-default: var(--cr-gray-50);
+  --cr-color-text-secondary: var(--cr-gray-200);
+  --cr-color-text-muted: var(--cr-gray-300);
+  --cr-color-text-link: var(--cr-blue-300);
+  --cr-color-ink-bg: var(--cr-gray-50);
+  --cr-color-ink-fg: var(--cr-gray-900);
+  --cr-color-signal-text: var(--cr-amber-300);
+  --cr-color-danger-text: var(--cr-red-300);
+  --cr-color-status-failed-fg: var(--cr-red-300);
+  --cr-color-status-done-fg: var(--cr-green-300);
+  --cr-color-success-text: var(--cr-green-300);
+  --cr-color-border-default: color-mix(in srgb, var(--cr-gray-200) 16%, transparent);
+  --cr-color-border-strong: color-mix(in srgb, var(--cr-gray-200) 32%, transparent);
+  --cr-color-glass-edge: var(--cr-color-border-default);
+  --cr-color-bg-subtle: color-mix(in srgb, var(--cr-gray-200) 11%, transparent);
+  --cr-color-bg-surface: var(--cr-gray-750);
+  --cr-color-glass-control: var(--cr-gray-750);
+  --cr-color-glass-tile: var(--cr-gray-750);
+  --cr-color-risk-low-fg: var(--cr-gray-300);
+  --cr-color-risk-low-bg: var(--cr-color-bg-subtle);
+  --cr-color-risk-medium-fg: var(--cr-amber-300);
+  --cr-color-risk-medium-bg: color-mix(in srgb, var(--cr-amber-400) 16%, transparent);
+  --cr-color-risk-high-fg: var(--cr-red-300);
+  --cr-color-risk-high-bg: color-mix(in srgb, var(--cr-red-400) 16%, transparent);
+  --cr-color-focus: var(--cr-blue-300);
+  --cr-color-button-bg: var(--cr-gray-50);
+  --cr-color-button-fg: var(--cr-gray-900);
+  border-color: var(--cr-color-glass-edge);
+  background-color: var(--cr-color-bg-ink);
+  color: var(--cr-color-text-default);
+}
+
+/*
+ * The edge of a field: a line that runs along it from the start when the field takes the focus. It is drawn by the
+ * background, so it works on an <input>. Set --cr-line-on to its colour.
+ */
+@property --cr-line-at {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+/* Titles: semibold and slightly tightened. */
+.cr-display {
+  font-family: var(--cr-font-family-display);
+  font-weight: var(--cr-font-weight-bold);
+  letter-spacing: var(--cr-font-tracking-title);
+}
+
+/*
+ * Sprung UI's motion is a line taking up slack: the end nearest the goal sets off first, and the rest follows.
+ * --cr-lead and --cr-trail are those two, for anything that has a front and a back. Both gather speed before they
+ * travel and settle slowly: --cr-pull is the curve of a spring that never overshoots.
+ */
+:root {
+  --cr-pull: cubic-bezier(0.28, 0.08, 0.2, 1);
+  --cr-lead: calc(var(--cr-motion-duration-slow) * 1.1) var(--cr-pull);
+  --cr-trail: calc(var(--cr-motion-duration-slow) * 1.6) var(--cr-pull);
+}
+
+/* The travelling highlight of useGlide, which moves it. The component gives it its colour and corners. */
+.cr-glide {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  pointer-events: none;
+  transition: opacity var(--cr-motion-duration-base);
+}
+
+:not([data-glide]) > .cr-glide { display: none; }
+.cr-glide[data-off] { opacity: 0; }
+.cr-glide[data-still] { transition: none; }
+
+/*
+ * What is picked, said once for the whole library. In a track (tabs, toggles) it is a raised white piece, in a list
+ * (menus, side bars) a pale blue one, and over a card a blue edge.
+ */
+:root {
+  --cr-picked: color-mix(in srgb, var(--cr-color-accent-bg) 9%, transparent);
+  --cr-raised: var(--cr-color-bg-surface);
+  --cr-raised-shadow: 0 0 0 0.5px color-mix(in srgb, var(--cr-gray-950) 8%, transparent), 0 1px 2px color-mix(in srgb, var(--cr-gray-950) 10%, transparent), 0 3px 8px -2px color-mix(in srgb, var(--cr-gray-950) 10%, transparent);
+}
+
+:root[data-theme='dark'], .cr-ink {
+  --cr-picked: color-mix(in srgb, var(--cr-blue-400) 20%, transparent);
+  --cr-raised: color-mix(in srgb, var(--cr-color-text-default) 17%, var(--cr-color-bg-surface));
+  --cr-raised-shadow: 0 1px 2px color-mix(in srgb, var(--cr-gray-950) 10%, transparent), 0 3px 8px -2px color-mix(in srgb, var(--cr-gray-950) 10%, transparent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --cr-picked: color-mix(in srgb, var(--cr-blue-400) 20%, transparent);
+    --cr-raised: color-mix(in srgb, var(--cr-color-text-default) 17%, var(--cr-color-bg-surface));
+    --cr-raised-shadow: 0 1px 2px color-mix(in srgb, var(--cr-gray-950) 10%, transparent), 0 3px 8px -2px color-mix(in srgb, var(--cr-gray-950) 10%, transparent);
+  }
+}
+
+/*
+ * What controls are made of, lit from above. --cr-key is a key that stands on the page, --cr-well a hollow in it that
+ * takes something in, and --cr-block a solid piece of ink.
+ */
+:root {
+  --cr-shade: var(--cr-gray-950);
+  --cr-key: inset 0 -1px 0 color-mix(in srgb, var(--cr-shade) 5%, transparent), 0 1px 1px color-mix(in srgb, var(--cr-shade) 5%, transparent), 0 3px 6px -2px color-mix(in srgb, var(--cr-shade) 12%, transparent);
+  --cr-well: inset 0 1px 2.5px color-mix(in srgb, var(--cr-shade) 13%, transparent);
+  --cr-block: inset 0 1px 0 color-mix(in srgb, var(--cr-gray-0) 24%, transparent), 0 1px 2px color-mix(in srgb, var(--cr-shade) 28%, transparent), 0 8px 14px -7px color-mix(in srgb, var(--cr-shade) 55%, transparent);
+}
+
+:root[data-theme='dark'], .cr-ink {
+  --cr-key: inset 0 1px 0 color-mix(in srgb, var(--cr-gray-0) 9%, transparent), 0 1px 2px color-mix(in srgb, var(--cr-shade) 60%, transparent);
+  --cr-well: inset 0 1px 3px color-mix(in srgb, var(--cr-shade) 75%, transparent);
+  --cr-block: inset 0 -1.5px 0 color-mix(in srgb, var(--cr-shade) 16%, transparent), 0 1px 2px color-mix(in srgb, var(--cr-shade) 60%, transparent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --cr-key: inset 0 1px 0 color-mix(in srgb, var(--cr-gray-0) 9%, transparent), 0 1px 2px color-mix(in srgb, var(--cr-shade) 60%, transparent);
+    --cr-well: inset 0 1px 3px color-mix(in srgb, var(--cr-shade) 75%, transparent);
+    --cr-block: inset 0 -1.5px 0 color-mix(in srgb, var(--cr-shade) 16%, transparent), 0 1px 2px color-mix(in srgb, var(--cr-shade) 60%, transparent);
+  }
+}
+
+/* How far a colour has flooded a control from the spot where it was touched. See internal/touch.ts. */
+@property --cr-flood {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+.cr-track > .cr-glide {
+  background: var(--cr-raised);
+  box-shadow: var(--cr-raised-shadow);
+}
+
+.cr-list > .cr-glide {
+  background: var(--cr-picked);
+}
+
+.cr-cards > .cr-glide {
+  z-index: 1;
+  background: color-mix(in srgb, var(--cr-color-accent-bg) 4%, transparent);
+  box-shadow: inset 0 0 0 1px var(--cr-color-focus);
+}
+
+/* A tick or a dash, drawn from its start. */
+@keyframes cr-stroke {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+/* A <details> that folds open and shut where the browser can animate to a natural height. Elsewhere it just opens. */
+@supports (interpolate-size: allow-keywords) {
+  .cr-fold {
+    interpolate-size: allow-keywords;
+  }
+
+  .cr-fold::details-content {
+    height: 0;
+    overflow: clip;
+    opacity: 0;
+    transition: height var(--cr-lead), opacity var(--cr-lead), content-visibility var(--cr-lead) allow-discrete;
+  }
+
+  .cr-fold[open]::details-content {
+    height: auto;
+    opacity: 1;
+  }
+}
+
+/* A menu, a list or a card, out of the control it belongs to. */
+@keyframes cr-menu-in {
+  from { opacity: 0; transform: scale(0.88); }
+}
+
+/* Something new in the page, or a part of it that opened. */
+@keyframes cr-rise {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+/* A state change that deserves a glance: a check, a cross. */
+/* Runs over words like a marker and off their end. */
+@keyframes cr-marker {
+  from { background-position: 0 0; background-size: 0 100%; }
+  45% { background-position: 0 0; background-size: 100% 100%; }
+  50% { background-position: 100% 0; background-size: 100% 100%; }
+  to { background-position: 100% 0; background-size: 0 100%; }
+}
+
+@keyframes cr-sign {
+  from { stroke-dashoffset: 44; }
+}
+
+@keyframes cr-rock {
+  20% { rotate: -13deg; }
+  45% { rotate: 10deg; }
+  70% { rotate: -5deg; }
+}
+
+@keyframes cr-pop {
+  from { opacity: 0; transform: scale(0.4); }
+  45% { opacity: 1; }
+}
+
+/*
+ * A light that runs round the edge of whatever is happening now: amber for a request that waits on a person,
+ * where it goes round three times and then rests, and blue for work in progress. Set --cr-light to its colour.
+ */
+@property --cr-light-turn {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+
+.cr-light {
+  --cr-light: var(--cr-color-signal-line);
+  position: relative;
+}
+
+.cr-light::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--cr-light-turn), color-mix(in srgb, var(--cr-light) 25%, transparent) 55%, var(--cr-light) 88%, color-mix(in srgb, var(--cr-light) 25%, transparent));
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cr-light::after {
+    animation: cr-light-turn 2.6s linear 3;
+  }
+
+  .cr-light[data-light='running']::after {
+    animation: cr-light-turn 1.8s linear infinite;
+  }
+
+  /* Words for work in progress: a gleam passes over them. */
+  .cr-gleam {
+    mask: linear-gradient(100deg, #000 40%, rgb(0 0 0 / 0.35) 50%, #000 60%) 100% 0 / 300% 100%;
+    animation: cr-gleam 1.9s linear infinite;
+  }
+}
+
+@keyframes cr-light-turn { to { --cr-light-turn: 360deg; } }
+@keyframes cr-gleam { to { mask-position: 0 0; } }
+
+/* On ink there is nothing to soften: the choice is as white as the button. */
+/* A copy on its way out doesn't come in again. */
+:is([data-leaving], .cr-fold) * {
+  animation: none !important;
+}
+
+/*
+ * A control whose colour floods it from the spot where it is touched, and drains to there. Set --cr-flood-color, and
+ * --cr-flood on ::before to 145% to fill it. The spot comes from internal/touch.ts.
+ */
+.cr-floods {
+  position: relative;
+  isolation: isolate;
+}
+
+.cr-floods::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--cr-flood-color);
+  clip-path: circle(var(--cr-flood) at var(--cr-tx, 50%) var(--cr-ty, 50%));
+  pointer-events: none;
+  transition: --cr-flood var(--cr-lead);
+}
+
+/* The thumb of a track is held where it stands. */
+.cr-track[data-glide] > [data-state='active'],
+.cr-track[data-glide] > [data-state='on'] {
+  touch-action: pan-y;
+}
+
+.cr-track[data-dragging],
+.cr-track[data-dragging] > * {
+  cursor: grabbing;
+  user-select: none;
+}

@@ -1,0 +1,214 @@
+/* The wrapper is the container, so a horizontal list can stack when it runs out of room. */
+.cr-steps {
+  container-type: inline-size;
+  color: var(--cr-color-text-default);
+  font-family: var(--cr-font-family-sans);
+}
+
+.cr-steps__list {
+  display: flex;
+  align-items: flex-start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A step is its marker with the line running on to the next marker, then its text beneath. */
+.cr-steps__step {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--cr-space-2);
+  min-width: 0;
+}
+
+.cr-steps__step:last-child {
+  flex: none;
+}
+
+.cr-steps__rail {
+  display: flex;
+  align-items: center;
+  gap: var(--cr-space-3);
+  padding-inline-end: var(--cr-space-3);
+}
+
+.cr-steps__marker {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--cr-radius-full);
+  background: var(--cr-color-bg-subtle);
+  color: var(--cr-color-text-muted);
+  font-size: var(--cr-font-size-xs);
+  font-weight: var(--cr-font-weight-bold);
+}
+
+.cr-steps__line {
+  flex: 1;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--cr-color-border-strong);
+}
+
+.cr-steps__step:last-child .cr-steps__line {
+  display: none;
+}
+
+.cr-steps__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-inline-end: var(--cr-space-4);
+}
+
+.cr-steps__title {
+  color: var(--cr-color-text-muted);
+  font-size: var(--cr-font-size-md);
+  font-weight: var(--cr-font-weight-semibold);
+}
+
+.cr-steps__description {
+  color: var(--cr-color-text-muted);
+  font-size: var(--cr-font-size-sm);
+}
+
+.cr-steps__step[data-status='done'] .cr-steps__marker {
+  background: var(--cr-color-accent-bg);
+  color: var(--cr-color-accent-fg);
+}
+
+.cr-steps__step[data-status='current'] .cr-steps__marker {
+  background: var(--cr-color-accent-bg);
+  box-shadow: 0 0 0 5px var(--cr-color-accent-subtle);
+  color: var(--cr-color-accent-fg);
+}
+
+.cr-steps__step[data-status='done'] .cr-steps__title,
+.cr-steps__step[data-status='current'] .cr-steps__title {
+  color: var(--cr-color-text-default);
+}
+
+.cr-steps__step[data-status='error'] .cr-steps__marker {
+  background: var(--cr-color-danger-bg);
+  color: var(--cr-color-danger-fg);
+}
+
+.cr-steps__step[data-status='error'] .cr-steps__title {
+  color: var(--cr-color-danger-text);
+}
+
+/* Vertical: the marker and line form a column beside the text. */
+.cr-steps[data-orientation='vertical'] .cr-steps__list {
+  flex-direction: column;
+}
+
+.cr-steps[data-orientation='vertical'] .cr-steps__step {
+  flex: none;
+  flex-direction: row;
+  gap: var(--cr-space-3);
+}
+
+.cr-steps[data-orientation='vertical'] .cr-steps__rail {
+  flex-direction: column;
+  gap: 6px;
+  padding: 0;
+}
+
+.cr-steps[data-orientation='vertical'] .cr-steps__line {
+  width: 2px;
+  min-height: 20px;
+  height: auto;
+  margin-bottom: 6px;
+}
+
+.cr-steps[data-orientation='vertical'] .cr-steps__text {
+  padding: var(--cr-space-1) 0 var(--cr-space-4);
+}
+
+.cr-steps[data-orientation='vertical'] .cr-steps__step:last-child .cr-steps__text {
+  padding-bottom: 0;
+}
+
+@container (max-width: 480px) {
+  .cr-steps[data-orientation='horizontal'] .cr-steps__list {
+    flex-direction: column;
+  }
+
+  .cr-steps[data-orientation='horizontal'] .cr-steps__step {
+    flex: none;
+    flex-direction: row;
+    gap: var(--cr-space-3);
+  }
+
+  .cr-steps[data-orientation='horizontal'] .cr-steps__rail {
+    flex-direction: column;
+    gap: 6px;
+    padding: 0;
+  }
+
+  .cr-steps[data-orientation='horizontal'] .cr-steps__line {
+    width: 2px;
+    min-height: 20px;
+    height: auto;
+    margin-bottom: 6px;
+  }
+
+  .cr-steps[data-orientation='horizontal'] .cr-steps__text {
+    padding: var(--cr-space-1) 0 var(--cr-space-4);
+  }
+}
+
+/* The line runs on to the next marker, which lights up when it gets there. Going back runs it in reverse. */
+.cr-steps__line {
+  position: relative;
+  overflow: hidden;
+}
+
+.cr-steps__step[data-status='done'] .cr-steps__line {
+  background: var(--cr-color-border-strong);
+}
+
+.cr-steps__line::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--cr-color-accent-bg);
+  translate: -101% 0;
+  transition: translate var(--cr-trail);
+}
+
+.cr-steps[data-orientation='vertical'] .cr-steps__line::after {
+  translate: 0 -101%;
+}
+
+.cr-steps__step[data-status='done'] .cr-steps__line::after {
+  translate: 0 0 !important;
+}
+
+.cr-steps__marker,
+.cr-steps__title {
+  transition: background-color var(--cr-motion-duration-slow), color var(--cr-motion-duration-slow), box-shadow var(--cr-lead);
+}
+
+.cr-steps__step[data-status='current'] :is(.cr-steps__marker, .cr-steps__title) {
+  transition-delay: calc(var(--cr-motion-duration-slow) * 0.85);
+}
+
+.cr-steps__step[data-status='done'] .cr-steps__marker > .cr-icon,
+.cr-steps__step[data-status='error'] .cr-steps__marker > .cr-icon {
+  animation: cr-stroke var(--cr-lead);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-steps__marker > .cr-icon { animation: none !important; }
+}
+
+@container (max-width: 480px) {
+  .cr-steps[data-orientation='horizontal'] .cr-steps__line::after {
+    translate: 0 -101%;
+  }
+}

@@ -1,0 +1,163 @@
+.cr-feedback {
+  overflow: clip;
+  overflow-clip-margin: 8px;
+  color: var(--cr-color-text-default);
+  font-family: var(--cr-font-family-sans);
+  font-size: var(--cr-font-size-md);
+}
+
+.cr-feedback__form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--cr-space-4);
+  margin: 0;
+}
+
+.cr-feedback__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cr-space-3);
+}
+
+.cr-feedback__question {
+  flex: 1;
+  font-weight: var(--cr-font-weight-semibold);
+}
+
+.cr-feedback__thumb {
+  display: grid;
+  place-items: center;
+  width: var(--cr-control-height-md);
+  height: var(--cr-control-height-md);
+  border: 1px solid var(--cr-color-glass-edge);
+  border-radius: var(--cr-radius-button);
+  background: var(--cr-color-glass-control);
+  box-shadow: var(--cr-key);
+  --cr-flood-color: var(--cr-picked);
+  color: var(--cr-color-text-default);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.cr-feedback__thumb[data-down] .cr-icon {
+  transform: rotate(180deg);
+}
+
+.cr-feedback__thumb[aria-pressed='true'] {
+  border-color: transparent;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cr-color-focus) 45%, transparent);
+  color: var(--cr-color-text-link);
+}
+
+.cr-feedback__thumb[aria-pressed='true']::before {
+  --cr-flood: 145%;
+}
+
+.cr-feedback__thumb:focus-visible {
+  outline: var(--cr-focus-width) solid var(--cr-color-focus);
+  outline-offset: var(--cr-focus-offset);
+}
+
+.cr-feedback__more {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--cr-space-2);
+}
+
+.cr-feedback__label {
+  font-size: var(--cr-font-size-sm);
+  font-weight: var(--cr-font-weight-semibold);
+}
+
+.cr-feedback__actions {
+  display: flex;
+  gap: var(--cr-space-2);
+  margin-top: var(--cr-space-1);
+}
+
+.cr-feedback__thanks {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--cr-control-height-md);
+  margin: 0;
+  outline: none;
+  font-weight: var(--cr-font-weight-medium);
+}
+
+.cr-feedback__reasons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  /* After the label, though it is what the label belongs to first. */
+  order: 1;
+}
+
+.cr-feedback__label { order: 0; }
+.cr-feedback__more > :not(.cr-feedback__label, .cr-feedback__reasons) { order: 2; }
+
+.cr-feedback__reason {
+  min-height: 34px;
+  padding: 0 14px;
+  border: 1px solid var(--cr-color-border-default);
+  border-radius: var(--cr-radius-button);
+  background: var(--cr-color-glass-control);
+  color: var(--cr-color-text-default);
+  font: inherit;
+  font-size: var(--cr-font-size-sm);
+  cursor: pointer;
+  --cr-flood-color: var(--cr-picked);
+  transition: border-color var(--cr-lead), color var(--cr-lead), scale var(--cr-lead);
+}
+
+.cr-feedback__reason:active { scale: 0.95; }
+
+.cr-feedback__reason[aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--cr-color-focus) 45%, transparent);
+  color: var(--cr-color-text-link);
+}
+
+.cr-feedback__reason[aria-pressed='true']::before { --cr-flood: 145%; }
+
+.cr-feedback__reason:focus-visible {
+  outline: var(--cr-focus-width) solid var(--cr-color-focus);
+  outline-offset: var(--cr-focus-offset);
+}
+
+@media (pointer: coarse) {
+  .cr-feedback__reason { min-height: var(--cr-control-height-sm); }
+}
+
+.cr-feedback__thumb {
+  transition: box-shadow var(--cr-lead), color var(--cr-lead), scale var(--cr-lead), rotate var(--cr-lead);
+}
+
+.cr-feedback__thumb:active {
+  scale: 0.92;
+}
+
+/* The chosen thumb tips the way it points. */
+.cr-feedback__thumb[aria-pressed='true'] .cr-icon {
+  rotate: -14deg;
+}
+
+/* The one that wasn't chosen steps back. It can still be. */
+.cr-feedback[data-rated] .cr-feedback__thumb[aria-pressed='false'] {
+  box-shadow: none;
+  color: var(--cr-color-text-muted);
+}
+
+.cr-feedback__thumb .cr-icon {
+  transition: rotate var(--cr-trail);
+}
+
+.cr-feedback__more > * { animation: cr-rise var(--cr-lead) backwards; }
+.cr-feedback__more > .cr-feedback__reasons { animation-delay: calc(var(--cr-motion-duration-fast) * 0.5); }
+.cr-feedback__more > textarea, .cr-feedback__more > :has(textarea) { animation-delay: var(--cr-motion-duration-fast); }
+/* The button comes once there is room for it. */
+.cr-feedback__more > .cr-feedback__actions { animation-delay: calc(var(--cr-motion-duration-fast) * 3); }
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-feedback__more > * { animation: none; }
+}

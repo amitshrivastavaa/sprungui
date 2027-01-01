@@ -1,0 +1,85 @@
+.cr-empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--cr-space-3);
+  padding: var(--cr-space-8) var(--cr-space-4);
+  color: var(--cr-color-text-default);
+  font-family: var(--cr-font-family-sans);
+  text-align: center;
+}
+
+.cr-empty__icon {
+  display: flex;
+  padding: 18px;
+  border-radius: 50%;
+  background: var(--cr-color-bg-subtle);
+  color: var(--cr-color-text-default);
+  font-size: 24px;
+}
+
+.cr-empty__title {
+  margin: 0;
+  font-family: var(--cr-font-family-display);
+  font-size: var(--cr-font-size-2xl);
+  font-weight: var(--cr-font-weight-semibold);
+  letter-spacing: var(--cr-font-tracking-title);
+}
+
+.cr-empty__description {
+  max-width: 44ch;
+  margin: 0;
+  color: var(--cr-color-text-secondary);
+  font-size: var(--cr-font-size-md);
+  line-height: var(--cr-font-line-height-normal);
+}
+
+/* The places that wait to be filled: three cards fanned out, which open further as you reach for the action. */
+.cr-empty__places {
+  position: relative;
+  width: 200px;
+  height: 104px;
+}
+
+.cr-empty__places > i {
+  --cr-empty-line: linear-gradient(var(--cr-empty-ink) 0 0);
+  --cr-empty-ink: var(--cr-color-border-strong);
+  position: absolute;
+  inset: 10px 66px 6px;
+  border: 1px solid var(--cr-color-border-default);
+  border-radius: var(--cr-radius-lg);
+  background:
+    var(--cr-empty-line) 12px 14px / 18px 18px no-repeat,
+    var(--cr-empty-line) 12px 46px / 42px 5px no-repeat,
+    var(--cr-empty-line) 12px 58px / 28px 5px no-repeat,
+    var(--cr-color-bg-surface);
+  box-shadow: var(--cr-key);
+  transform-origin: 50% 130%;
+  transform: rotate(calc(var(--cr-empty-side) * 13deg)) translateX(calc(var(--cr-empty-side) * 14px));
+  transition: transform var(--cr-trail);
+  animation: cr-empty-fan var(--cr-trail) backwards;
+}
+
+.cr-empty__places > :nth-child(1) { --cr-empty-side: -1; }
+.cr-empty__places > :nth-child(2) { --cr-empty-side: 1; }
+
+.cr-empty__places > :nth-child(3) {
+  --cr-empty-side: 0;
+  --cr-empty-ink: color-mix(in srgb, var(--cr-color-focus) 38%, transparent);
+  transform: translateY(-6px);
+}
+
+.cr-empty:has(:is(a, button):is(:hover, :focus-visible)) .cr-empty__places > i {
+  transform: rotate(calc(var(--cr-empty-side) * 21deg)) translateX(calc(var(--cr-empty-side) * 20px));
+}
+
+.cr-empty:has(:is(a, button):is(:hover, :focus-visible)) .cr-empty__places > :nth-child(3) {
+  transform: translateY(-13px) scale(1.04);
+}
+
+@keyframes cr-empty-fan {
+  from { opacity: 0; transform: translateY(16px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-empty__places > i { animation: none; }
+}

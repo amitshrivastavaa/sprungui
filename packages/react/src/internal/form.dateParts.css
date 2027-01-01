@@ -1,0 +1,96 @@
+/* A small tear-off calendar that shows the day. */
+.cr-day-leaf {
+  position: relative;
+  display: grid;
+  width: 20px;
+  height: 20px;
+  perspective: 60px;
+  color: var(--cr-color-text-default);
+  font-size: 9px;
+  font-weight: var(--cr-font-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.cr-day-leaf > span {
+  grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  padding-top: 5px;
+  border: 1.5px solid currentColor;
+  border-radius: 5px;
+  background: linear-gradient(currentColor 0 4px, transparent 0), var(--cr-color-bg-surface);
+  line-height: 1;
+}
+
+.cr-day-leaf__top {
+  opacity: 0;
+  transform-origin: 50% 0;
+}
+
+/* The panel with a calendar, and shortcuts under it. */
+.cr-date-panel { --cr-popover-pad: 0px; }
+
+.cr-date-panel .cr-calendar {
+  display: grid;
+  /* A table as wide as its days, or the band of a range shows gaps. */
+  justify-content: center;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.cr-date-panel__presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  max-width: 298px;
+  padding: 0 var(--cr-space-4) var(--cr-space-4);
+}
+
+.cr-date-panel__presets > button {
+  min-height: 30px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--cr-radius-full);
+  background: var(--cr-color-bg-subtle);
+  color: inherit;
+  font: inherit;
+  font-size: var(--cr-font-size-sm);
+  cursor: pointer;
+  transition: background-color var(--cr-lead), color var(--cr-lead), scale var(--cr-lead);
+}
+
+.cr-date-panel__presets > button:hover:not(:disabled) { background: var(--cr-picked); }
+.cr-date-panel__presets > button:active:not(:disabled) { scale: 0.96; }
+.cr-date-panel__presets > button:disabled { cursor: not-allowed; opacity: 0.45; }
+
+.cr-date-panel__presets > button[aria-pressed='true'] {
+  background: var(--cr-color-accent-bg);
+  color: var(--cr-color-accent-fg);
+}
+
+.cr-date-panel__presets > button:focus-visible {
+  outline: var(--cr-focus-width) solid var(--cr-color-focus);
+  outline-offset: var(--cr-focus-offset);
+}
+
+@media (pointer: coarse) {
+  .cr-date-panel__presets > button { min-height: 36px; }
+}
+
+/* Where the window is low the days stand closer, and what is under them stays in sight while they scroll. */
+@media (max-height: 900px) {
+  .cr-date-panel .cr-calendar { padding-block: var(--cr-space-3); }
+  .cr-date-panel .cr-calendar__day { width: 34px; height: 34px; }
+  .cr-date-panel .cr-calendar .cr-calendar__grid td { height: 34px; }
+  .cr-date-panel .cr-calendar__grid th { height: 26px; }
+}
+
+.cr-date-panel__foot {
+  position: sticky;
+  z-index: 1;
+  bottom: 0;
+  padding-block: var(--cr-space-2) var(--cr-space-4);
+  background: linear-gradient(transparent, var(--cr-panel-ground, var(--cr-color-bg-surface)) 8px);
+}

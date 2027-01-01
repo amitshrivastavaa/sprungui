@@ -1,0 +1,301 @@
+/*
+ * The one primary action is a block of ink with a blue disc, which reaches for the label under the pointer and fills the
+ * button when it is pressed. The others are keys. Every button gives way at the spot where you press it.
+ */
+.cr-button {
+  --cr-button-height: var(--cr-control-height-md);
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--cr-button-height);
+  padding: 0 var(--cr-space-4);
+  border: 1px solid var(--cr-color-glass-edge);
+  border-radius: var(--cr-radius-button);
+  background: var(--cr-color-glass-control);
+  box-shadow: var(--cr-key);
+  color: var(--cr-color-text-default);
+  font: inherit;
+  font-family: var(--cr-font-family-sans);
+  font-size: var(--cr-font-size-md);
+  font-weight: var(--cr-font-weight-medium);
+  line-height: var(--cr-font-line-height-tight);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color var(--cr-motion-duration-base) var(--cr-motion-easing-standard),
+    border-color var(--cr-motion-duration-base),
+    box-shadow var(--cr-motion-duration-base),
+    transform var(--cr-motion-duration-base) var(--cr-motion-easing-spring);
+}
+
+.cr-button[data-size='sm'] {
+  --cr-button-height: var(--cr-control-height-sm);
+  padding: 0 var(--cr-space-3);
+  font-size: var(--cr-font-size-sm);
+}
+
+.cr-button:not([data-variant='primary'])::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -1px;
+  border-radius: inherit;
+  background: var(--cr-button-flood, color-mix(in srgb, var(--cr-color-text-default) 6%, transparent));
+  clip-path: circle(var(--cr-flood) at var(--cr-tx, 50%) var(--cr-ty, 50%));
+  transition: --cr-flood var(--cr-lead);
+}
+
+.cr-button:hover:not(:disabled)::before {
+  --cr-flood: 145%;
+}
+
+.cr-button:hover:not(:disabled) {
+  border-color: var(--cr-color-border-strong);
+}
+
+.cr-button:active:not(:disabled) {
+  transform: scale(0.975);
+  transition-duration: var(--cr-motion-duration-fast);
+}
+
+.cr-button:active:not(:disabled, [data-variant='primary'], [data-variant='ghost']) {
+  box-shadow: var(--cr-well);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cr-button:active:not(:disabled) {
+    transform: perspective(420px) rotateX(calc(var(--cr-ly, 0) * -9deg)) rotateY(calc(var(--cr-lx, 0) * 7deg)) scale(0.97);
+  }
+}
+
+.cr-button:focus-visible {
+  outline: var(--cr-focus-width) solid var(--cr-color-focus);
+  outline-offset: var(--cr-focus-offset);
+}
+
+.cr-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.cr-button[data-variant='primary'] {
+  padding-inline-end: calc(var(--cr-button-height) + 9px);
+  border-color: transparent;
+  background: var(--cr-color-button-bg);
+  box-shadow: var(--cr-block);
+  color: var(--cr-color-button-fg);
+  font-weight: var(--cr-font-weight-semibold);
+  /* The label changes colour as the disc passes under it, not before: white on white can't be read. */
+  transition:
+    color calc(var(--cr-motion-duration-draw) * 0.12) calc(var(--cr-motion-duration-draw) * 0.2),
+    transform var(--cr-motion-duration-base) var(--cr-motion-easing-spring);
+}
+
+.cr-button[data-variant='primary']:hover:not(:disabled) {
+  border-color: transparent;
+  background: var(--cr-color-button-bg);
+}
+
+/* The disc at the end, 4px in from the edge. It is the whole button, cut to a capsule that grows from there. */
+.cr-button__fill {
+  position: absolute;
+  z-index: -1;
+  inset: -1px;
+  border-radius: inherit;
+  background: var(--cr-color-button-fill);
+  --cr-disc-y: calc(50% - var(--cr-button-height) / 2 + 4px);
+  --cr-disc-x: calc(100% - var(--cr-button-height) + 4px - var(--cr-reach, 0px));
+  clip-path: inset(var(--cr-disc-y) 4px var(--cr-disc-y) var(--cr-disc-x) round 99px);
+  transition:
+    clip-path calc(var(--cr-motion-duration-draw) * 0.65) cubic-bezier(0.4, 0, 0.1, 1),
+    background-color var(--cr-motion-duration-slow);
+}
+
+[dir='rtl'] .cr-button .cr-button__fill {
+  clip-path: inset(var(--cr-disc-y) var(--cr-disc-x) var(--cr-disc-y) 4px round 99px);
+}
+
+/* Under the pointer the disc reaches for the label, and the arrow grows with it. */
+.cr-button:hover:not(:disabled, [data-status]) .cr-button__fill {
+  --cr-reach: 7px;
+}
+
+.cr-button__shaft {
+  stroke-dasharray: 9.5 99;
+}
+
+.cr-button:hover:not(:disabled) .cr-button__shaft {
+  stroke-dasharray: 16.5 99;
+}
+
+.cr-button__mark {
+  position: absolute;
+  inset-block-start: calc(50% - 8px);
+  inset-inline-end: calc(var(--cr-button-height) / 2 - 9px);
+  width: 16px;
+  height: 16px;
+  overflow: visible;
+  fill: none;
+  stroke: var(--cr-color-button-fill-fg);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cr-button[data-size='sm'] .cr-button__mark {
+  scale: 0.85;
+}
+
+.cr-button__mark > * {
+  transition:
+    opacity var(--cr-motion-duration-base),
+    translate var(--cr-motion-duration-slow) var(--cr-motion-easing-standard),
+    stroke-dashoffset var(--cr-motion-duration-slow) var(--cr-motion-duration-fast) var(--cr-motion-easing-standard);
+}
+
+[dir='rtl'] .cr-button .cr-button__arrow {
+  scale: -1 1;
+  transform-origin: center;
+}
+
+.cr-button__ring,
+.cr-button__tick,
+.cr-button__cross {
+  opacity: 0;
+}
+
+.cr-button__ring {
+  stroke-dasharray: 0.7 1;
+  transform-origin: center;
+}
+
+.cr-button__tick,
+.cr-button__cross {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.cr-button__shaft {
+  transition: stroke-dasharray calc(var(--cr-motion-duration-draw) * 0.5) cubic-bezier(0.4, 0, 0.1, 1);
+}
+
+/* Under a finger the disc already starts to open. */
+.cr-button[data-variant='primary']:active:not(:disabled),
+.cr-button[data-variant='primary'][data-status] {
+  color: var(--cr-color-button-fill-fg);
+}
+
+.cr-button:active:not(:disabled) .cr-button__fill,
+.cr-button[data-status] .cr-button__fill {
+  clip-path: inset(0 round 99px);
+}
+
+.cr-button[data-status='working'] {
+  pointer-events: none;
+}
+
+.cr-button[data-status] .cr-button__arrow {
+  opacity: 0;
+  translate: 6px;
+}
+
+.cr-button[data-status='working'] .cr-button__ring,
+.cr-button[data-status='done'] .cr-button__tick,
+.cr-button[data-status='failed'] .cr-button__cross {
+  opacity: 1;
+  stroke-dashoffset: 0;
+}
+
+/* Green and red are the same in every theme, so they bring their own label colour. */
+.cr-button[data-status='done'] {
+  --cr-color-button-fill-fg: var(--cr-color-button-done-fg);
+}
+
+.cr-button[data-status='failed'] {
+  --cr-color-button-fill-fg: var(--cr-color-danger-fg);
+}
+
+.cr-button[data-status='done'] .cr-button__fill {
+  background: var(--cr-color-button-done);
+}
+
+.cr-button[data-status='failed'] .cr-button__fill {
+  background: var(--cr-color-danger-bg);
+}
+
+/* A button that can't be pressed offers no disc. */
+.cr-button:disabled .cr-button__fill {
+  background: color-mix(in srgb, var(--cr-color-button-fg) 18%, transparent);
+}
+
+.cr-button:disabled .cr-button__mark {
+  stroke: currentcolor;
+}
+
+/* All the labels lie on top of each other, so the button keeps one width. */
+.cr-button__labels {
+  display: inline-grid;
+}
+
+.cr-button__labels > * {
+  display: inline-flex;
+  grid-area: 1 / 1;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 5px;
+  transition:
+    opacity var(--cr-motion-duration-base),
+    translate var(--cr-motion-duration-slow) var(--cr-motion-easing-standard),
+    visibility 0s var(--cr-motion-duration-base);
+}
+
+.cr-button__labels > [data-shown] {
+  visibility: visible;
+  opacity: 1;
+  translate: none;
+  transition-delay: 0s;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cr-button[data-status='working'] .cr-button__ring {
+    animation: cr-button-turn 0.8s linear infinite;
+  }
+}
+
+@keyframes cr-button-turn {
+  to { rotate: 360deg; }
+}
+
+.cr-button[data-variant='danger'] {
+  --cr-button-flood: var(--cr-color-danger-bg);
+  color: var(--cr-color-danger-text);
+  /* The label changes colour quickly, as the red passes under it, on the way in and on the way out. */
+  transition-delay: calc(var(--cr-motion-duration-fast) * 0.8), 0s, 0s, 0s;
+  transition-duration:
+    var(--cr-motion-duration-fast),
+    var(--cr-motion-duration-base),
+    var(--cr-motion-duration-base),
+    var(--cr-motion-duration-base);
+}
+
+.cr-button[data-variant='danger']:hover:not(:disabled) {
+  border-color: transparent;
+  color: var(--cr-color-danger-fg);
+}
+
+.cr-button[data-variant='ghost'] {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.cr-button[data-variant='ghost']:hover:not(:disabled) {
+  border-color: transparent;
+}

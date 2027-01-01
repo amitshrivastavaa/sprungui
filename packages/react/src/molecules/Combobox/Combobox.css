@@ -1,0 +1,236 @@
+/* Shared by Combobox and MultiSelect. */
+.cr-combobox {
+  position: relative;
+  width: 100%;
+  font-family: var(--cr-font-family-sans);
+}
+
+.cr-combobox__field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding-inline-end: 6px;
+  cursor: text;
+}
+
+.cr-combobox__field:focus-within {
+  --cr-line-at: 100%;
+  box-shadow: 0 0 0 4px var(--cr-color-accent-subtle);
+}
+
+.cr-combobox__field[data-disabled] {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.cr-combobox__input {
+  flex: 1 1 100px;
+  min-width: 100px;
+  min-height: calc(var(--cr-control-height-md) - 2px);
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.cr-combobox__input::placeholder {
+  color: var(--cr-color-text-muted);
+}
+
+.cr-combobox__chevron {
+  display: flex;
+  padding-inline: var(--cr-space-2);
+  color: var(--cr-color-text-muted);
+}
+
+.cr-combobox__list {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  left: 0;
+  z-index: 50;
+  box-sizing: border-box;
+  max-height: 280px;
+  margin: 0;
+  padding: 6px;
+  overflow-y: auto;
+  border-radius: var(--cr-radius-2xl);
+  list-style: none;
+  font-size: var(--cr-font-size-md);
+}
+
+.cr-combobox__list[hidden] {
+  display: none;
+}
+
+.cr-combobox__option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 var(--cr-space-3);
+  border-radius: var(--cr-radius-lg);
+  cursor: pointer;
+  transition: color var(--cr-motion-duration-base);
+}
+
+.cr-combobox__option[data-active] {
+  background: var(--cr-picked);
+}
+
+.cr-combobox__option[aria-disabled] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.cr-combobox__option[data-create] {
+  margin-top: 6px;
+  border-top: 1px solid var(--cr-color-border-default);
+
+  color: var(--cr-color-text-link);
+  font-weight: var(--cr-font-weight-semibold);
+}
+
+.cr-combobox__label {
+  flex: 1;
+  min-width: 0;
+}
+
+.cr-combobox__label strong {
+  font-weight: var(--cr-font-weight-bold);
+}
+
+.cr-combobox__meta {
+  color: var(--cr-color-text-muted);
+  font-size: var(--cr-font-size-xs);
+}
+
+.cr-combobox__check {
+  width: 16px;
+  flex: none;
+}
+
+.cr-combobox__empty {
+  padding: var(--cr-space-3);
+  color: var(--cr-color-text-muted);
+}
+
+.cr-combobox__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cr-space-1);
+  padding: 2px var(--cr-space-1) 2px 11px;
+  border-radius: var(--cr-radius-full);
+  background: var(--cr-picked);
+  color: var(--cr-color-text-default);
+  font-size: var(--cr-font-size-sm);
+  font-weight: var(--cr-font-weight-medium);
+}
+
+.cr-combobox__chip-remove {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--cr-radius-full);
+  background: transparent;
+  color: inherit;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+/* A finger gets 24 pixels. */
+.cr-combobox__chip-remove::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+}
+
+.cr-combobox__chip-remove:hover {
+  background: color-mix(in srgb, currentColor 24%, transparent);
+}
+
+.cr-combobox__chip-remove:focus-visible {
+  outline: var(--cr-focus-width) solid var(--cr-color-focus);
+  outline-offset: 1px;
+}
+
+.cr-combobox__field[data-multiple] {
+  min-height: var(--cr-control-height-md);
+  padding: 5px 6px;
+}
+
+.cr-combobox__field[data-multiple] .cr-combobox__input {
+  min-height: 26px;
+  padding-inline-start: var(--cr-space-1);
+}
+
+/* It opens out of the field, and one highlight travels between the options. */
+.cr-combobox__list {
+  isolation: isolate;
+  animation: cr-list-unfold var(--cr-motion-duration-draw) linear;
+}
+
+:is(.cr-combobox__list, .cr-command__list)[data-glide] > .cr-combobox__option[data-active] {
+  background: none;
+}
+
+:is(.cr-combobox__list, .cr-command__list) > .cr-glide {
+  border-radius: var(--cr-radius-lg);
+  background: var(--cr-picked);
+}
+
+.cr-combobox__chevron .cr-icon {
+  transition: rotate var(--cr-lead);
+}
+
+.cr-combobox:has(.cr-combobox__list:not([hidden])) .cr-combobox__chevron .cr-icon {
+  rotate: 180deg;
+}
+
+.cr-combobox__field {
+  transition: --cr-line-at var(--cr-trail), box-shadow var(--cr-trail);
+}
+
+.cr-combobox__chip {
+  animation: cr-menu-in var(--cr-lead);
+}
+
+.cr-combobox__check .cr-icon {
+  animation: cr-stroke var(--cr-lead);
+}
+
+/* An iPhone zooms the page into a field whose letters are smaller than this. */
+@media (pointer: coarse) {
+  .cr-combobox__input { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-combobox__list, .cr-combobox__chip, .cr-combobox__check .cr-icon { animation: none; }
+}
+
+@keyframes cr-list-unfold {
+  from { clip-path: inset(0 0 82% 0 round var(--cr-radius-2xl)); animation-timing-function: var(--cr-pull); }
+  72% { clip-path: inset(0 round var(--cr-radius-2xl)); }
+  to { clip-path: inset(-12px -48px -72px round 24px); }
+}
+
+/* A pick on its way from the list to the field passes over both. */
+.cr-combobox__field[data-flying] {
+  position: relative;
+  z-index: 60;
+}
+
+.cr-combobox__field[data-flying] > .cr-combobox__chip:nth-last-child(2) {
+  box-shadow: 0 8px 14px -6px color-mix(in srgb, var(--cr-shade) 35%, transparent);
+}
+
+.cr-combobox__chip {
+  transition: box-shadow var(--cr-lead);
+}

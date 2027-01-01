@@ -1,0 +1,188 @@
+.cr-phone-field {
+  display: flex;
+  align-items: center;
+  padding-inline: 4px 13px;
+  /* A phone number reads left to right in every language. */
+  direction: ltr;
+  cursor: text;
+}
+
+.cr-phone-field:focus-within {
+  --cr-line-at: 100%;
+  box-shadow: 0 0 0 4px var(--cr-color-accent-subtle);
+}
+
+.cr-phone-field[data-disabled] { cursor: not-allowed; opacity: 0.55; }
+
+.cr-phone-field__country {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: var(--cr-radius-md);
+  background: transparent;
+  color: var(--cr-color-text-muted);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color var(--cr-lead);
+}
+
+.cr-phone-field__country:hover:not(:disabled), .cr-phone-field__country[data-state='open'] { background: var(--cr-color-bg-subtle); }
+.cr-phone-field__country > .cr-icon { transition: rotate var(--cr-lead); }
+.cr-phone-field__country[data-state='open'] > .cr-icon { rotate: 180deg; }
+
+.cr-phone-field__country:focus-visible {
+  outline: var(--cr-focus-width) solid var(--cr-color-focus);
+  outline-offset: 0;
+}
+
+.cr-phone-field__flag {
+  color: var(--cr-color-text-default);
+  font-size: 19px;
+  line-height: 1;
+}
+
+/* A new flag is hoisted. */
+.cr-phone-field__country > .cr-phone-field__flag { animation: cr-phone-field-hoist var(--cr-trail); }
+.cr-phone-field__code { animation: cr-phone-field-hoist var(--cr-trail); }
+
+.cr-phone-field__code {
+  flex: none;
+  padding-inline: 4px 6px;
+  color: var(--cr-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.cr-phone-field__number {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.cr-phone-field__number > input {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: inherit;
+}
+
+.cr-phone-field__rest {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  color: color-mix(in srgb, var(--cr-color-text-muted) 60%, transparent);
+  white-space: pre;
+  pointer-events: none;
+}
+
+.cr-phone-field__rest > i { font-style: normal; visibility: hidden; }
+
+.cr-phone-field__done {
+  display: flex;
+  color: var(--cr-color-status-done-fg);
+}
+
+.cr-phone-field__done > .cr-icon { animation: cr-stroke var(--cr-trail); }
+
+.cr-phone-field__panel { --cr-popover-pad: 0px; }
+
+.cr-phone-field__search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 var(--cr-space-4);
+  border-bottom: 1px solid var(--cr-color-border-default);
+  color: var(--cr-color-text-muted);
+}
+
+.cr-phone-field__search > input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--cr-color-text-default);
+  font: inherit;
+}
+
+.cr-phone-field__search > input::placeholder { color: var(--cr-color-text-muted); }
+
+.cr-phone-field__list {
+  position: relative;
+  box-sizing: border-box;
+  max-height: 244px;
+  margin: 0;
+  padding: 6px;
+  overflow-y: auto;
+  isolation: isolate;
+  list-style: none;
+  scrollbar-width: thin;
+}
+
+.cr-phone-field__list > [role='option'] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  padding: 0 10px;
+  border-radius: var(--cr-radius-lg);
+  cursor: pointer;
+}
+
+.cr-phone-field__list > [role='option'] > span:nth-child(2) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cr-phone-field__list > [aria-selected='true'] { font-weight: var(--cr-font-weight-semibold); }
+.cr-phone-field__list > .cr-glide { border-radius: var(--cr-radius-lg); }
+
+.cr-phone-field__list small {
+  color: var(--cr-color-text-muted);
+  font-size: var(--cr-font-size-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.cr-phone-field[data-stray] { padding-inline-end: 13px; }
+.cr-phone-field[data-stray] .cr-phone-field__number { padding-inline-start: 4px; }
+
+.cr-phone-field__empty { padding: var(--cr-space-3); color: var(--cr-color-text-muted); }
+
+@keyframes cr-phone-field-hoist {
+  from { opacity: 0; transform: translateY(70%); }
+}
+
+/* An iPhone zooms the page into a field whose letters are smaller than this. */
+@media (pointer: coarse) {
+  .cr-phone-field__search > input { font-size: 16px; }
+  .cr-phone-field__list > [role='option'] { min-height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-phone-field__country > .cr-phone-field__flag, .cr-phone-field__code, .cr-phone-field__done > .cr-icon { animation: none; }
+}
+
+/* Where there are no flags, the letters of the country on a small plate. */
+.cr-phone-field__flag[data-letters] {
+  display: inline-grid;
+  place-items: center;
+  min-width: 26px;
+  height: 18px;
+  border-radius: 4px;
+  background: var(--cr-color-bg-subtle);
+  color: var(--cr-color-text-secondary);
+  font-size: 11px;
+  font-weight: var(--cr-font-weight-semibold);
+  letter-spacing: 0.03em;
+}

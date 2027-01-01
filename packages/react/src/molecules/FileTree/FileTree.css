@@ -1,0 +1,165 @@
+.cr-tree,
+.cr-tree ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cr-tree {
+  padding: var(--cr-space-2);
+  border-radius: var(--cr-radius-xl);
+  color: var(--cr-color-text-default);
+  font-family: var(--cr-font-family-sans);
+  font-size: var(--cr-font-size-md);
+}
+
+.cr-tree__item {
+  border-radius: var(--cr-radius-md);
+  outline: none;
+}
+
+.cr-tree__row {
+  display: flex;
+  align-items: center;
+  gap: var(--cr-space-2);
+  height: 32px;
+  padding-inline-end: 10px;
+  border-radius: var(--cr-radius-md);
+  cursor: pointer;
+}
+
+@media (pointer: coarse) {
+  .cr-tree__row {
+    height: var(--cr-control-height-sm);
+  }
+}
+
+.cr-tree__row:hover {
+  background: var(--cr-color-bg-subtle);
+}
+
+.cr-tree__item[aria-selected='true'] > .cr-tree__row {
+  background: var(--cr-color-ink-subtle);
+  font-weight: var(--cr-font-weight-medium);
+}
+
+.cr-tree__item:focus-visible > .cr-tree__row {
+  outline: var(--cr-focus-width) solid var(--cr-color-focus);
+  outline-offset: -1px;
+}
+
+.cr-tree__twist {
+  display: flex;
+  width: 12px;
+  color: var(--cr-color-text-muted);
+  font-size: 12px;
+}
+
+.cr-tree__twist .cr-icon {
+  transition: transform var(--cr-lead);
+}
+
+.cr-tree__item[aria-expanded='true'] > .cr-tree__row .cr-tree__twist .cr-icon {
+  transform: rotate(90deg);
+}
+
+/* Folder and file glyphs drawn with borders, so they follow the theme. */
+.cr-tree__icon {
+  box-sizing: border-box;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--cr-color-text-muted);
+}
+
+.cr-tree__icon[data-kind='folder'] {
+  height: 11px;
+  border-radius: 2px 3px 3px 3px;
+}
+
+.cr-tree__icon[data-kind='file'] {
+  width: 11px;
+  border-radius: 2px;
+}
+
+.cr-tree__name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--cr-font-family-mono);
+  font-size: var(--cr-font-size-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cr-tree__status {
+  font-size: var(--cr-font-size-xs);
+  font-weight: var(--cr-font-weight-bold);
+}
+
+.cr-tree__status[data-status='D'] {
+  color: var(--cr-color-danger-text);
+}
+
+.cr-tree__status[data-status='A'] {
+  color: var(--cr-color-success-text);
+}
+
+.cr-tree__status[data-status='M'] {
+  color: var(--cr-color-signal-text);
+}
+
+/* One thumb of ink travels between the files, and rows make room when a folder opens. */
+.cr-tree {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.cr-tree[data-glide] .cr-tree__item[aria-selected='true'] > .cr-tree__row {
+  background: none;
+}
+
+.cr-tree > .cr-glide {
+  border-radius: var(--cr-radius-md);
+}
+
+/* A line leads down from each open folder. The ones on the way to the chosen file, or to the one under the pointer, light up. */
+.cr-tree__group {
+  position: relative;
+}
+
+.cr-tree__group::before,
+.cr-tree__group::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset-block: 2px;
+  inset-inline-start: var(--cr-tree-line);
+  width: 1px;
+  background: var(--cr-color-border-default);
+  pointer-events: none;
+}
+
+.cr-tree__group::after {
+  width: 1.5px;
+  border-radius: 1px;
+  background: var(--cr-color-focus);
+  scale: 1 0;
+  transform-origin: 50% 0;
+  transition: scale var(--cr-lead);
+}
+
+.cr-tree__group:is(:hover, :has([aria-selected='true']))::after {
+  scale: 1;
+}
+
+/* An open folder is lit. */
+.cr-tree__icon {
+  transition: background-color var(--cr-lead), border-color var(--cr-lead);
+}
+
+.cr-tree__item[aria-expanded='true'] > .cr-tree__row .cr-tree__icon {
+  border-color: var(--cr-color-focus);
+  background: var(--cr-picked);
+}

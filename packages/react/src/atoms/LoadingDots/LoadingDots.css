@@ -1,0 +1,58 @@
+.cr-loading-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--cr-color-text-default);
+  font-family: var(--cr-font-family-sans);
+  font-size: var(--cr-font-size-md);
+}
+
+.cr-loading-dots[data-tone='muted'] {
+  color: var(--cr-color-text-muted);
+}
+
+.cr-loading-dots__dots {
+  display: inline-flex;
+  gap: var(--cr-space-1);
+}
+
+.cr-loading-dots__dots > span {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--cr-radius-full);
+  background: currentColor;
+  translate: 0;
+  animation: cr-dots-over 1.15s cubic-bezier(0.5, 0, 0.35, 1) infinite;
+}
+
+/* The first leaps over the other two, which move up. As all three look the same, it never ends. */
+.cr-loading-dots__dots > span:first-child {
+  animation:
+    cr-dots-leap 1.15s cubic-bezier(0.5, 0, 0.35, 1) infinite,
+    cr-dots-rise 1.15s infinite;
+}
+
+@keyframes cr-dots-over {
+  from { translate: 0; }
+  72%, to { translate: -11px; }
+}
+
+@keyframes cr-dots-leap {
+  from { translate: 0; }
+  72%, to { translate: 22px; }
+}
+
+@keyframes cr-dots-rise {
+  from { transform: none; animation-timing-function: cubic-bezier(0.2, 0.6, 0.5, 1); }
+  36% { transform: translateY(-8px); animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.4); }
+  72%, to { transform: none; }
+}
+
+[dir='rtl'] .cr-loading-dots__dots {
+  scale: -1 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-loading-dots__dots > span,
+  .cr-loading-dots__dots > span:first-child { animation: none; opacity: 0.6; }
+}

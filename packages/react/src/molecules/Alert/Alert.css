@@ -1,0 +1,69 @@
+.cr-alert {
+  display: flex;
+  gap: var(--cr-space-3);
+  padding: 14px var(--cr-space-4) 14px 14px;
+  border-radius: var(--cr-radius-xl);
+  background: var(--cr-color-glass-tile);
+  color: var(--cr-color-text-default);
+  font-family: var(--cr-font-family-sans);
+  font-size: var(--cr-font-size-md);
+  border: 1px solid var(--cr-color-border-default);
+}
+
+.cr-alert > .cr-icon {
+  box-sizing: content-box;
+  flex: none;
+  padding: 6px;
+  border-radius: 50%;
+  background: var(--cr-picked);
+  color: var(--cr-color-text-link);
+  font-size: 16px;
+}
+
+.cr-alert[data-tone='danger'] {
+  background: var(--cr-color-status-failed-bg);
+  border-color: color-mix(in srgb, var(--cr-color-danger-text) 25%, transparent);
+}
+
+.cr-alert[data-tone='danger'] .cr-alert__title {
+  color: var(--cr-color-status-failed-fg);
+}
+
+.cr-alert[data-tone='danger'] > .cr-icon {
+  background: var(--cr-color-danger-bg);
+  color: var(--cr-color-danger-fg);
+}
+
+.cr-alert__body {
+  display: grid;
+  gap: var(--cr-space-1);
+  min-width: 0;
+  padding-top: 3px;
+}
+
+.cr-alert__text {
+  color: var(--cr-color-text-secondary);
+  font-size: var(--cr-font-size-md);
+  line-height: var(--cr-font-line-height-normal);
+}
+
+/* The disc opens after the words are there. */
+.cr-alert > .cr-icon {
+  animation: cr-pop var(--cr-trail) calc(var(--cr-motion-duration-fast) * 1.2) backwards;
+}
+
+/* Then its sign is drawn, and a warning rocks once to be seen. */
+.cr-alert > .cr-icon > * {
+  stroke-dasharray: 44;
+  animation: cr-sign var(--cr-motion-duration-draw) calc(var(--cr-motion-duration-slow) * 0.9) ease-out backwards;
+}
+
+.cr-alert[data-tone='danger'] > .cr-icon {
+  animation:
+    cr-pop var(--cr-trail) calc(var(--cr-motion-duration-fast) * 1.2) backwards,
+    cr-rock 0.6s 0.55s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-alert > .cr-icon, .cr-alert[data-tone] > .cr-icon, .cr-alert > .cr-icon > * { animation: none; }
+}

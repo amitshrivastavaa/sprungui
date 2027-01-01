@@ -1,0 +1,56 @@
+.cr-gauge {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  color: var(--cr-color-text-default);
+  font-family: var(--cr-font-family-sans);
+}
+
+.cr-gauge > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.cr-gauge__track,
+.cr-gauge__fill {
+  fill: none;
+  stroke-width: 4;
+}
+
+.cr-gauge__track {
+  stroke: color-mix(in srgb, var(--cr-color-text-default) 9%, transparent);
+}
+
+.cr-gauge__fill {
+  stroke: var(--cr-color-accent-bg);
+  stroke-linecap: round;
+  transition: stroke-dasharray calc(var(--cr-motion-duration-draw) * 1.1) var(--cr-pull);
+}
+
+/* A pale line goes ahead to the new value, and the solid one takes up the slack. */
+.cr-gauge > svg > .cr-gauge__lead {
+  opacity: 0.32;
+  transition: stroke-dasharray calc(var(--cr-motion-duration-slow) * 0.8) var(--cr-pull);
+}
+
+@starting-style {
+  .cr-gauge__fill {
+    stroke-dasharray: 0 95;
+  }
+}
+
+.cr-gauge[data-over] {
+  color: var(--cr-color-status-failed-fg);
+}
+
+.cr-gauge[data-over] .cr-gauge__fill {
+  stroke: var(--cr-color-danger-text);
+}
+
+.cr-gauge__value {
+  font-size: 18px;
+  font-weight: var(--cr-font-weight-bold);
+  font-variant-numeric: tabular-nums;
+}

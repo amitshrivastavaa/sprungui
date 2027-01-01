@@ -1,0 +1,4 @@
+.cr-problem { display: none; }
+
+.cr-field > .cr-problem { display: inline-flex; }
+.cr-field > .cr-problem > .cr-icon { flex: none; }

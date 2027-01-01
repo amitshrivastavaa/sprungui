@@ -1,0 +1,26 @@
+.cr-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cr-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* They are offered one after another, and the rest step back from the one you reach for. */
+.cr-suggestions > li {
+  transition: opacity var(--cr-lead);
+  animation: cr-suggestion var(--cr-trail) calc(var(--cr-i) * var(--cr-motion-duration-fast) * 0.5) backwards;
+}
+
+.cr-suggestions:has(:active) > li:not(:active) {
+  opacity: 0.45;
+}
+
+@keyframes cr-suggestion {
+  from { opacity: 0; transform: translateY(12px) scale(0.92); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-suggestions > li { animation: none; }
+}

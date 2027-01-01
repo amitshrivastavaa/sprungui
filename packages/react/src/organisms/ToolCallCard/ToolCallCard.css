@@ -1,0 +1,127 @@
+.cr-tool-card {
+  display: grid;
+  align-content: start;
+  box-sizing: border-box;
+  overflow: clip;
+  overflow-clip-margin: 4px;
+  /* minmax(0, …): long input or output scrolls inside its block instead of widening the card. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--cr-space-3);
+  padding: 14px;
+  border-radius: var(--cr-radius-2xl);
+  color: var(--cr-color-text-default);
+  font-family: var(--cr-font-family-sans);
+  font-size: var(--cr-font-size-md);
+}
+
+.cr-tool-card[data-status='error'] {
+  border-color: color-mix(in srgb, var(--cr-color-status-failed-fg) 45%, transparent);
+}
+
+.cr-tool-card.cr-light {
+  --cr-light: var(--cr-color-accent-bg);
+}
+
+/* Input and result open from a small pill, onto a sheet of ink. */
+.cr-tool-card__section > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--cr-space-2);
+  width: fit-content;
+  min-height: 32px;
+  padding: 0 14px 0 var(--cr-space-3);
+  border-radius: var(--cr-radius-full);
+  background: var(--cr-color-bg-subtle);
+  font-size: var(--cr-font-size-sm);
+  font-weight: var(--cr-font-weight-medium);
+  list-style: none;
+  cursor: pointer;
+}
+
+.cr-tool-card__section > summary::-webkit-details-marker {
+  display: none;
+}
+
+.cr-tool-card__section > summary::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  background:
+    linear-gradient(currentColor 0 0) center / 100% 1.6px no-repeat,
+    linear-gradient(currentColor 0 0) center / 1.6px 100% no-repeat;
+  transition: transform var(--cr-trail);
+}
+
+.cr-tool-card__section[open] > summary::before {
+  transform: rotate(135deg);
+}
+
+.cr-tool-card__section > summary:hover {
+  background: color-mix(in srgb, var(--cr-color-text-default) 10%, transparent);
+}
+
+.cr-tool-card__section > summary:focus-visible {
+  outline: var(--cr-focus-width) solid var(--cr-color-focus);
+  outline-offset: var(--cr-focus-offset);
+}
+
+.cr-tool-card__section[open] > summary {
+  margin-bottom: var(--cr-space-2);
+}
+
+.cr-tool-card__section .cr-code-block {
+  background: var(--cr-color-bg-ink);
+  color: var(--cr-gray-50);
+  border-radius: var(--cr-radius-xl);
+  max-height: 240px;
+}
+
+.cr-tool-card__note {
+  display: flex;
+  align-items: center;
+  gap: var(--cr-space-2);
+  margin: 0;
+  color: var(--cr-color-text-muted);
+  font-size: var(--cr-font-size-sm);
+}
+
+.cr-tool-card__error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cr-space-2);
+  padding: var(--cr-space-2) var(--cr-space-3);
+  border-radius: var(--cr-radius-xl);
+  background: var(--cr-color-status-failed-bg);
+  color: var(--cr-color-status-failed-fg);
+  font-size: var(--cr-font-size-sm);
+}
+
+.cr-tool-card__error p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.cr-tool-card__attempts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--cr-color-text-muted);
+  font-size: var(--cr-font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+/* What came of the call rises in once it is known. */
+.cr-tool-card:is([data-status='success'], [data-status='error']) > :is(.cr-tool-card__error, .cr-tool-card__section:last-of-type) {
+  animation: cr-rise var(--cr-lead);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-tool-card > * { animation: none !important; }
+}
+
+.cr-tool-card:focus-visible {
+  outline: var(--cr-focus-width) solid var(--cr-color-focus);
+  outline-offset: var(--cr-focus-offset);
+}

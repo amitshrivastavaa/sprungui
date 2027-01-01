@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["vite/client"],
+    "paths": {
+      "@sprungui/react": ["../../packages/react/src/index.ts"],
+      "@sprungui/react/simulator": ["../../packages/react/src/simulator/index.ts"]
+    }
+  },
+  "include": ["src", ".storybook", "stories", "vitest.config.ts"]
+}

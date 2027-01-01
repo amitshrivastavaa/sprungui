@@ -1,0 +1,186 @@
+.cr-codeinput {
+  position: relative;
+  width: 100%;
+  max-width: calc(var(--cr-codeinput-n) * 82px - 10px);
+  container-type: inline-size;
+  contain-intrinsic-inline-size: calc(var(--cr-codeinput-n) * 68px - 10px);
+  color: var(--cr-color-text-default);
+  font-family: var(--cr-font-family-sans);
+}
+
+.cr-codeinput__boxes {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.cr-codeinput__box {
+  --cr-codeinput-size: min(72px, calc((100cqw - (var(--cr-codeinput-n) - 1) * 10px) / var(--cr-codeinput-n)));
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--cr-codeinput-size);
+  height: min(84px, calc(var(--cr-codeinput-size) * 1.4));
+  border-radius: 20px;
+  background: var(--cr-color-bg-raised);
+  box-shadow: var(--cr-shadow-md);
+  font-size: 34px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The mark round the next place. */
+.cr-codeinput__box::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--cr-color-focus);
+  opacity: 0;
+  scale: 1.12;
+  transition: opacity var(--cr-motion-duration-base), scale var(--cr-lead);
+}
+
+.cr-codeinput__box[data-on]::after {
+  opacity: 1;
+  scale: 1;
+}
+
+.cr-codeinput__box b {
+  transition: opacity var(--cr-motion-duration-base);
+  font-weight: var(--cr-font-weight-medium);
+}
+
+.cr-codeinput__box i {
+  width: 2px;
+  height: 28px;
+  border-radius: 1px;
+  background: var(--cr-color-focus);
+}
+
+.cr-codeinput__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: transparent;
+  font-size: 16px;
+  caret-color: transparent;
+  outline: none;
+  cursor: text;
+}
+
+.cr-codeinput__input::selection {
+  background: none;
+}
+
+.cr-codeinput__input:read-only {
+  cursor: default;
+}
+
+.cr-codeinput__seal {
+  position: absolute;
+  top: calc(50% - 34px);
+  left: calc(50% - 34px);
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--cr-green-500);
+  color: var(--cr-gray-0);
+  opacity: 0;
+  scale: 0.7;
+}
+
+.cr-codeinput__seal svg {
+  width: 38px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cr-codeinput__seal path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.cr-codeinput[data-status='done'] b {
+  opacity: 0;
+}
+
+/* Right: the outer boxes go first, all of them end up behind the tick. */
+.cr-codeinput__box {
+  transition: transform calc(var(--cr-motion-duration-slow) * 1.5) var(--cr-pull), opacity var(--cr-motion-duration-base) calc(var(--cr-motion-duration-slow) * 0.9);
+}
+
+.cr-codeinput[data-status='done'] .cr-codeinput__box {
+  opacity: 0;
+  transform: translateX(calc(var(--cr-off) * -1 * (100% + 10px)));
+}
+
+.cr-codeinput[data-status='done'] .cr-codeinput__seal {
+  opacity: 1;
+  scale: 1;
+  transition: opacity var(--cr-motion-duration-base) calc(var(--cr-motion-duration-slow) * 0.8), scale var(--cr-trail) calc(var(--cr-motion-duration-slow) * 0.8);
+}
+
+.cr-codeinput[data-status='done'] .cr-codeinput__seal path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--cr-lead) calc(var(--cr-motion-duration-slow) * 1.3);
+}
+
+.cr-codeinput[data-status='failed'] .cr-codeinput__box {
+  color: var(--cr-color-danger-text);
+}
+
+.cr-codeinput[data-status='failed'] .cr-codeinput__box::after {
+  box-shadow: inset 0 0 0 1px var(--cr-color-danger-text);
+  opacity: 1;
+  scale: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cr-codeinput__box b {
+  transition: opacity var(--cr-motion-duration-base);
+    animation: cr-codeinput-land calc(var(--cr-motion-duration-slow) * 0.9) var(--cr-pull);
+  }
+
+  .cr-codeinput__box i {
+    animation: cr-codeinput-caret 1.1s steps(1) infinite;
+  }
+
+  /* While it is checked, a wave runs through the boxes. */
+  .cr-codeinput[data-status='checking'] .cr-codeinput__box {
+    animation: cr-codeinput-wave 1.1s calc(var(--cr-i) * 80ms) ease-in-out infinite;
+  }
+
+  .cr-codeinput[data-status='failed'] .cr-codeinput__boxes {
+    animation: cr-codeinput-no calc(var(--cr-motion-duration-draw) * 0.8) ease-out;
+  }
+}
+
+@keyframes cr-codeinput-land {
+  from { opacity: 0; transform: translateY(-24px) scale(1.2); }
+}
+
+@keyframes cr-codeinput-caret {
+  50% { opacity: 0; }
+}
+
+@keyframes cr-codeinput-wave {
+  0%, 60%, 100% { transform: none; }
+  30% { transform: translateY(-9px); }
+}
+
+@keyframes cr-codeinput-no {
+  15% { transform: translateX(-5px); animation-timing-function: ease-in-out; }
+  38% { transform: translateX(4px); animation-timing-function: ease-in-out; }
+  62% { transform: translateX(-2.5px); animation-timing-function: ease-in-out; }
+  82% { transform: translateX(1px); animation-timing-function: ease-in-out; }
+}

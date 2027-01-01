@@ -1,0 +1,168 @@
+.cr-command {
+  position: fixed;
+  top: 12vh;
+  left: 50%;
+  z-index: 41;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: min(580px, calc(100vw - 2 * var(--cr-space-4)));
+  max-height: min(480px, 76vh);
+  overflow: hidden;
+  border-radius: calc(var(--cr-radius-2xl) + 4px);
+  font-family: var(--cr-font-family-sans);
+  font-size: var(--cr-font-size-md);
+  transform: translateX(-50%);
+  transform-origin: 50% 0;
+  animation: cr-command-in var(--cr-lead);
+  will-change: transform, opacity;
+}
+
+.cr-command[data-state='closed'] {
+  animation: cr-command-out var(--cr-motion-duration-base) var(--cr-pull) forwards;
+}
+
+/* Only what the graphics card can move by itself: a long list must not be drawn again on every frame. */
+@keyframes cr-command-in {
+  from { opacity: 0; transform: translate(-50%, -18px) scale(0.955); }
+}
+
+@keyframes cr-command-out {
+  to { opacity: 0; transform: translate(-50%, -8px) scale(0.98); }
+}
+
+.cr-command:focus-visible {
+  outline: none;
+}
+
+.cr-command__search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 17px var(--cr-space-5);
+  border-bottom: 1px solid var(--cr-color-border-default);
+  color: var(--cr-color-text-muted);
+}
+
+.cr-command__input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--cr-color-text-default);
+  font: inherit;
+  font-size: 17px;
+}
+
+.cr-command__input::placeholder {
+  color: var(--cr-color-text-muted);
+}
+
+.cr-command__list {
+  flex: 1;
+  position: relative;
+  isolation: isolate;
+  padding: 6px var(--cr-space-2);
+  overflow-y: auto;
+}
+
+/* Rows far down the list are not laid out until they are near. */
+.cr-command__list > [role='presentation'] {
+  content-visibility: auto;
+  contain-intrinsic-height: auto 38px;
+}
+
+.cr-command__group {
+  padding: var(--cr-space-2) var(--cr-space-3) var(--cr-space-1);
+  color: var(--cr-color-text-muted);
+  font-size: var(--cr-font-size-xs);
+  font-weight: var(--cr-font-weight-semibold);
+}
+
+.cr-command__list .cr-combobox__option[data-tone='danger']:not([data-active]) {
+  color: var(--cr-color-danger-text);
+}
+
+.cr-command__shortcut {
+  color: var(--cr-color-text-muted);
+  font-size: var(--cr-font-size-xs);
+}
+
+.cr-command__empty {
+  margin: 0;
+  padding: var(--cr-space-6) var(--cr-space-3);
+  color: var(--cr-color-text-muted);
+  text-align: center;
+}
+
+.cr-command__footer {
+  display: flex;
+  gap: var(--cr-space-4);
+  padding: 11px var(--cr-space-5);
+  border-top: 1px solid var(--cr-color-border-default);
+  color: var(--cr-color-text-muted);
+  font-size: var(--cr-font-size-xs);
+}
+
+/* The button that opens it. */
+.cr-command-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cr-space-2);
+  box-sizing: border-box;
+  min-width: 176px;
+  min-height: var(--cr-control-height-sm);
+  padding: 0 7px 0 var(--cr-space-3);
+  border: 1px solid var(--cr-color-border-default);
+  border-radius: var(--cr-radius-button);
+  background: var(--cr-color-glass-control);
+  color: var(--cr-color-text-muted);
+  font: inherit;
+  font-family: var(--cr-font-family-sans);
+  font-size: var(--cr-font-size-md);
+  cursor: pointer;
+  transition: border-color var(--cr-motion-duration-base), color var(--cr-motion-duration-base), transform var(--cr-motion-duration-base) var(--cr-pull);
+}
+
+.cr-command-trigger:hover {
+  border-color: var(--cr-color-border-strong);
+  color: var(--cr-color-text-default);
+}
+
+.cr-command-trigger:active { transform: scale(0.98); }
+
+.cr-command-trigger:focus-visible {
+  outline: var(--cr-focus-width) solid var(--cr-color-focus);
+  outline-offset: var(--cr-focus-offset);
+}
+
+.cr-command-trigger__label {
+  flex: 1;
+  text-align: start;
+}
+
+@media (max-width: 760px) {
+  .cr-command-trigger {
+    justify-content: center;
+    width: var(--cr-control-height-md);
+    min-width: 0;
+    min-height: var(--cr-control-height-md);
+    padding: 0;
+    border-color: transparent;
+    background: none;
+    color: var(--cr-color-text-default);
+  }
+
+  .cr-command-trigger > :not(svg) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-command[data-state] { animation: none; }
+}

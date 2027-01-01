@@ -1,0 +1,235 @@
+.cr-table {
+  display: grid;
+  gap: var(--cr-space-3);
+  color: var(--cr-color-text-default);
+  font-family: var(--cr-font-family-sans);
+  font-size: var(--cr-font-size-md);
+}
+
+/* Positioned, so hidden labels inside scroll with it instead of widening the page. */
+.cr-table__scroll {
+  position: relative;
+  margin: -4px;
+  padding: var(--cr-space-1);
+  overflow-x: auto;
+}
+
+.cr-table__table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 6px;
+}
+
+.cr-table__caption {
+  padding: var(--cr-space-1) var(--cr-space-4);
+  font-weight: var(--cr-font-weight-semibold);
+  text-align: start;
+}
+
+.cr-table__table th,
+.cr-table__table td {
+  padding: 13px 14px;
+  text-align: start;
+}
+
+.cr-table__table thead th {
+  padding-block: 0;
+  color: var(--cr-color-text-muted);
+  font-size: var(--cr-font-size-sm);
+  font-weight: var(--cr-font-weight-medium);
+  white-space: nowrap;
+}
+
+/* Every row is a tile of its own, solid, so that rows can pass each other while they sort. */
+.cr-table__table tbody tr > * {
+  border-block: 1px solid var(--cr-color-border-default);
+  position: relative;
+  background-color: var(--cr-color-glass-tile);
+  transition: background-color var(--cr-lead), border-color var(--cr-lead), border-radius var(--cr-lead);
+}
+
+.cr-table__table tbody tr > :first-child {
+  border-inline-start: 1px solid var(--cr-color-border-default);
+  border-start-start-radius: var(--cr-radius-xl);
+  border-end-start-radius: var(--cr-radius-xl);
+}
+
+.cr-table__table tbody tr > :last-child {
+  border-inline-end: 1px solid var(--cr-color-border-default);
+  border-start-end-radius: var(--cr-radius-xl);
+  border-end-end-radius: var(--cr-radius-xl);
+}
+
+.cr-table__table tbody th {
+  font-weight: var(--cr-font-weight-medium);
+}
+
+.cr-table__table [data-align='end'] {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.cr-table__table tbody tr[data-selected] > * {
+  border-color: color-mix(in srgb, var(--cr-color-focus) 55%, transparent);
+  background-color: color-mix(in srgb, var(--cr-color-focus) 13%, var(--cr-color-glass-tile));
+}
+
+/*
+ * Rows picked next to each other grow together into one piece: the gap closes and the corners between them straighten.
+ * While the rows travel, each is on its own.
+ */
+.cr-table__table tbody tr > *::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: -8px 0 100%;
+  background: color-mix(in srgb, var(--cr-color-focus) 13%, var(--cr-color-glass-tile));
+  opacity: 0;
+  transform: scaleY(0);
+  transition: transform var(--cr-lead), opacity 0s var(--cr-motion-duration-slow);
+  pointer-events: none;
+}
+
+.cr-table__table tbody tr > :first-child::before {
+  inset-inline-start: -1px;
+  border-inline-start: 1px solid color-mix(in srgb, var(--cr-color-focus) 55%, transparent);
+}
+
+.cr-table__table tbody tr > :last-child::before {
+  inset-inline-end: -1px;
+  border-inline-end: 1px solid color-mix(in srgb, var(--cr-color-focus) 55%, transparent);
+}
+
+.cr-table__table tbody:not([data-moving]) tr[data-selected] + tr[data-selected] > *::before {
+  opacity: 1;
+  transform: none;
+  transition: transform var(--cr-lead);
+}
+
+.cr-table__table tbody:not([data-moving]) tr[data-selected] + tr[data-selected] > * {
+  border-block-start-color: transparent;
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+}
+
+.cr-table__table tbody:not([data-moving]) tr[data-selected]:has(+ tr[data-selected]) > * {
+  border-block-end-color: transparent;
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.cr-table__table tbody[data-moving] tr > *::before {
+  opacity: 0;
+  transition: none;
+}
+
+/* How much a value is of the largest. */
+.cr-table__bar {
+  position: absolute;
+  inset-block-end: 6px;
+  inset-inline: 14px;
+  height: 3px;
+  border-radius: var(--cr-radius-full);
+  background: var(--cr-color-accent-bg);
+  opacity: 0.75;
+  transform: scaleX(var(--cr-share));
+  transform-origin: 0 50%;
+  transition: transform var(--cr-trail);
+}
+
+[data-align='end'] > .cr-table__bar,
+[dir='rtl'] .cr-table__bar {
+  transform-origin: 100% 50%;
+}
+
+.cr-table__check {
+  width: 20px;
+}
+
+.cr-table__check input {
+  display: block;
+  margin: 0;
+}
+
+.cr-table__check input:focus-visible,
+.cr-table__sort:focus-visible {
+  outline: var(--cr-focus-width) solid var(--cr-color-focus);
+  outline-offset: var(--cr-focus-offset);
+}
+
+/* The column in charge of the order is a pill of ink, and its arrow turns over with the order. */
+.cr-table__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  margin-inline: -12px;
+  padding: 0 var(--cr-space-3);
+  border: 0;
+  border-radius: var(--cr-radius-button);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color var(--cr-lead), color var(--cr-lead);
+}
+
+.cr-table__table [data-align='end'] > .cr-table__sort {
+  flex-direction: row-reverse;
+}
+
+.cr-table__sort .cr-icon {
+  opacity: 0;
+  transition: transform var(--cr-trail), opacity var(--cr-lead);
+}
+
+.cr-table__sort:hover {
+  background: var(--cr-color-bg-subtle);
+}
+
+.cr-table__sort[data-active] {
+  background: var(--cr-picked);
+  color: var(--cr-color-text-default);
+}
+
+.cr-table__sort[data-active] .cr-icon {
+  opacity: 1;
+}
+
+.cr-table__sort .cr-icon[data-direction='ascending'] {
+  transform: rotate(180deg);
+}
+
+.cr-table__empty {
+  padding: var(--cr-space-8) 14px;
+  color: var(--cr-color-text-muted);
+  text-align: center !important;
+}
+
+.cr-table__bulk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cr-space-3);
+  justify-self: end;
+  padding: 6px 6px 6px 18px;
+  border-radius: calc(var(--cr-radius-button) + 6px);
+  box-shadow: var(--cr-shadow-md);
+  font-size: var(--cr-font-size-sm);
+  font-weight: var(--cr-font-weight-semibold);
+}
+
+.cr-table__bulk {
+  transform-origin: 100% 50%;
+  animation: cr-bulk-in var(--cr-motion-duration-draw) linear;
+}
+
+.cr-table__table tbody tr:not([data-selected]):hover > * {
+  background-color: color-mix(in srgb, var(--cr-color-text-default) 3%, var(--cr-color-glass-tile));
+}
+
+@keyframes cr-bulk-in {
+  from { clip-path: inset(0 0 0 82% round 26px); animation-timing-function: var(--cr-pull); }
+  75% { clip-path: inset(0 round 26px); }
+  to { clip-path: inset(-12px -24px -48px round 26px); }
+}

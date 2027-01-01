@@ -1,0 +1,94 @@
+.cr-stat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-sizing: border-box;
+  padding: 18px var(--cr-space-5);
+  border-radius: var(--cr-radius-2xl);
+  color: var(--cr-color-text-default);
+  font-family: var(--cr-font-family-sans);
+  overflow: hidden;
+}
+
+.cr-stat__label {
+  color: var(--cr-color-text-secondary);
+  font-size: var(--cr-font-size-md);
+  font-weight: var(--cr-font-weight-medium);
+}
+
+.cr-stat__value {
+  font-family: var(--cr-font-family-display);
+  font-size: var(--cr-font-size-4xl);
+  font-weight: var(--cr-font-weight-medium);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--cr-font-tracking-tight);
+  line-height: 1.15;
+}
+
+.cr-stat__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cr-space-2);
+}
+
+/* The chart is the floor of the card, from edge to edge. */
+.cr-stat__chart {
+  margin: 10px -20px -18px;
+}
+
+.cr-stat__chart > .cr-sparkline {
+  width: 100%;
+  height: auto;
+  max-height: 120px;
+}
+
+.cr-stat__trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px 3px 3px;
+  border-radius: var(--cr-radius-full);
+  background: var(--cr-color-bg-subtle);
+  color: var(--cr-color-text-default);
+  font-size: var(--cr-font-size-sm);
+  font-weight: var(--cr-font-weight-semibold);
+}
+
+/* The arrow stands in a disc of ink, and arrives from the way it points. */
+.cr-stat__sign {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--cr-color-status-done-bg);
+  color: var(--cr-color-status-done-fg);
+  font-size: 11px;
+  overflow: hidden;
+}
+
+.cr-stat__sign > * {
+  animation: cr-stat-sign calc(var(--cr-motion-duration-draw) * 0.9) var(--cr-pull) var(--cr-motion-duration-fast) backwards;
+}
+
+[data-tone='bad'] > .cr-stat__sign {
+  background: var(--cr-color-status-failed-fg);
+}
+
+.cr-stat__sign[data-direction='down'] { --cr-stat-from: -20px; }
+
+@keyframes cr-stat-sign {
+  from { transform: translateY(var(--cr-stat-from, 20px)); }
+}
+
+.cr-stat__trend[data-tone='bad'] {
+  background: var(--cr-color-status-failed-bg);
+  color: var(--cr-color-status-failed-fg);
+}
+
+.cr-stat__note {
+  color: var(--cr-color-text-muted);
+  font-size: var(--cr-font-size-sm);
+}

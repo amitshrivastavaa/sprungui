@@ -1,0 +1,132 @@
+.cr-resizable-panels {
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--cr-color-border-default);
+  border-radius: var(--cr-radius-2xl);
+  background: var(--cr-color-bg-surface);
+  color: var(--cr-color-text-default);
+}
+
+.cr-resizable-panels[data-direction='column'] { flex-direction: column; }
+
+/* One inside another has no frame of its own. */
+.cr-resizable-panels .cr-resizable-panels {
+  border: 0;
+  border-radius: 0;
+}
+
+.cr-resizable-panels__cell {
+  display: flex;
+  flex: 1 1 0px;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  transition: flex-grow var(--cr-trail), min-width var(--cr-trail), min-height var(--cr-trail), opacity var(--cr-trail);
+}
+
+.cr-resizable-panels[data-pulling] > .cr-resizable-panels__cell { transition: opacity var(--cr-trail); }
+.cr-resizable-panels__cell[data-closed] { opacity: 0; }
+
+.cr-resizable-panels__panel {
+  flex: 1;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+
+/* One pixel to see, and more to take hold of. */
+.cr-resizable-panels__handle {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  width: 1px;
+  outline: none;
+  cursor: col-resize;
+  touch-action: none;
+  user-select: none;
+}
+
+.cr-resizable-panels__handle::before {
+  content: '';
+  position: absolute;
+  inset: 0 -6px;
+}
+
+.cr-resizable-panels__handle > svg {
+  position: absolute;
+  top: 0;
+  left: -34px;
+  width: 69px;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--cr-color-border-strong);
+  stroke-width: 1px;
+  pointer-events: none;
+  transition: stroke var(--cr-lead), stroke-width var(--cr-lead);
+}
+
+.cr-resizable-panels__handle:hover > svg { stroke: var(--cr-color-text-muted); }
+
+.cr-resizable-panels__handle:is([data-held], :focus-visible) > svg {
+  stroke: var(--cr-color-focus);
+  stroke-width: 2.5px;
+}
+
+/* A grip that says it can be pulled. */
+.cr-resizable-panels__handle > span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 28px;
+  border-radius: 3px;
+  background: var(--cr-color-border-strong);
+  box-shadow: 0 0 0 3px var(--cr-color-bg-surface);
+  translate: -50% -50%;
+  transition: scale var(--cr-lead), opacity var(--cr-lead), background-color var(--cr-lead);
+}
+
+.cr-resizable-panels__handle:hover > span { background: var(--cr-color-text-muted); scale: 1 1.25; }
+.cr-resizable-panels__handle:focus-visible > span { background: var(--cr-color-focus); }
+.cr-resizable-panels__handle[data-held] > span { opacity: 0; scale: 1 0.3; }
+
+.cr-resizable-panels[data-direction='column'] > .cr-resizable-panels__handle {
+  width: auto;
+  height: 1px;
+  cursor: row-resize;
+}
+
+.cr-resizable-panels[data-direction='column'] > .cr-resizable-panels__handle::before { inset: -6px 0; }
+
+/* The same line, laid on its side. */
+.cr-resizable-panels[data-direction='column'] > .cr-resizable-panels__handle > svg {
+  top: -34px;
+  left: 0;
+  width: 100%;
+  height: 69px;
+}
+
+.cr-resizable-panels[data-direction='column'] > .cr-resizable-panels__handle > svg > path { transform: matrix(0, 1, 1, 0, 0, 0); }
+
+.cr-resizable-panels[data-direction='column'] > .cr-resizable-panels__handle > span {
+  width: 28px;
+  height: 5px;
+}
+
+.cr-resizable-panels[data-direction='column'] > .cr-resizable-panels__handle:hover > span { scale: 1.25 1; }
+
+/* Where two edges meet, both can be taken. */
+.cr-resizable-panels .cr-resizable-panels__handle[data-met] { cursor: move; }
+.cr-resizable-panels__handle[data-met] > svg { stroke: var(--cr-color-focus); stroke-width: 2.5px; }
+
+/* A finger needs more to hold. */
+@media (pointer: coarse) {
+  .cr-resizable-panels__handle::before { inset: 0 -14px; }
+  .cr-resizable-panels[data-direction='column'] > .cr-resizable-panels__handle::before { inset: -14px 0; }
+}

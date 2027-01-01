@@ -1,0 +1,85 @@
+.cr-entity {
+  display: flex;
+  align-items: center;
+  gap: var(--cr-space-3);
+  padding: 10px var(--cr-space-3);
+  border-radius: var(--cr-radius-xl);
+  color: var(--cr-color-text-default);
+  font-family: var(--cr-font-family-sans);
+}
+
+.cr-entity .cr-avatar {
+  width: 32px;
+  height: 32px;
+}
+
+.cr-entity__face {
+  position: relative;
+  display: flex;
+  transition: scale var(--cr-lead);
+}
+
+.cr-entity:hover .cr-entity__face {
+  scale: 1.1;
+}
+
+/* The mark sits in a bite out of the avatar, so it is clear on any background. */
+.cr-entity__face[data-presence] .cr-avatar {
+  -webkit-mask: radial-gradient(circle at calc(100% - 4px) calc(100% - 4px), transparent 6.5px, black 7px);
+  mask: radial-gradient(circle at calc(100% - 4px) calc(100% - 4px), transparent 6.5px, black 7px);
+}
+
+.cr-entity__face[data-presence]::after {
+  content: '';
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  box-sizing: border-box;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--cr-green-500);
+  animation: cr-pop var(--cr-trail) calc(var(--cr-motion-duration-fast) * 1.5) backwards;
+}
+
+.cr-entity__face[data-presence='away']::after {
+  border: 2.5px solid var(--cr-color-text-muted);
+  background: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-entity:hover .cr-entity__face { scale: 1; }
+  .cr-entity__face[data-presence]::after { animation: none; }
+}
+
+.cr-entity__text {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+
+.cr-entity__name {
+  font-size: var(--cr-font-size-md);
+}
+
+.cr-entity__description {
+  overflow: hidden;
+  color: var(--cr-color-text-muted);
+  font-size: var(--cr-font-size-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cr-entity__actions {
+  display: flex;
+  gap: var(--cr-space-2);
+}
+
+/* On a card it is a row of the card, not a card inside one. */
+:is(.cr-card, .cr-context-card) .cr-entity {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}

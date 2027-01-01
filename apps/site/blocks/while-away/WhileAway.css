@@ -1,0 +1,152 @@
+.crb-away__sky {
+  position: relative;
+  height: 84px;
+  margin: 0 var(--cr-space-8);
+}
+
+.crb-away__line {
+  position: absolute;
+  top: 34px;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: var(--cr-color-border-strong);
+  transform-origin: left;
+  animation: crb-away-draw 640ms var(--crb-pull) backwards;
+}
+
+.crb-away__hour {
+  position: absolute;
+  top: 54px;
+  color: var(--cr-color-text-muted);
+  font-size: var(--cr-font-size-xs);
+  transform: translateX(-50%);
+}
+
+.crb-away__hour[data-end] {
+  color: var(--cr-color-text-default);
+  font-weight: var(--cr-font-weight-semibold);
+}
+
+.crb-away__mark {
+  position: absolute;
+  top: 34px;
+  width: 11px;
+  height: 11px;
+  margin: -5px 0 0 -5.5px;
+  border: 2px solid var(--cr-color-text-muted);
+  border-radius: var(--cr-radius-full);
+  background: var(--cr-color-bg-surface);
+  animation: crb-away-pop 360ms var(--crb-pull) backwards;
+  transition: scale var(--cr-motion-duration-base) var(--crb-pull);
+}
+
+/* What needs you is pulled off the line, the way a tether goes taut. */
+.crb-away__mark[data-kind='needs-you'] {
+  top: 10px;
+  width: 15px;
+  height: 15px;
+  margin-left: -7.5px;
+  border-color: var(--cr-color-signal-line, var(--cr-color-ink-bg));
+  background: var(--cr-color-signal-bg, var(--cr-color-ink-bg));
+}
+
+.crb-away__mark[data-kind='needs-you']::after {
+  content: '';
+  position: absolute;
+  top: 13px;
+  left: calc(50% - 0.75px);
+  width: 1.5px;
+  height: 15px;
+  background: var(--cr-color-signal-bg, var(--cr-color-ink-bg));
+}
+
+.crb-away__mark[data-kind='stopped'] {
+  border-color: var(--cr-color-danger-text);
+  border-radius: 3px;
+}
+
+.crb-away__mark[data-active] {
+  scale: 1.5;
+}
+
+.crb .crb-away__list {
+  display: grid;
+  grid-template-columns: 32px auto 1fr auto auto;
+  gap: 6px var(--cr-space-3);
+  padding: 0 var(--cr-space-3) var(--cr-space-3);
+}
+
+.crb-away__row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  min-height: 56px;
+  padding: var(--cr-space-2) var(--cr-space-3) var(--cr-space-2) var(--cr-space-4);
+  border-radius: var(--cr-radius-lg);
+  font-size: var(--cr-font-size-md);
+  transition: background-color var(--cr-motion-duration-base);
+  animation: crb-rise var(--crb-trail) backwards;
+}
+
+.crb-away__row:nth-child(2) { animation-delay: 60ms; }
+.crb-away__row:nth-child(n + 3) { animation-delay: 120ms; }
+
+.crb-away__row:not(.cr-ink) {
+  background: var(--cr-color-bg-subtle);
+}
+
+.crb-away__row[data-active]:not(.cr-ink) {
+  background: var(--cr-color-ink-subtle);
+}
+
+.crb-away__row time {
+  text-align: end;
+  font-size: var(--cr-font-size-sm);
+}
+
+.crb-away__icon {
+  display: grid;
+  place-items: center;
+  color: var(--cr-color-text-muted);
+}
+
+.crb-away__row[data-kind='needs-you'] .crb-away__icon {
+  color: var(--cr-color-signal-text, var(--cr-color-text-default));
+}
+
+.crb-away__row[data-kind='stopped'] .crb-away__icon {
+  color: var(--cr-color-danger-text);
+}
+
+.crb-away__rest h3 {
+  padding: var(--cr-space-2) var(--cr-space-6) var(--cr-space-2);
+}
+
+@container (max-width: 520px) {
+  .crb .crb-away__list {
+    grid-template-columns: 32px 1fr auto;
+  }
+
+  .crb-away__row .cr-avatar {
+    display: none;
+  }
+
+  .crb-away__row .cr-button {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .crb-away__hour:nth-of-type(odd):not([data-end]) {
+    display: none;
+  }
+}
+
+@keyframes crb-away-draw {
+  from { transform: scaleX(0); }
+}
+
+@keyframes crb-away-pop {
+  from { opacity: 0; transform: scale(0.2); }
+}

@@ -1,0 +1,144 @@
+.cr-toast-viewport {
+  position: fixed;
+  bottom: var(--cr-space-6);
+  left: 50%;
+  z-index: 60;
+  width: min(400px, calc(100% - 2 * var(--cr-space-4)));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  outline: none;
+  transform: translateX(-50%);
+  /* As tall as what lies in it, so the mouse can go from one to the next. */
+  height: var(--cr-toast-front);
+}
+
+.cr-toast-viewport:is(:hover, :focus-within) { height: var(--cr-toast-all); }
+
+/*
+ * Each knows how many lie on top of it. Piled up it steps back and up behind them and takes the height of the first; fanned
+ * out it stands at its own place.
+ */
+.cr-toast {
+  --cr-toast-step: min(var(--cr-toast-over), 3);
+  position: absolute;
+  inset: auto 0 0;
+  z-index: calc(100 - var(--cr-toast-over));
+  box-sizing: border-box;
+  min-height: 56px;
+  transform-origin: 50% 0;
+  display: flex;
+  align-items: center;
+  gap: var(--cr-space-3);
+  padding: 10px 16px 10px 12px;
+  border-radius: var(--cr-radius-2xl);
+  font-family: var(--cr-font-family-sans);
+  font-size: var(--cr-font-size-md);
+  overflow: hidden;
+  animation: cr-toast-in var(--cr-trail);
+  transition: transform var(--cr-trail), opacity var(--cr-lead);
+}
+
+.cr-toast[data-under] {
+  transform: translateY(calc(var(--cr-toast-step) * -11px)) scale(calc(1 - var(--cr-toast-step) * 0.055));
+}
+
+.cr-toast-viewport:not(:hover, :focus-within) .cr-toast[data-under] {
+  height: var(--cr-toast-front);
+}
+
+/* Only the edges of those behind show, so their words step back. */
+.cr-toast > * { transition: opacity var(--cr-lead); }
+.cr-toast-viewport:not(:hover, :focus-within) .cr-toast[data-under] > * { opacity: 0; }
+.cr-toast-viewport:not(:hover, :focus-within) .cr-toast[data-under]:not([data-under='1'], [data-under='2']) { opacity: 0; }
+
+.cr-toast-viewport:is(:hover, :focus-within) .cr-toast {
+  transform: translateY(calc(var(--cr-toast-up) * -1));
+}
+
+.cr-toast > .cr-icon {
+  box-sizing: content-box;
+  flex: none;
+  padding: var(--cr-space-2);
+  border-radius: 50%;
+  background: var(--cr-color-button-fill);
+  font-size: 16px;
+}
+
+.cr-toast[data-state='closed'] {
+  animation: cr-toast-out var(--cr-motion-duration-base) var(--cr-pull) forwards;
+}
+
+.cr-toast__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.cr-toast__title { font-weight: var(--cr-font-weight-medium); }
+
+.cr-toast__description {
+  margin-top: 2px;
+  color: var(--cr-color-text-muted);
+  font-size: var(--cr-font-size-sm);
+}
+
+.cr-toast__action {
+  padding: var(--cr-space-1) var(--cr-space-2);
+  border: 0;
+  border-radius: var(--cr-radius-button);
+  background: none;
+  color: var(--cr-color-text-link);
+  font: inherit;
+  font-weight: var(--cr-font-weight-semibold);
+  cursor: pointer;
+}
+
+.cr-toast__action:focus-visible,
+.cr-toast:focus-visible {
+  outline: var(--cr-focus-width) solid var(--cr-color-focus);
+  outline-offset: var(--cr-focus-offset);
+}
+
+/* It follows the finger that swipes it away, and comes back if it is let go early. */
+.cr-toast[data-swipe='move'] {
+  translate: 0 var(--radix-toast-swipe-move-y);
+}
+
+.cr-toast[data-swipe='cancel'] {
+  translate: 0;
+  transition: translate var(--cr-lead);
+}
+
+.cr-toast[data-swipe='end'] {
+  translate: 0 var(--radix-toast-swipe-end-y);
+}
+
+@keyframes cr-toast-in {
+  from { transform: translateY(calc(100% + 40px)) scale(0.94); }
+}
+
+@keyframes cr-toast-out {
+  to { opacity: 0; transform: translateY(24px) scale(0.94); }
+}
+
+/* Its line pays out the time it has left, and waits while someone reads it. */
+.cr-toast::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--cr-color-text-link);
+  transform-origin: left;
+  animation: cr-toast-time var(--cr-toast-time) linear forwards;
+}
+
+.cr-toast-viewport:is(:hover, :focus-within) .cr-toast::after {
+  animation-play-state: paused;
+}
+
+@keyframes cr-toast-time { to { transform: scaleX(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-toast, .cr-toast[data-state='closed'], .cr-toast::after { animation: none; }
+  .cr-toast, .cr-toast > * { transition: none; }
+}

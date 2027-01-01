@@ -1,0 +1,45 @@
+.cr-split-button {
+  display: inline-flex;
+  /* Keep its own height when a grid or flex parent would stretch it. */
+  align-self: flex-start;
+  border-radius: var(--cr-radius-button);
+}
+
+.cr-split-button .cr-button {
+  box-shadow: none;
+}
+
+.cr-split-button__main {
+  padding-inline-end: var(--cr-space-4);
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.cr-split-button[data-variant='primary'] .cr-split-button__main {
+  padding-inline-end: var(--cr-space-2);
+}
+
+/* The arrow to the menu is the disc here, so the main part has none. */
+.cr-split-button__main .cr-button__mark,
+.cr-split-button__arrow .cr-button__mark {
+  display: none;
+}
+
+.cr-split-button__main:not(:active) .cr-button__fill {
+  clip-path: inset(0 0 0 100%);
+}
+
+.cr-split-button__arrow {
+  min-width: 42px;
+  padding: 0;
+  border-inline-start: 1px solid var(--cr-color-border-default);
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+.cr-split-button[data-variant='primary'] .cr-split-button__arrow {
+  min-width: var(--cr-button-height);
+  padding: 0;
+  border-inline-start: 0;
+  color: var(--cr-color-button-fill-fg);
+}

@@ -1,0 +1,48 @@
+.cr-load-more {
+  width: 100%;
+  overflow: hidden;
+}
+
+.cr-load-more[aria-busy='true'] {
+  cursor: progress;
+}
+
+/* The button is the measure of the list: as much of it is filled as has been shown. */
+.cr-load-more__part {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--cr-picked);
+  transform: translateX(calc((var(--cr-part) - 1) * 100%));
+  transition: transform var(--cr-trail);
+}
+
+[dir='rtl'] .cr-load-more .cr-load-more__part {
+  transform: translateX(calc((1 - var(--cr-part)) * 100%));
+}
+
+/* While it loads, a light runs over the whole button, so it starts where the button does and not the part. */
+.cr-load-more[aria-busy='true'] .cr-load-more__part::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  inset-inline-start: calc((1 - var(--cr-part)) * 100%);
+  inline-size: 100%;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--cr-color-focus) 26%, transparent), transparent);
+  animation: cr-load-more-run 1.3s var(--cr-pull) infinite;
+}
+
+.cr-load-more__count {
+  color: var(--cr-color-text-secondary);
+  font-weight: var(--cr-font-weight-regular);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes cr-load-more-run {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-load-more .cr-load-more__part::after { animation: none; }
+}
